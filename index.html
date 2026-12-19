@@ -63,9 +63,21 @@
       margin: 0
     }
 
-    html { scrollbar-width: none; }            /* Firefox */
-    html::-webkit-scrollbar { display: none; } /* Chrome, Edge, Safari */
-    body { -ms-overflow-style: none; }         /* old Edge */
+    html {
+      scrollbar-width: none;
+    }
+
+    /* Firefox */
+    html::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Chrome, Edge, Safari */
+    body {
+      -ms-overflow-style: none;
+    }
+
+    /* old Edge */
 
     body {
       background: var(--bg);
@@ -1440,7 +1452,9 @@ void main(){
         { title: "Fitness Promo", category: "Brand Ad", poster: "assets/reels/reel-05.jpg", preview: "assets/reels/reel-05-preview.mp4", full: "assets/reels/reel-05.mp4", ready: true },
         { title: "Event Recap", category: "Aftermovie Reel", poster: "assets/reels/reel-06.jpg", preview: "assets/reels/reel-06-preview.mp4", full: "assets/reels/reel-06.mp4", ready: true },
         { title: "Cafe Story", category: "Social Reel", poster: "assets/reels/reel-07.jpg", preview: "assets/reels/reel-07-preview.mp4", full: "assets/reels/reel-07.mp4", ready: true },
-        { title: "Motion Spec", category: "Motion Graphics", poster: "assets/reels/reel-08.jpg", preview: "assets/reels/reel-08-preview.mp4", full: "assets/reels/reel-08.mp4", ready: true }
+        { title: "Motion Spec", category: "Motion Graphics", poster: "assets/reels/reel-08.jpg", preview: "assets/reels/reel-08-preview.mp4", full: "assets/reels/reel-08.mp4", ready: true },
+        { title: "Reel 09", category: "Instagram Reel", poster: "assets/reels/reel-09.jpg", preview: "assets/reels/reel-09-preview.mp4", full: "assets/reels/reel-09.mp4", ready: true },
+        { title: "Reel 10", category: "Instagram Reel", poster: "assets/reels/reel-10.jpg", preview: "assets/reels/reel-10-preview.mp4", full: "assets/reels/reel-10.mp4", ready: true }
       ];
 
       const workSection = document.getElementById('work');
