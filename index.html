@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arjun Chougale — Video Editor Portfolio</title>
+  <meta name="claude:search"
+    content="Portfolio website hero section for a video editor and graphic designer. A frosted liquid-glass header floats over a light grid background, a purple curved platform slides up with the editor sitting on it, he waves hello, giant EDITOR lettering rises behind him and hand-drawn arrows point to his skills. Personal portfolio landing page, showreel site.">
+  <style>
+    @font-face {
+      font-family: Anton;
+      src: url(fonts/anton-latin-400-normal.woff2) format("woff2");
+      font-weight: 400;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: Poppins;
+      src: url(fonts/poppins-latin-400-normal.woff2) format("woff2");
+      font-weight: 400;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: Poppins;
+      src: url(fonts/poppins-latin-500-normal.woff2) format("woff2");
+      font-weight: 500;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: Poppins;
+      src: url(fonts/poppins-latin-600-normal.woff2) format("woff2");
+      font-weight: 600;
+      font-display: swap
+    }
+
+    :root {
+      --bg: #f4f3fb;
+      /* page ground */
+      --grid: rgba(98, 84, 200, .11);
+      --purple: #472d97;
+      /* button */
+      --curve: #472d97;
+      /* curve */
+      --ink: #2f2f36;
+      /* nav text */
+      --callout: #3a1fb8;
+      /* callout text + arrows */
+      --edSize: 600px;
+      --edTrack: 36px;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    html,
+    body {
+      margin: 0
+    }
+
+    html { scrollbar-width: none; }            /* Firefox */
+    html::-webkit-scrollbar { display: none; } /* Chrome, Edge, Safari */
+    body { -ms-overflow-style: none; }         /* old Edge */
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.5 Poppins, system-ui, sans-serif;
+      overflow-x: clip
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ GLASS HEADER ============ -->
+  <style>
+    .glass {
+      position: fixed;
+      z-index: 50;
+      top: clamp(10px, 1.6vw, 24px);
+      left: clamp(10px, 2.2vw, 44px);
+      right: clamp(10px, 2.2vw, 44px);
+      height: clamp(58px, 5vw, 92px);
+      padding: 0 clamp(18px, 2.2vw, 40px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: clamp(16px, 1.3vw, 24px);
+      background: linear-gradient(135deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .22) 55%, rgba(255, 255, 255, .38));
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, .75);
+      box-shadow: 0 12px 34px rgba(46, 30, 140, .12), 0 2px 6px rgba(46, 30, 140, .06), inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(255, 255, 255, .35);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-24px);
+      transition: opacity .7s ease, transform .9s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    /* glossy highlight + a one-time light sweep */
+    .glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background: radial-gradient(120% 140% at 12% -40%, rgba(255, 255, 255, .85), transparent 55%), linear-gradient(180deg, rgba(255, 255, 255, .35), transparent 45%)
+    }
+
+    .glass::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      bottom: -50%;
+      width: 22%;
+      left: -30%;
+      pointer-events: none;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .65), transparent);
+      transform: skewX(-18deg)
+    }
+
+    .on .glass {
+      opacity: 1;
+      transform: none
+    }
+
+    .on .glass::after {
+      animation: sweep 1.6s .5s cubic-bezier(.4, 0, .2, 1) forwards
+    }
+
+    @keyframes sweep {
+      to {
+        left: 120%
+      }
+    }
+
+    .glass>* {
+      position: relative;
+      z-index: 1
+    }
+
+    .brand {
+      font: 400 clamp(22px, 2.3vw, 44px)/1 Anton, Impact, sans-serif;
+      letter-spacing: .01em;
+      color: var(--ink)
+    }
+
+    .nav {
+      display: flex;
+      gap: clamp(22px, 4.6vw, 92px)
+    }
+
+    .nav a {
+      font: 400 clamp(18px, 2.3vw, 44px)/1 Anton, Impact, sans-serif;
+      color: var(--ink);
+      position: relative;
+      padding: 6px 0
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--callout);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .35s cubic-bezier(.16, 1, .3, 1)
+    }
+
+    .nav a:hover::after,
+    .nav a:focus-visible::after {
+      transform: scaleX(1)
+    }
+
+    .menu {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .5);
+      cursor: pointer
+    }
+
+    .menu span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      margin: 4px auto;
+      background: var(--ink);
+      border-radius: 2px
+    }
+
+    @media (max-width:560px) {
+      .menu {
+        display: block
+      }
+
+      .nav {
+        position: fixed;
+        top: 78px;
+        right: 10px;
+        flex-direction: column;
+        gap: 6px;
+        padding: 14px 22px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, .75);
+        -webkit-backdrop-filter: blur(22px) saturate(180%);
+        backdrop-filter: blur(22px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, .8);
+        box-shadow: 0 12px 34px rgba(46, 30, 140, .14);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: .25s
+      }
+
+      .nav.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: none
+      }
+
+      .nav a {
+        font-size: 24px
+      }
+    }
+  </style>
+  <header class="glass">
+    <a class="brand" href="#top">ARJUN CHOUGALE</a>
+    <button class="menu" id="menuBtn" aria-label="Open menu"
+      aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="#work">WORK</a>
+      <a href="#services">SERVICES</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <style>
+    .hero {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      min-height: 520px;
+      overflow: hidden;
+      background-color: var(--bg);
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: clamp(28px, 2.6vw, 50px) clamp(28px, 2.6vw, 50px);
+      background-position: center top
+    }
+
+    /* The stage is a 1920x1080 artboard, scaled by script to fill the screen */
+    .stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0
+    }
+
+    .abs {
+      position: absolute
+    }
+
+    /* EDITOR lettering */
+    .ed-clip {
+      position: absolute;
+      left: 0;
+      top: 96px;
+      width: 1920px;
+      height: 640px;
+      overflow: hidden
+    }
+
+    .ed-scale {
+      position: absolute;
+      inset: 0;
+      transform-origin: 960px 0
+    }
+
+    .editor {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 6px;
+      text-align: center;
+      white-space: nowrap;
+      padding-left: var(--edTrack);
+      font: 400 var(--edSize, 600px)/1 Anton, Impact, sans-serif;
+      letter-spacing: var(--edTrack);
+      background: linear-gradient(180deg, rgba(116, 103, 196, .92) 0%, rgba(132, 120, 206, .72) 42%, rgba(160, 150, 222, .25) 72%, rgba(244, 243, 251, 0) 88%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transform: translateY(105%);
+      transition: transform 1.15s cubic-bezier(.16, 1, .3, 1)
+    }
+
+    .s-editor .editor {
+      transform: translateY(var(--edY, 0px))
+    }
+
+    /* curve + person rise together */
+    .rise {
+      position: absolute;
+      inset: 0;
+      transform: translateY(760px);
+      transition: transform 1.35s cubic-bezier(.16, 1, .3, 1)
+    }
+
+    .s-rise .rise {
+      transform: none
+    }
+
+    .curve {
+      position: absolute;
+      left: -1665.4px;
+      top: 603.6px;
+      width: 5200px;
+      height: 5486px;
+      border-radius: 50%;
+      /* flat colour shared with the WebGL shader via --curve */
+      background: var(--curve);
+      box-shadow: inset 0 3px 1.5px rgba(160, 140, 255, .45), 0 -20px 60px rgba(68, 48, 176, .12)
+    }
+
+    .person {
+      left: 755.2px;
+      top: 275px;
+      width: 478.4px;
+      height: 797.4px
+    }
+
+    .person canvas,
+    .person img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%
+    }
+
+    .person canvas {
+      opacity: 0
+    }
+
+    .person.live canvas {
+      opacity: 1
+    }
+
+    .person.live img {
+      opacity: 0
+    }
+
+    .plant {
+      left: 1232px;
+      top: 561px;
+      width: 142px;
+      height: 255px
+    }
+
+    .hit {
+      left: 850px;
+      top: 280px;
+      width: 300px;
+      height: 420px;
+      cursor: pointer;
+      background: none;
+      border: 0;
+      padding: 0
+    }
+
+    /* callouts */
+    .arrows {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: visible;
+      pointer-events: none
+    }
+
+    .arrows .line {
+      fill: none;
+      stroke: var(--callout);
+      stroke-width: 2.6;
+      stroke-dasharray: 6 7;
+      stroke-linecap: round
+    }
+
+    .arrows .rev {
+      fill: none;
+      stroke: #fff;
+      stroke-width: 10;
+      stroke-linecap: round
+    }
+
+    .arrows .head {
+      fill: var(--callout);
+      opacity: 0;
+      transition: opacity .25s
+    }
+
+    .arrows .head.show {
+      opacity: 1
+    }
+
+    .co {
+      font: 500 29px/1.2 Poppins, sans-serif;
+      color: var(--callout);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .6s, transform .6s cubic-bezier(.16, 1, .3, 1)
+    }
+
+    .co.show {
+      opacity: 1;
+      transform: none
+    }
+
+    .co1 {
+      left: 566px;
+      top: 262px;
+      transform-origin: left
+    }
+
+    .co2 {
+      left: 1142px;
+      top: 300px
+    }
+
+    .co3 {
+      left: 508px;
+      top: 372px
+    }
+
+    .badges {
+      display: flex;
+      gap: 14px;
+      margin-top: 12px
+    }
+
+    .badge {
+      width: 60px;
+      height: 58px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font: 600 28px/1 Poppins, sans-serif;
+      letter-spacing: -.02em;
+      box-shadow: 0 6px 16px rgba(30, 20, 90, .22)
+    }
+
+    .ps {
+      background: #001e36;
+      color: #31a8ff
+    }
+
+    .ai {
+      background: #330000;
+      color: #ff9a00
+    }
+
+    .pr {
+      background: #00005b;
+      color: #9999ff
+    }
+
+    .ae {
+      background: #00005b;
+      color: #d291ff
+    }
+
+    /* footer row (in screen space, not stage) */
+    .foot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: clamp(16px, 3vw, 48px);
+      padding: 0 clamp(18px, 4.2vw, 80px);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      color: #fff;
+      font: 400 clamp(13px, 1.55vw, 30px)/1 Poppins, sans-serif;
+      opacity: 0;
+      transform: translateY(60px);
+      transition: opacity 1.15s cubic-bezier(.16, 1, .3, 1) .2s, transform 1.15s cubic-bezier(.16, 1, .3, 1) .2s
+    }
+
+    .s-editor .foot {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .cta {
+      white-space: nowrap;
+      position: absolute;
+      left: clamp(18px, 4.2vw, 80px);
+      bottom: clamp(54px, 7.4vw, 136px);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: clamp(10px, .9vw, 16px) clamp(18px, 1.6vw, 30px);
+      border-radius: 999px;
+      color: #fff;
+      font: 500 clamp(14px, 1.15vw, 22px)/1 Poppins, sans-serif;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .08));
+      border: 1px solid rgba(255, 255, 255, .45);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 10px 30px rgba(20, 10, 80, .25);
+      opacity: 0;
+      transform: translateY(60px);
+      transition: opacity 1.15s cubic-bezier(.16, 1, .3, 1) .12s, transform 1.15s cubic-bezier(.16, 1, .3, 1) .12s, background .25s
+    }
+
+    .cta:hover,
+    .cta:focus-visible {
+      background: linear-gradient(135deg, rgba(255, 255, 255, .4), rgba(255, 255, 255, .16))
+    }
+
+    .cta:focus-visible,
+    .nav a:focus-visible,
+    .brand:focus-visible {
+      outline: 2px solid var(--callout);
+      outline-offset: 4px
+    }
+
+    .cta i {
+      width: clamp(26px, 2vw, 38px);
+      height: clamp(26px, 2vw, 38px);
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center
+    }
+
+    .cta i::before {
+      content: "";
+      margin-left: 3px;
+      border-left: 11px solid var(--purple);
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent
+    }
+
+    .s-editor .cta {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    /* portrait phones: callouts become chips above the scene */
+    .chips {
+      display: none
+    }
+
+    .portrait .arrows,
+    .portrait .co {
+      display: none
+    }
+
+    .portrait .chips {
+      display: flex;
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: var(--chipsTop, 110px);
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font: 500 14px/1 Poppins, sans-serif;
+      color: var(--callout);
+      background: rgba(255, 255, 255, .6);
+      border: 1px solid rgba(255, 255, 255, .9);
+      box-shadow: 0 6px 18px rgba(46, 30, 140, .1);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .5s, transform .5s cubic-bezier(.16, 1, .3, 1)
+    }
+
+    .chip.show {
+      opacity: 1;
+      transform: none
+    }
+
+    .chip .badge {
+      width: 26px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: 12px;
+      box-shadow: none
+    }
+
+    .chip .badges {
+      margin: 0;
+      gap: 5px
+    }
+
+    @media (max-width:380px) {
+      .portrait .chips {
+        gap: 8px;
+        left: 10px;
+        right: 10px
+      }
+
+      .chip {
+        font-size: 13px;
+        padding: 8px 11px
+      }
+    }
+
+    .portrait .cta {
+      left: 50%;
+      bottom: auto;
+      top: var(--ctaTop, 200px);
+      transform: translate(-50%, 60px);
+      color: var(--purple);
+      background: var(--purple);
+      color: #fff;
+      border-color: transparent
+    }
+
+    .portrait.s-editor .cta {
+      transform: translate(-50%, 0)
+    }
+
+    .portrait .cta i::before {
+      border-left-color: var(--purple)
+    }
+  </style>
+  <main id="top" class="hero" aria-label="Intro">
+    <div class="stage" id="stage">
+      <div class="ed-clip" aria-hidden="true">
+        <div class="ed-scale" id="edScale">
+          <div class="editor" id="editor">EDITOR</div>
+        </div>
+      </div>
+
+      <div class="rise">
+        <div class="curve"></div>
+        <img class="abs plant" src="assets/plant.webp" alt="" width="142" height="255">
+        <div class="abs person" id="person">
+          <img src="assets/arjun-poster.webp" alt="Arjun Chougale sitting with a laptop and headphones" width="960"
+            height="1600">
+          <canvas id="cv" width="960" height="1600" aria-hidden="true"></canvas>
+        </div>
+        <button class="abs hit" id="hit" aria-label="Say hello again"></button>
+      </div>
+
+      <svg class="arrows" viewBox="0 0 1920 1080" aria-hidden="true">
+        <defs>
+          <mask id="m1" maskUnits="userSpaceOnUse">
+            <path class="rev" d="M898 334 C 893 300, 868 284, 836 282" />
+          </mask>
+          <mask id="m2" maskUnits="userSpaceOnUse">
+            <path class="rev" d="M1032 408 C 1036 368, 1072 344, 1124 336" />
+          </mask>
+          <mask id="m3" maskUnits="userSpaceOnUse">
+            <path class="rev" d="M840 420 C 808 396, 764 394, 718 403" />
+          </mask>
+        </defs>
+        <path class="line" mask="url(#m1)" d="M898 334 C 893 300, 868 284, 836 282" />
+        <path class="line" mask="url(#m2)" d="M1032 408 C 1036 368, 1072 344, 1124 336" />
+        <path class="line" mask="url(#m3)" d="M840 420 C 808 396, 764 394, 718 403" />
+        <polygon class="head" points="0,0 -15,-7 -15,7" />
+        <polygon class="head" points="0,0 -15,-7 -15,7" />
+        <polygon class="head" points="0,0 -15,-7 -15,7" />
+      </svg>
+      <div class="abs co co1">Creative Thinking</div>
+      <div class="abs co co2">Good Design Sense</div>
+      <div class="abs co co3">Proficiency in
+        <div class="badges"><span class="badge ps">Ps</span><span class="badge ai">Ai</span><span
+            class="badge pr">Pr</span><span class="badge ae">Ae</span></div>
+      </div>
+    </div>
+
+    <div class="chips" aria-hidden="true">
+      <span class="chip">Creative Thinking</span>
+      <span class="chip">Good Design Sense</span>
+      <span class="chip">Proficiency in <span class="badges"><span class="badge ps">Ps</span><span
+            class="badge ai">Ai</span><span class="badge pr">Pr</span><span class="badge ae">Ae</span></span></span>
+    </div>
+
+    <a class="cta" href="#work"><i></i>Watch Showreel</a>
+    <div class="foot"><span>@heyy_arjun</span><span>PORTFOLIO 2026</span></div>
+
+    <video id="vid" src="assets/arjun-wave.mp4" muted playsinline preload="auto"
+      style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></video>
+  </main>
+
+  <script>
+    {
+      /* ---------- timing (seconds) — tweak here ---------- */
+      const T = {
+        rise: 0.25,        // curve + Arjun start sliding up
+        riseDur: 1.35,
+        editorAfter: 0.0,  // EDITOR starts this long after the slide lands
+        calloutsAfterEditor: 1.0, // arrows start this long after EDITOR starts sliding up
+        arrowDur: 0.75,
+        arrowGap: 0.28
+      };
+
+      const root = document.documentElement;
+      const hero = document.querySelector('.hero');
+      const stage = document.getElementById('stage');
+      const edScale = document.getElementById('edScale');
+      const person = document.getElementById('person');
+      const vid = document.getElementById('vid');
+      const cv = document.getElementById('cv');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---------- menu ---------- */
+      const menuBtn = document.getElementById('menuBtn'), nav = document.getElementById('nav');
+      menuBtn.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', open);
+      });
+      nav.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); });
+
+      /* ---------- fit the 1920x1080 stage to the screen ---------- */
+      function fit() {
+        const w = hero.clientWidth, h = hero.clientHeight;
+        const portrait = w / h < 0.9;
+        hero.classList.toggle('portrait', portrait);
+        let s, visW;
+        if (portrait) {
+          s = Math.min(w / 820, 0.62 * h / 1080); // middle of the artboard, at most 62% of the screen tall
+          visW = w / s;
+        } else {
+          s = Math.max(w / 1920, h / 1080);    // cover
+          visW = w / s;
+        }
+        const left = (w - 1920 * s) / 2;
+        const top = h - 1080 * s;              // keep the curve anchored to the bottom
+        stage.style.transform = `translate(${left}px,${top}px) scale(${s})`;
+        // shrink EDITOR so it always fits the visible width
+        const k = Math.min(1, (visW - 60) / 1700);
+        edScale.style.transform = `scale(${k})`;
+        root.style.setProperty('--edK', k);
+        if (portrait) {
+          edScale.style.transform = `translateY(120px) scale(${k})`;
+          // centre the chips + button in the free space between the header and EDITOR
+          const edTop = top + (96 + 120 + 39 * k) * s;
+          const chipsEl = document.querySelector('.chips'), ctaEl = document.querySelector('.cta');
+          const blockH = chipsEl.offsetHeight + 18 + ctaEl.offsetHeight;
+          const hd = document.querySelector('.glass'), headerB = hd.offsetTop + hd.offsetHeight;
+          const chipsTop = Math.max(headerB + 16, headerB + (edTop - headerB - blockH) / 2);
+          root.style.setProperty('--chipsTop', chipsTop + 'px');
+          root.style.setProperty('--ctaTop', (chipsTop + chipsEl.offsetHeight + 18) + 'px');
+        }
+      }
+      addEventListener('resize', fit);
+      fit();
+
+      /* ---------- WebGL: draw the packed-alpha video (colour on the left, alpha on the right) ---------- */
+      let gl = null, tex = null;
+      try {
+        const parseHex = (h) => {
+          const s = h.trim().replace(/^#/, '');
+          const full = s.length === 3 ? s.replace(/(.)/g, '$1$1') : s;
+          const n = parseInt(full, 16);
+          return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+        };
+        const curveRgb = parseHex(getComputedStyle(root).getPropertyValue('--curve') || '#472d97');
+        gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+        const vs = `attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;
+        const fs = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 v;uniform sampler2D t;uniform float px;uniform vec3 uCurve;uniform vec3 uRef;
+void main(){
+  vec3 c=texture2D(t,vec2(min(v.x*.5,.5-px),v.y)).rgb;
+  float a=texture2D(t,vec2(max(.5+v.x*.5,.5+px),v.y)).r;
+  float x4k=1520.0+v.x*960.0;
+  float y4k=548.0+v.y*1600.0;
+  float dx=x4k-1880.0;
+  float yEdge=1207.4+dx*(dx/(2.0*4945.0));
+  float rel=y4k-yEdge;
+  vec3 col=c/max(a,0.001);
+  if(a>0.05&&(col.r-col.g>0.025)&&(col.b-col.r>0.2)){
+    float shade=clamp(dot(col,vec3(0.299,0.587,0.114))/dot(uRef,vec3(0.299,0.587,0.114)),0.0,1.1);
+    col=uCurve*shade;
+    float f=smoothstep(12.0,82.0,rel);
+    a=a*f;
+  }
+  gl_FragColor=vec4(col*a,a);
+}`;
+        const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+        const pr = gl.createProgram();
+        gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+        gl.linkProgram(pr); gl.useProgram(pr);
+        const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        gl.uniform1f(gl.getUniformLocation(pr, 'px'), 0.5 / 1920);
+        gl.uniform3f(gl.getUniformLocation(pr, 'uCurve'), curveRgb[0], curveRgb[1], curveRgb[2]);
+        gl.uniform3f(gl.getUniformLocation(pr, 'uRef'), 70.0 / 255.0, 44.0 / 255.0, 150.0 / 255.0);
+        tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.viewport(0, 0, cv.width, cv.height);
+      } catch (e) { gl = null; }
+
+      function draw() {
+        if (!gl || vid.readyState < 2) return false;
+        try {
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, vid);
+          gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          return true;
+        } catch (e) { gl = null; return false; }
+      }
+
+      let arrowsDone = false, playing = false;
+      function loop() {
+        if (!playing) return;
+        if (draw()) person.classList.add('live');
+        requestAnimationFrame(loop);
+      }
+      vid.addEventListener('ended', () => {
+        playing = false;
+        person.classList.remove('live');   // back to the still (same pose as the last frame)
+        if (!arrowsDone) showCallouts();
+      });
+
+      function playWave() {
+        if (!gl) { if (!arrowsDone) setTimeout(showCallouts, 800); return; }
+        vid.currentTime = 0;
+        const p = vid.play();
+        playing = true; requestAnimationFrame(loop);
+        if (p && p.catch) p.catch(() => { playing = false; if (!arrowsDone) setTimeout(showCallouts, 800); });
+      }
+      document.getElementById('hit').addEventListener('click', () => { if (!playing && !reduce) playWave(); });
+      document.getElementById('hit').addEventListener('mouseenter', () => { if (!playing && arrowsDone && !reduce) playWave(); });
+
+      /* ---------- arrows draw like a pen, then text appears ---------- */
+      const lines = [...document.querySelectorAll('.arrows .rev')];
+      const heads = [...document.querySelectorAll('.arrows .head')];
+      const cos = [...document.querySelectorAll('.co')];
+      const chips = [...document.querySelectorAll('.chip')];
+      lines.forEach((p, i) => {
+        const L = p.getTotalLength();
+        p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+        const end = p.getPointAtLength(L), pre = p.getPointAtLength(L - 6);
+        const ang = Math.atan2(end.y - pre.y, end.x - pre.x) * 180 / Math.PI;
+        heads[i].setAttribute('transform', `translate(${end.x} ${end.y}) rotate(${ang})`);
+      });
+
+      function showCallouts() {
+        if (arrowsDone) return; arrowsDone = true;
+        const order = [0, 1, 2];
+        order.forEach((i, n) => {
+          const d = n * T.arrowGap;
+          const p = lines[i];
+          p.style.transition = `stroke-dashoffset ${T.arrowDur}s cubic-bezier(.65,0,.35,1) ${d}s`;
+          requestAnimationFrame(() => { p.style.strokeDashoffset = 0; });
+          setTimeout(() => { heads[i].classList.add('show'); cos[i].classList.add('show'); }, (d + T.arrowDur * .85) * 1000);
+          setTimeout(() => chips[i].classList.add('show'), d * 1000 + 100);
+        });
+      }
+
+      /* ---------- the sequence ---------- */
+      function finalState() {
+        document.body.classList.add('on');
+        hero.classList.add('s-rise', 's-editor');
+        lines.forEach(p => { p.style.strokeDashoffset = 0; });
+        heads.forEach(h => h.classList.add('show'));
+        cos.forEach(c => c.classList.add('show')); chips.forEach(c => c.classList.add('show'));
+        arrowsDone = true;
+      }
+
+      function start() {
+        fit();
+        if (reduce) { finalState(); return; }
+        requestAnimationFrame(() => document.body.classList.add('on'));
+        setTimeout(() => hero.classList.add('s-rise'), T.rise * 1000);
+        const landed = (T.rise + T.riseDur * 0.82) * 1000;   // the ease is almost settled here
+        setTimeout(() => hero.classList.add('s-editor'), landed + T.editorAfter * 1000);
+        setTimeout(showCallouts, landed + (T.editorAfter + T.calloutsAfterEditor) * 1000);
+        setTimeout(playWave, landed);
+      }
+
+      // wait for fonts + the poster so nothing pops in half-loaded
+      const poster = person.querySelector('img');
+      Promise.race([
+        Promise.all([document.fonts ? document.fonts.ready : 0, poster.decode ? poster.decode().catch(() => 0) : 0]),
+        new Promise(r => setTimeout(r, 2500))
+      ]).then(start);
+    }
+  </script>
+
+  <!-- ============ WORK SECTION ============ -->
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    .work {
+      position: relative;
+      height: 400vh;
+      background-color: var(--bg);
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: clamp(28px, 2.6vw, 50px) clamp(28px, 2.6vw, 50px);
+      background-position: center top;
+      --cardW: 260px;
+      --cardH: 462px;
+      --radius: 640px;
+    }
+
+    @media (max-width: 1023px) {
+      .work {
+        --cardW: 200px;
+        --cardH: 356px;
+        --radius: 480px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .work {
+        --cardW: 150px;
+        --cardH: 267px;
+        --radius: 300px;
+      }
+    }
+
+    .work-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      padding-top: clamp(86px, 8vw, 128px);
+      padding-bottom: clamp(14px, 2vh, 28px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .work-head {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 20px;
+      flex: 0 0 auto;
+    }
+
+    .work-title {
+      margin: 0;
+      font: 400 clamp(38px, 5vw, 72px)/1 Anton, Impact, sans-serif;
+      letter-spacing: 0.01em;
+      color: #2f2f36;
+    }
+
+    .work-sub {
+      margin: clamp(6px, 0.8vw, 12px) 0 0;
+      font: 500 clamp(14px, 1.2vw, 20px)/1.3 Poppins, system-ui, sans-serif;
+      color: #3a1fb8;
+    }
+
+    .ring-scene {
+      position: relative;
+      z-index: 1;
+      flex: 1 1 auto;
+      width: 100%;
+      display: grid;
+      place-items: center;
+      perspective: 2000px;
+      perspective-origin: 50% 50%;
+    }
+
+    .ring-fit {
+      display: grid;
+      place-items: center;
+      transform-style: preserve-3d;
+    }
+
+    @media (min-width: 1024px) and (max-height: 840px) {
+      .ring-fit {
+        transform: scale(0.76);
+      }
+    }
+
+    @media (min-width: 1024px) and (max-height: 680px) {
+      .ring-fit {
+        transform: scale(0.64);
+      }
+    }
+
+    .ring {
+      position: relative;
+      width: var(--cardW);
+      height: var(--cardH);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .reel-card {
+      position: absolute;
+      inset: 0;
+      width: var(--cardW);
+      height: var(--cardH);
+      margin: 0;
+      padding: 0;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      background: linear-gradient(155deg, #472d97 0%, #3a1fb8 100%);
+      box-shadow: 0 24px 52px rgba(58, 31, 184, 0.24), 0 8px 18px rgba(46, 30, 140, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      overflow: hidden;
+      cursor: pointer;
+      color: #fff;
+      font: inherit;
+      text-align: left;
+      -webkit-appearance: none;
+      appearance: none;
+      transform: rotateY(var(--angle, 0deg)) translateZ(var(--radius));
+      transition: box-shadow 0.3s ease;
+    }
+
+    .reel-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, transparent 40%, rgba(255, 255, 255, 0.05) 100%);
+    }
+
+    .reel-card:hover,
+    .reel-card:focus-visible {
+      box-shadow: 0 28px 60px rgba(58, 31, 184, 0.36), 0 10px 24px rgba(46, 30, 140, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .reel-card:focus-visible {
+      outline: 3px solid #3a1fb8;
+      outline-offset: 5px;
+    }
+
+    .reel-poster,
+    .reel-preview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .reel-poster {
+      z-index: 0;
+    }
+
+    .reel-preview {
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .reel-card.is-playing .reel-preview {
+      opacity: 1;
+    }
+
+    .reel-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .reel-placeholder span {
+      font: 400 clamp(22px, 2.2vw, 32px)/1.05 Anton, Impact, sans-serif;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 4px 16px rgba(18, 10, 56, 0.32);
+    }
+
+    @media (max-width: 639px) {
+      .reel-placeholder span {
+        font-size: 20px;
+      }
+    }
+
+    .reel-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      padding: clamp(28px, 3vw, 44px) clamp(12px, 1.2vw, 18px) clamp(12px, 1.2vw, 18px);
+      background: linear-gradient(to top, rgba(16, 8, 48, 0.88) 0%, rgba(16, 8, 48, 0.42) 55%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .reel-title {
+      display: block;
+      font: 600 clamp(13px, 1.1vw, 17px)/1.2 Poppins, system-ui, sans-serif;
+      color: #fff;
+    }
+
+    .reel-cat {
+      display: block;
+      margin-top: 2px;
+      font: 400 clamp(11px, 0.9vw, 13px)/1.2 Poppins, system-ui, sans-serif;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .reel-play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 4;
+      width: clamp(40px, 3.6vw, 54px);
+      height: clamp(40px, 3.6vw, 54px);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 10px 28px rgba(18, 10, 56, 0.32);
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.86);
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reel-play::before {
+      content: "";
+      margin-left: 3px;
+      border-left: 12px solid #3a1fb8;
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+    }
+
+    .reel-card:hover .reel-play,
+    .reel-card:focus-visible .reel-play {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .work-hint {
+      position: relative;
+      z-index: 2;
+      flex: 0 0 auto;
+      margin: 6px 0 0;
+      font: 400 12px/1.2 Poppins, system-ui, sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(47, 47, 54, 0.55);
+    }
+
+    /* Lightbox */
+    .reel-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 3vw, 40px);
+      background: rgba(14, 8, 36, 0.88);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .reel-lightbox[hidden] {
+      display: none;
+    }
+
+    .lb-frame {
+      position: relative;
+      display: grid;
+      place-items: center;
+      max-width: min(92vw, 500px);
+      max-height: 90vh;
+      max-height: 90svh;
+      width: 100%;
+    }
+
+    .lb-video {
+      display: block;
+      max-width: 100%;
+      max-height: 90vh;
+      max-height: 90svh;
+      aspect-ratio: 9 / 16;
+      border-radius: 18px;
+      background: #000;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    }
+
+    .lb-video[hidden] {
+      display: none;
+    }
+
+    .lb-placeholder {
+      width: min(86vw, 420px);
+      aspect-ratio: 9 / 16;
+      max-height: 82vh;
+      max-height: 82svh;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(155deg, #472d97 0%, #3a1fb8 100%);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    .lb-placeholder[hidden] {
+      display: none;
+    }
+
+    .lb-placeholder h3 {
+      margin: 0;
+      font: 400 clamp(28px, 4vw, 42px)/1.05 Anton, Impact, sans-serif;
+    }
+
+    .lb-placeholder p {
+      margin: 10px 0 0;
+      font: 500 15px/1.4 Poppins, system-ui, sans-serif;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .lb-placeholder code {
+      margin-top: 16px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.28);
+      font: 400 12px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: rgba(255, 255, 255, 0.9);
+      word-break: break-all;
+    }
+
+    .lb-close {
+      position: fixed;
+      top: clamp(14px, 2.2vw, 28px);
+      right: clamp(14px, 2.2vw, 28px);
+      z-index: 101;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font: 400 28px/1 system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .lb-close:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: scale(1.06);
+    }
+
+    .lb-close:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 639px) {
+      .reel-lightbox {
+        padding: 0;
+      }
+
+      .lb-frame {
+        max-width: 100%;
+        max-height: 100vh;
+        max-height: 100svh;
+        height: 100vh;
+        height: 100svh;
+      }
+
+      .lb-video {
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        max-height: 100vh;
+        max-height: 100svh;
+        border-radius: 0;
+      }
+
+      .lb-placeholder {
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        max-height: 100vh;
+        max-height: 100svh;
+        border-radius: 0;
+        border: 0;
+      }
+    }
+
+    /* Reduced motion: simple horizontal scroll row, no 3D */
+    @media (prefers-reduced-motion: reduce) {
+      .work {
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .work-sticky {
+        position: relative;
+        height: auto;
+        min-height: 100vh;
+        padding-bottom: 56px;
+        overflow: visible;
+      }
+
+      .ring-scene {
+        perspective: none;
+        display: block;
+        width: 100%;
+        margin-top: 32px;
+      }
+
+      .ring-fit {
+        display: block;
+        transform: none !important;
+        transform-style: flat;
+      }
+
+      .ring {
+        width: 100%;
+        height: auto;
+        transform: none !important;
+        transform-style: flat;
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 18px clamp(18px, 4.2vw, 80px) 28px;
+      }
+
+      .reel-card {
+        position: relative;
+        flex: 0 0 auto;
+        transform: none !important;
+        opacity: 1 !important;
+        scroll-snap-align: center;
+      }
+
+      .work-hint {
+        display: none;
+      }
+    }
+  </style>
+
+  <section id="work" class="work" aria-labelledby="workTitle">
+    <div class="work-sticky">
+      <div class="work-head">
+        <h2 id="workTitle" class="work-title">Selected Work</h2>
+        <p class="work-sub">Reels, ads and brand edits</p>
+      </div>
+
+      <div class="ring-scene">
+        <div class="ring-fit">
+          <div class="ring" id="reelRing" role="list" aria-label="Video editing reels"></div>
+        </div>
+      </div>
+
+      <p class="work-hint" aria-hidden="true">Scroll to rotate · Click to watch</p>
+    </div>
+  </section>
+
+  <div class="reel-lightbox" id="reelLightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close video">&times;</button>
+    <div class="lb-frame">
+      <video class="lb-video" id="lbVideo" controls playsinline hidden></video>
+      <div class="lb-placeholder" id="lbPlaceholder" hidden>
+        <h3 id="lbTitle"></h3>
+        <p id="lbCat"></p>
+        <code id="lbPath"></code>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    {
+      /* ---------- Edit your reels here ----------
+         Set ready: true (or remove ready: false) once you add the files to assets/reels/. */
+      const reels = [
+        { title: "Brand Reel", category: "Instagram Reel", poster: "assets/reels/reel-01.jpg", preview: "assets/reels/reel-01-preview.mp4", full: "assets/reels/reel-01.mp4", ready: false },
+        { title: "Product Launch Ad", category: "Commercial Edit", poster: "assets/reels/reel-02.jpg", preview: "assets/reels/reel-02-preview.mp4", full: "assets/reels/reel-02.mp4", ready: false },
+        { title: "Streetwear Drop", category: "Fashion Reel", poster: "assets/reels/reel-03.jpg", preview: "assets/reels/reel-03-preview.mp4", full: "assets/reels/reel-03.mp4", ready: false },
+        { title: "Creator Montage", category: "YouTube Short", poster: "assets/reels/reel-04.jpg", preview: "assets/reels/reel-04-preview.mp4", full: "assets/reels/reel-04.mp4", ready: false },
+        { title: "Fitness Promo", category: "Brand Ad", poster: "assets/reels/reel-05.jpg", preview: "assets/reels/reel-05-preview.mp4", full: "assets/reels/reel-05.mp4", ready: false },
+        { title: "Event Recap", category: "Aftermovie Reel", poster: "assets/reels/reel-06.jpg", preview: "assets/reels/reel-06-preview.mp4", full: "assets/reels/reel-06.mp4", ready: false },
+        { title: "Cafe Story", category: "Social Reel", poster: "assets/reels/reel-07.jpg", preview: "assets/reels/reel-07-preview.mp4", full: "assets/reels/reel-07.mp4", ready: false },
+        { title: "Motion Spec", category: "Motion Graphics", poster: "assets/reels/reel-08.jpg", preview: "assets/reels/reel-08-preview.mp4", full: "assets/reels/reel-08.mp4", ready: false }
+      ];
+
+      const workSection = document.getElementById('work');
+      const ring = document.getElementById('reelRing');
+      const lightbox = document.getElementById('reelLightbox');
+      const lbClose = document.getElementById('lbClose');
+      const lbVideo = document.getElementById('lbVideo');
+      const lbPlaceholder = document.getElementById('lbPlaceholder');
+      const lbTitle = document.getElementById('lbTitle');
+      const lbCat = document.getElementById('lbCat');
+      const lbPath = document.getElementById('lbPath');
+
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const count = reels.length;
+      const step = 360 / count;
+      const cards = [];
+
+      /* ---------- Build cards ---------- */
+      reels.forEach((reel, i) => {
+        const hasMedia = reel.ready !== false;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'reel-card';
+        btn.setAttribute('role', 'listitem');
+        btn.setAttribute('aria-label', `${reel.title} — ${reel.category}`);
+        btn.style.setProperty('--angle', `${i * step}deg`);
+
+        let previewEl = null;
+        if (hasMedia && reel.poster) {
+          const img = document.createElement('img');
+          img.className = 'reel-poster';
+          img.src = reel.poster;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.addEventListener('error', () => { img.remove(); });
+          btn.appendChild(img);
+        } else {
+          const ph = document.createElement('div');
+          ph.className = 'reel-placeholder';
+          const span = document.createElement('span');
+          span.textContent = reel.title;
+          ph.appendChild(span);
+          btn.appendChild(ph);
+        }
+
+        if (hasMedia && reel.preview) {
+          previewEl = document.createElement('video');
+          previewEl.className = 'reel-preview';
+          previewEl.muted = true;
+          previewEl.loop = true;
+          previewEl.playsInline = true;
+          previewEl.preload = 'none';
+          previewEl.dataset.src = reel.preview;
+          previewEl.addEventListener('error', () => {
+            previewEl.dataset.failed = '1';
+            btn.classList.remove('is-playing');
+          });
+          btn.appendChild(previewEl);
+        }
+
+        const overlay = document.createElement('span');
+        overlay.className = 'reel-overlay';
+        const titleEl = document.createElement('span');
+        titleEl.className = 'reel-title';
+        titleEl.textContent = reel.title;
+        const catEl = document.createElement('span');
+        catEl.className = 'reel-cat';
+        catEl.textContent = reel.category;
+        overlay.appendChild(titleEl);
+        overlay.appendChild(catEl);
+        btn.appendChild(overlay);
+
+        const playIcon = document.createElement('span');
+        playIcon.className = 'reel-play';
+        playIcon.setAttribute('aria-hidden', 'true');
+        btn.appendChild(playIcon);
+
+        btn.addEventListener('click', () => openLightbox(reel, btn));
+        ring.appendChild(btn);
+
+        cards.push({ btn, previewEl, baseAngle: i * step, loaded: false, playing: false });
+      });
+
+      /* ---------- Lightbox ---------- */
+      let lastTrigger = null;
+
+      function openLightbox(reel, trigger) {
+        lastTrigger = trigger;
+        const hasMedia = reel.ready !== false && Boolean(reel.full);
+        lbTitle.textContent = reel.title;
+        lbCat.textContent = reel.category;
+        lbPath.textContent = reel.full || '';
+
+        pauseAllPreviews();
+
+        if (hasMedia) {
+          lbPlaceholder.hidden = true;
+          lbVideo.hidden = false;
+          lbVideo.src = reel.full;
+          lbVideo.currentTime = 0;
+          const p = lbVideo.play();
+          if (p && p.catch) p.catch(() => { });
+          lbVideo.onerror = () => {
+            lbVideo.hidden = true;
+            lbPlaceholder.hidden = false;
+          };
+        } else {
+          lbVideo.hidden = true;
+          lbPlaceholder.hidden = false;
+        }
+
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        if (lightbox.hidden) return;
+        lightbox.hidden = true;
+        lbVideo.pause();
+        lbVideo.currentTime = 0;
+        lbVideo.removeAttribute('src');
+        lbVideo.load();
+        document.body.style.overflow = '';
+        if (lastTrigger) {
+          lastTrigger.focus();
+          lastTrigger = null;
+        }
+      }
+
+      lbClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+      });
+
+      /* ---------- Preview video control ---------- */
+      function pauseAllPreviews() {
+        cards.forEach((item) => {
+          if (item.previewEl && item.playing) {
+            item.previewEl.pause();
+            item.playing = false;
+            item.btn.classList.remove('is-playing');
+          }
+        });
+      }
+
+      /* ---------- 3D ring scroll + auto-rotation ---------- */
+      if (!reducedMotion) {
+        let rafId = 0;
+        let isVisible = false;
+        let autoAngle = 0;
+        let lastScrollTime = 0;
+
+        function getScrollAngle() {
+          const rect = workSection.getBoundingClientRect();
+          const scrollable = Math.max(1, workSection.offsetHeight - window.innerHeight);
+          const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+          return -progress * 360;
+        }
+
+        function updateRing(totalAngle) {
+          ring.style.transform = `rotateY(${totalAngle.toFixed(3)}deg)`;
+
+          cards.forEach((item) => {
+            const mod = (((item.baseAngle + totalAngle) % 360) + 360) % 360;
+            const angleFromFront = mod > 180 ? 360 - mod : mod;
+            const opacity = Math.max(0.3, 1 - angleFromFront / 180);
+            item.btn.style.opacity = opacity.toFixed(3);
+
+            const v = item.previewEl;
+            if (!v || v.dataset.failed === '1') return;
+
+            if (!item.loaded && angleFromFront <= 65 && v.dataset.src) {
+              v.src = v.dataset.src;
+              item.loaded = true;
+            }
+
+            if (angleFromFront <= 25 && lightbox.hidden) {
+              if (!item.playing) {
+                item.playing = true;
+                const p = v.play();
+                if (p && p.then) {
+                  p.then(() => {
+                    if (item.playing) item.btn.classList.add('is-playing');
+                  }).catch(() => {
+                    item.playing = false;
+                  });
+                }
+              }
+            } else if (item.playing) {
+              v.pause();
+              item.playing = false;
+              item.btn.classList.remove('is-playing');
+            }
+          });
+        }
+
+        function tick(now) {
+          if (!isVisible) {
+            rafId = 0;
+            return;
+          }
+          const isScrolling = now - lastScrollTime < 220;
+          if (!isScrolling && lightbox.hidden) {
+            autoAngle -= 0.02;
+          }
+          updateRing(getScrollAngle() + autoAngle);
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function startLoop() {
+          if (!rafId && isVisible) {
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        window.addEventListener('scroll', () => {
+          lastScrollTime = performance.now();
+          if (isVisible) {
+            updateRing(getScrollAngle() + autoAngle);
+          }
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+          if (isVisible) {
+            updateRing(getScrollAngle() + autoAngle);
+          }
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            isVisible = entry.isIntersecting;
+            if (isVisible) {
+              startLoop();
+            } else {
+              if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = 0;
+              }
+              pauseAllPreviews();
+            }
+          });
+        }, { threshold: 0.01 });
+
+        observer.observe(workSection);
+        updateRing(getScrollAngle() + autoAngle);
+      }
+    }
+  </script>
+</body>
+
+</html>
