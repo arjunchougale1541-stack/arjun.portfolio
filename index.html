@@ -1431,7 +1431,7 @@ void main(){
   <div class="reel-lightbox" id="reelLightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
     <button type="button" class="lb-close" id="lbClose" aria-label="Close video">&times;</button>
     <div class="lb-frame">
-      <video class="lb-video" id="lbVideo" controls playsinline hidden></video>
+      <video class="lb-video" id="lbVideo" controls playsinline preload="none" hidden></video>
       <div class="lb-placeholder" id="lbPlaceholder" hidden>
         <h3 id="lbTitle"></h3>
         <p id="lbCat"></p>
@@ -1544,6 +1544,7 @@ void main(){
       function openLightbox(reel, trigger) {
         lastTrigger = trigger;
         const hasMedia = reel.ready !== false && Boolean(reel.full);
+        lightbox.classList.toggle('is-landscape', Boolean(reel.landscape));
         lbTitle.textContent = reel.title;
         lbCat.textContent = reel.category;
         lbPath.textContent = reel.full || '';
@@ -1574,6 +1575,7 @@ void main(){
       function closeLightbox() {
         if (lightbox.hidden) return;
         lightbox.hidden = true;
+        lightbox.classList.remove('is-landscape');
         lbVideo.pause();
         lbVideo.currentTime = 0;
         lbVideo.removeAttribute('src');
@@ -1586,6 +1588,7 @@ void main(){
       }
 
       lbClose.addEventListener('click', closeLightbox);
+      window.openPortfolioLightbox = openLightbox;
       lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox) closeLightbox();
       });
@@ -1705,6 +1708,771 @@ void main(){
         observer.observe(workSection);
         updateRing(getScrollAngle() + autoAngle);
       }
+    }
+  </script>
+
+  <!-- ============ HORIZONTAL EDITS (FILMS) ============ -->
+  <style>
+    .films {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: clamp(72px, 8vw, 120px) 0 clamp(64px, 7vw, 108px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg);
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: clamp(28px, 2.6vw, 50px) clamp(28px, 2.6vw, 50px);
+      background-position: center top;
+      overflow-x: clip;
+      --filmW: 560px;
+      --filmH: 315px;
+      --filmGap: 0.52;
+    }
+
+    @media (max-width: 1023px) {
+      .films {
+        --filmW: 440px;
+        --filmH: 248px;
+        --filmGap: 0.52;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .films {
+        --filmW: 300px;
+        --filmH: 169px;
+        --filmGap: 0.38;
+      }
+    }
+
+    .films-head {
+      text-align: center;
+      padding: 0 20px;
+      margin-bottom: clamp(28px, 4vw, 56px);
+    }
+
+    .films-title {
+      margin: 0;
+      font: 400 clamp(38px, 5vw, 72px)/1 Anton, Impact, sans-serif;
+      letter-spacing: 0.01em;
+      color: #2f2f36;
+    }
+
+    .films-sub {
+      margin: clamp(6px, 0.8vw, 12px) 0 0;
+      font: 500 clamp(14px, 1.2vw, 20px)/1.3 Poppins, system-ui, sans-serif;
+      color: #3a1fb8;
+    }
+
+    .films-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 1440px;
+      padding: 0 clamp(12px, 3vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .films-stage {
+      position: relative;
+      width: 100%;
+      height: calc(var(--filmH) + 110px);
+      display: grid;
+      place-items: center;
+      perspective: 1100px;
+      perspective-origin: 50% 50%;
+      touch-action: pan-y;
+    }
+
+    .film-card {
+      position: absolute;
+      width: var(--filmW);
+      height: var(--filmH);
+      margin: 0;
+      padding: 0;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      background: linear-gradient(155deg, #472d97 0%, #3a1fb8 100%);
+      box-shadow: 0 24px 52px rgba(58, 31, 184, 0.24), 0 8px 18px rgba(46, 30, 140, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      overflow: hidden;
+      cursor: pointer;
+      color: #fff;
+      font: inherit;
+      text-align: left;
+      -webkit-appearance: none;
+      appearance: none;
+      transform-style: preserve-3d;
+      will-change: transform, filter, opacity;
+      transition: transform 0.6s cubic-bezier(.22, 1.2, .36, 1), filter 0.4s ease, opacity 0.4s ease, box-shadow 0.3s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .film-card.is-dragging {
+      transition: filter 0.4s ease, opacity 0.4s ease, box-shadow 0.3s ease;
+      cursor: grabbing;
+    }
+
+    .film-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 42%, rgba(255, 255, 255, 0.05) 100%);
+    }
+
+    .film-card.is-active {
+      box-shadow: 0 32px 68px rgba(58, 31, 184, 0.32), 0 10px 24px rgba(46, 30, 140, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .film-card:focus-visible {
+      outline: 3px solid #3a1fb8;
+      outline-offset: 5px;
+    }
+
+    .film-poster,
+    .film-preview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .film-poster {
+      z-index: 0;
+    }
+
+    .film-preview {
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .film-card.is-playing .film-preview {
+      opacity: 1;
+    }
+
+    .film-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .film-placeholder span {
+      font: 400 clamp(24px, 2.8vw, 40px)/1.05 Anton, Impact, sans-serif;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 4px 18px rgba(18, 10, 56, 0.34);
+    }
+
+    @media (max-width: 639px) {
+      .film-placeholder span {
+        font-size: 22px;
+      }
+    }
+
+    .film-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      padding: clamp(24px, 3vw, 44px) clamp(14px, 1.8vw, 24px) clamp(12px, 1.4vw, 20px);
+      background: linear-gradient(to top, rgba(16, 8, 48, 0.88) 0%, rgba(16, 8, 48, 0.42) 55%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .film-title {
+      display: block;
+      font: 600 clamp(14px, 1.2vw, 18px)/1.2 Poppins, system-ui, sans-serif;
+      color: #fff;
+    }
+
+    .film-cat {
+      display: block;
+      margin-top: 2px;
+      font: 400 clamp(11px, 0.95vw, 13px)/1.2 Poppins, system-ui, sans-serif;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .film-play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 4;
+      width: clamp(42px, 3.8vw, 56px);
+      height: clamp(42px, 3.8vw, 56px);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 10px 28px rgba(18, 10, 56, 0.32);
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.86);
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .film-play::before {
+      content: "";
+      margin-left: 3px;
+      border-left: 13px solid #3a1fb8;
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+    }
+
+    .film-card.is-active:hover .film-play,
+    .film-card.is-active:focus-visible .film-play {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .films-nav {
+      position: absolute;
+      top: 50%;
+      z-index: 120;
+      width: 44px;
+      height: 44px;
+      margin-top: -22px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.34));
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      backdrop-filter: blur(18px) saturate(170%);
+      box-shadow: 0 10px 28px rgba(46, 30, 140, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      color: #2f2f36;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .films-nav:hover {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.55));
+      transform: scale(1.06);
+      box-shadow: 0 12px 32px rgba(46, 30, 140, 0.22), inset 0 1px 0 #fff;
+    }
+
+    .films-nav:focus-visible {
+      outline: 3px solid #3a1fb8;
+      outline-offset: 3px;
+    }
+
+    .films-prev {
+      left: clamp(10px, 2.6vw, 40px);
+    }
+
+    .films-next {
+      right: clamp(10px, 2.6vw, 40px);
+    }
+
+    .films-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: clamp(12px, 2vw, 24px);
+    }
+
+    .film-dot {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(71, 45, 151, 0.28);
+      cursor: pointer;
+      transition: width 0.28s cubic-bezier(.22, 1.2, .36, 1), background 0.25s ease;
+    }
+
+    .film-dot.is-active {
+      width: 28px;
+      background: #472d97;
+    }
+
+    .film-dot:focus-visible {
+      outline: 2px solid #3a1fb8;
+      outline-offset: 3px;
+    }
+
+    /* Landscape styling for the shared lightbox when playing horizontal films */
+    .reel-lightbox.is-landscape .lb-frame {
+      max-width: min(92vw, 1120px);
+      max-height: 86vh;
+      max-height: 86svh;
+    }
+
+    .reel-lightbox.is-landscape .lb-video {
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      max-height: 86vh;
+      max-height: 86svh;
+      aspect-ratio: 16 / 9;
+    }
+
+    .reel-lightbox.is-landscape .lb-placeholder {
+      width: min(90vw, 800px);
+      max-height: 80vh;
+      max-height: 80svh;
+      aspect-ratio: 16 / 9;
+    }
+
+    @media (max-width: 639px) {
+      .reel-lightbox.is-landscape .lb-frame {
+        max-width: 100%;
+        height: auto;
+        max-height: 100vh;
+        max-height: 100svh;
+        padding: 0 8px;
+      }
+
+      .reel-lightbox.is-landscape .lb-video {
+        width: 100%;
+        height: auto;
+        max-height: 90svh;
+        border-radius: 12px;
+      }
+
+      .reel-lightbox.is-landscape .lb-placeholder {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .film-card,
+      .film-preview,
+      .film-play,
+      .film-dot,
+      .films-nav {
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <section id="films" class="films" tabindex="-1" aria-labelledby="filmsTitle">
+    <div class="films-head">
+      <h2 id="filmsTitle" class="films-title">Horizontal Edits</h2>
+      <p class="films-sub">YouTube videos, brand films and ads</p>
+    </div>
+
+    <div class="films-wrap" id="filmsWrap">
+      <button type="button" class="films-nav films-prev" id="filmsPrev" aria-label="Previous film">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <div class="films-stage" id="filmsStage" role="region" aria-roledescription="carousel" aria-label="Horizontal video edits"></div>
+
+      <button type="button" class="films-nav films-next" id="filmsNext" aria-label="Next film">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="films-dots" id="filmsDots" role="tablist" aria-label="Choose film"></div>
+  </section>
+
+  <script>
+    {
+      /* ---------- Edit your horizontal (16:9) films here ----------
+         Set ready: true (or remove ready: false) once you add the files to assets/films/. */
+      const films = [
+        { title: "Brand Film", category: "YouTube Video", poster: "assets/films/film-01.webp", preview: "assets/films/film-01-preview.mp4", full: "assets/films/film-01.mp4", ready: false },
+        { title: "Documentary Cut", category: "Brand Film", poster: "assets/films/film-02.webp", preview: "assets/films/film-02-preview.mp4", full: "assets/films/film-02.mp4", ready: false },
+        { title: "Commercial Spot", category: "Ad Campaign", poster: "assets/films/film-03.webp", preview: "assets/films/film-03-preview.mp4", full: "assets/films/film-03.mp4", ready: false },
+        { title: "Founder Story", category: "YouTube Video", poster: "assets/films/film-04.webp", preview: "assets/films/film-04-preview.mp4", full: "assets/films/film-04.mp4", ready: false },
+        { title: "Launch Film", category: "Product Ad", poster: "assets/films/film-05.webp", preview: "assets/films/film-05-preview.mp4", full: "assets/films/film-05.mp4", ready: false }
+      ];
+
+      const section = document.getElementById('films');
+      const wrap = document.getElementById('filmsWrap');
+      const stage = document.getElementById('filmsStage');
+      const dotsWrap = document.getElementById('filmsDots');
+      const prevBtn = document.getElementById('filmsPrev');
+      const nextBtn = document.getElementById('filmsNext');
+      const sharedLightbox = document.getElementById('reelLightbox');
+
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const n = films.length;
+      let active = 0;
+      let nearScreen = false;
+      let onScreen = false;
+      let isHovered = false;
+      let isDragging = false;
+      let suppressClick = false;
+      let autoTimer = 0;
+
+      const items = [];
+      const dots = [];
+
+      /* ---------- Build cards + dots ---------- */
+      films.forEach((film, i) => {
+        const hasMedia = film.ready !== false;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'film-card';
+        card.setAttribute('aria-label', `${film.title} — ${film.category}`);
+
+        let posterEl = null;
+        let previewEl = null;
+
+        if (hasMedia && film.poster) {
+          posterEl = document.createElement('img');
+          posterEl.className = 'film-poster';
+          posterEl.alt = '';
+          posterEl.loading = 'lazy';
+          posterEl.dataset.src = film.poster;
+          posterEl.addEventListener('error', () => { posterEl.remove(); });
+          card.appendChild(posterEl);
+        } else {
+          const ph = document.createElement('div');
+          ph.className = 'film-placeholder';
+          const span = document.createElement('span');
+          span.textContent = film.title;
+          ph.appendChild(span);
+          card.appendChild(ph);
+        }
+
+        if (hasMedia && film.preview) {
+          previewEl = document.createElement('video');
+          previewEl.className = 'film-preview';
+          previewEl.muted = true;
+          previewEl.loop = true;
+          previewEl.playsInline = true;
+          previewEl.preload = 'none';
+          previewEl.dataset.src = film.preview;
+          previewEl.addEventListener('error', () => {
+            previewEl.dataset.failed = '1';
+            card.classList.remove('is-playing');
+          });
+          card.appendChild(previewEl);
+        }
+
+        const overlay = document.createElement('span');
+        overlay.className = 'film-overlay';
+        const titleEl = document.createElement('span');
+        titleEl.className = 'film-title';
+        titleEl.textContent = film.title;
+        const catEl = document.createElement('span');
+        catEl.className = 'film-cat';
+        catEl.textContent = film.category;
+        overlay.appendChild(titleEl);
+        overlay.appendChild(catEl);
+        card.appendChild(overlay);
+
+        const playIcon = document.createElement('span');
+        playIcon.className = 'film-play';
+        playIcon.setAttribute('aria-hidden', 'true');
+        card.appendChild(playIcon);
+
+        card.addEventListener('click', () => {
+          if (suppressClick) {
+            suppressClick = false;
+            return;
+          }
+          if (i !== active) {
+            goTo(i);
+            return;
+          }
+          pauseAllPreviews();
+          if (window.openPortfolioLightbox) {
+            window.openPortfolioLightbox({ ...film, landscape: true }, card);
+          }
+        });
+
+        stage.appendChild(card);
+        items.push({ card, posterEl, previewEl, loadedPoster: false, loadedPreview: false, playing: false });
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'film-dot';
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', `Show ${film.title}`);
+        dot.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(dot);
+        dots.push(dot);
+      });
+
+      /* ---------- Helpers ---------- */
+      function getMetrics() {
+        const cs = getComputedStyle(section);
+        const cardW = parseFloat(cs.getPropertyValue('--filmW')) || 560;
+        const gap = parseFloat(cs.getPropertyValue('--filmGap')) || 0.52;
+        return { cardW, gap };
+      }
+
+      function signedOffset(index) {
+        let off = index - active;
+        if (off > n / 2) off -= n;
+        if (off < -n / 2) off += n;
+        return off;
+      }
+
+      function pauseAllPreviews() {
+        items.forEach((it) => {
+          if (it.previewEl && it.playing) {
+            it.previewEl.pause();
+            it.playing = false;
+            it.card.classList.remove('is-playing');
+          }
+        });
+      }
+
+      function loadPosters() {
+        items.forEach((it) => {
+          if (it.posterEl && !it.loadedPoster && it.posterEl.dataset.src) {
+            it.posterEl.src = it.posterEl.dataset.src;
+            it.loadedPoster = true;
+          }
+        });
+      }
+
+      function syncPreviews() {
+        items.forEach((it, i) => {
+          const v = it.previewEl;
+          if (!v || v.dataset.failed === '1') return;
+          const shouldPlay = nearScreen && onScreen && i === active && sharedLightbox.hidden;
+          if (shouldPlay) {
+            if (!it.loadedPreview && v.dataset.src) {
+              v.src = v.dataset.src;
+              it.loadedPreview = true;
+            }
+            if (!it.playing) {
+              it.playing = true;
+              const p = v.play();
+              if (p && p.then) {
+                p.then(() => {
+                  if (it.playing) it.card.classList.add('is-playing');
+                }).catch(() => {
+                  it.playing = false;
+                });
+              }
+            }
+          } else if (it.playing) {
+            v.pause();
+            it.playing = false;
+            it.card.classList.remove('is-playing');
+          }
+        });
+      }
+
+      function render(dragX = 0) {
+        const { cardW, gap } = getMetrics();
+        items.forEach((it, i) => {
+          const off = signedOffset(i);
+          const absOff = Math.abs(off);
+          const isActive = off === 0;
+          const visible = absOff <= 2;
+
+          it.card.classList.toggle('is-active', isActive);
+          it.card.style.zIndex = String(100 - absOff);
+          it.card.tabIndex = visible ? 0 : -1;
+          it.card.setAttribute('aria-hidden', visible ? 'false' : 'true');
+
+          if (!visible) {
+            it.card.style.opacity = '0';
+            it.card.style.pointerEvents = 'none';
+            return;
+          }
+
+          const x = off * cardW * gap + (isActive ? dragX : 0);
+          const rz = off * 12 + (isActive ? dragX * 0.015 : 0);
+          const y = absOff * 10 - (isActive ? 22 : 0);
+          const tz = -absOff * 140;
+          const rx = isActive ? 0 : 12;
+          const scale = isActive ? 1.03 : 0.94;
+          const blurPx = absOff * 3;
+          const bright = Math.max(0.4, 1 - absOff * 0.12);
+
+          it.card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${tz}px) rotateX(${rx}deg) rotateZ(${rz.toFixed(2)}deg) scale(${scale})`;
+          it.card.style.filter = `blur(${blurPx}px) brightness(${bright.toFixed(2)})`;
+          it.card.style.opacity = '1';
+          it.card.style.pointerEvents = 'auto';
+        });
+
+        dots.forEach((dot, i) => {
+          const isAct = i === active;
+          dot.classList.toggle('is-active', isAct);
+          dot.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+
+        syncPreviews();
+      }
+
+      function goTo(index) {
+        active = ((index % n) + n) % n;
+        render();
+        resetAutoAdvance();
+      }
+
+      function step(delta) {
+        goTo(active + delta);
+      }
+
+      /* ---------- Auto-advance (every 4s) ---------- */
+      function stopAutoAdvance() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = 0;
+        }
+      }
+
+      function resetAutoAdvance() {
+        stopAutoAdvance();
+        if (reducedMotion || !onScreen || isHovered || isDragging || !sharedLightbox.hidden) return;
+        autoTimer = setInterval(() => {
+          if (!onScreen || isHovered || isDragging || !sharedLightbox.hidden) {
+            stopAutoAdvance();
+            return;
+          }
+          active = (active + 1) % n;
+          render();
+        }, 4000);
+      }
+
+      /* ---------- Controls: buttons, hover, keyboard ---------- */
+      prevBtn.addEventListener('click', () => step(-1));
+      nextBtn.addEventListener('click', () => step(1));
+
+      wrap.addEventListener('mouseenter', () => {
+        isHovered = true;
+        stopAutoAdvance();
+      });
+      wrap.addEventListener('mouseleave', () => {
+        isHovered = false;
+        resetAutoAdvance();
+      });
+
+      section.addEventListener('keydown', (e) => {
+        if (!sharedLightbox.hidden) return;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          step(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          step(1);
+        }
+      });
+
+      /* ---------- Swipe / drag on active card ---------- */
+      let dragStartX = 0;
+      let dragStartTime = 0;
+      let dragDeltaX = 0;
+      let activePointerId = null;
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        const activeCard = items[active].card;
+        if (!activeCard.contains(e.target)) return;
+        isDragging = true;
+        suppressClick = false;
+        activePointerId = e.pointerId;
+        dragStartX = e.clientX;
+        dragStartTime = performance.now();
+        dragDeltaX = 0;
+        activeCard.classList.add('is-dragging');
+        if (activeCard.setPointerCapture) {
+          try { activeCard.setPointerCapture(e.pointerId); } catch (_) { }
+        }
+        stopAutoAdvance();
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!isDragging || e.pointerId !== activePointerId) return;
+        dragDeltaX = e.clientX - dragStartX;
+        if (Math.abs(dragDeltaX) > 6) {
+          render(dragDeltaX);
+        }
+      });
+
+      function endDrag(e) {
+        if (!isDragging || (e.pointerId !== undefined && e.pointerId !== activePointerId)) return;
+        const activeCard = items[active].card;
+        activeCard.classList.remove('is-dragging');
+        if (activeCard.releasePointerCapture && activePointerId !== null) {
+          try { activeCard.releasePointerCapture(activePointerId); } catch (_) { }
+        }
+        const elapsed = Math.max(1, performance.now() - dragStartTime);
+        const velocity = dragDeltaX / elapsed; // px/ms
+        const { cardW } = getMetrics();
+        const threshold = cardW * 0.22;
+
+        isDragging = false;
+        activePointerId = null;
+
+        if (Math.abs(dragDeltaX) > 10) {
+          suppressClick = true;
+          setTimeout(() => { suppressClick = false; }, 60);
+        }
+
+        if (dragDeltaX <= -threshold || (velocity < -0.35 && dragDeltaX < -24)) {
+          step(1);
+        } else if (dragDeltaX >= threshold || (velocity > 0.35 && dragDeltaX > 24)) {
+          step(-1);
+        } else {
+          render(0);
+          resetAutoAdvance();
+        }
+        dragDeltaX = 0;
+      }
+
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+
+      /* ---------- Pause auto-advance + previews while lightbox is open ---------- */
+      const lbObserver = new MutationObserver(() => {
+        if (sharedLightbox.hidden) {
+          syncPreviews();
+          resetAutoAdvance();
+        } else {
+          pauseAllPreviews();
+          stopAutoAdvance();
+        }
+      });
+      lbObserver.observe(sharedLightbox, { attributes: true, attributeFilter: ['hidden'] });
+
+      /* ---------- Lazy load (200px margin) + visibility observer ---------- */
+      const preloadObserver = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          nearScreen = true;
+          loadPosters();
+          syncPreviews();
+          preloadObserver.disconnect();
+        }
+      }, { rootMargin: '200px' });
+      preloadObserver.observe(section);
+
+      const visObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          onScreen = entry.isIntersecting;
+          if (onScreen) {
+            syncPreviews();
+            resetAutoAdvance();
+          } else {
+            pauseAllPreviews();
+            stopAutoAdvance();
+          }
+        });
+      }, { threshold: 0.15 });
+      visObserver.observe(section);
+
+      window.addEventListener('resize', () => render());
+      render();
     }
   </script>
 </body>
