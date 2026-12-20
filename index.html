@@ -4167,7 +4167,7 @@ void main(){
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 7 10-7"/></svg>
               <span>Let's Talk &rarr;</span>
             </a>
-            <a class="c-btn c-btn-glass" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener noreferrer" aria-label="Message Arjun Chougale on WhatsApp">
+            <a class="c-btn c-btn-glass" id="whatsappBtn" href="https://wa.me/919022664618?text=Hi%20Arjun!%20I%20came%20across%20your%20portfolio%20website%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you." target="_blank" rel="noopener noreferrer" aria-label="Message Arjun Chougale on WhatsApp">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
               <span>WhatsApp Me</span>
             </a>
@@ -4176,17 +4176,17 @@ void main(){
         </div>
 
         <nav class="c-socials" aria-label="Social media profiles">
-          <a class="c-social" href="https://instagram.com/heyy_arjun" target="_blank" rel="noopener noreferrer" aria-label="Arjun Chougale on Instagram (opens in a new tab)">
+          <a class="c-social" href="https://instagram.com/axial_graphic" target="_blank" rel="noopener noreferrer" aria-label="Arjun Chougale on Instagram (opens in a new tab)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
             <span>Instagram</span>
             <span class="c-arrow-ext" aria-hidden="true">&#8599;</span>
           </a>
-          <a class="c-social" href="BEHANCE_URL_HERE" target="_blank" rel="noopener noreferrer" aria-label="Arjun Chougale on Behance (opens in a new tab)">
+          <a class="c-social" href="https://www.behance.net/arjunchougale" target="_blank" rel="noopener noreferrer" aria-label="Arjun Chougale on Behance (opens in a new tab)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5.5a3 3 0 0 1 0 6H3V7z"/><path d="M3 13h6a3 3 0 0 1 0 6H3v-6z"/><path d="M15 13h6a3 3 0 0 0-6 0zm0 0a3 3 0 0 0 5.5 1.8"/><path d="M15.5 7h4.5"/></svg>
             <span>Behance</span>
             <span class="c-arrow-ext" aria-hidden="true">&#8599;</span>
           </a>
-          <a class="c-social" href="LINKEDIN_URL_HERE" target="_blank" rel="noopener noreferrer" aria-label="Arjun Chougale on LinkedIn (opens in a new tab)">
+          <a class="c-social" href="https://www.linkedin.com/in/arjun-chougale-969a26326/" target="_blank" rel="noopener noreferrer" aria-label="Arjun Chougale on LinkedIn (opens in a new tab)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7"/><circle cx="8" cy="7.5" r="0.8" fill="currentColor" stroke="none"/><path d="M12 17v-7m0 2.5a2.5 2.5 0 0 1 5 0V17"/></svg>
             <span>LinkedIn</span>
             <span class="c-arrow-ext" aria-hidden="true">&#8599;</span>
@@ -4204,6 +4204,11 @@ void main(){
   <script>
     {
       const contact = document.getElementById('contact');
+      const whatsappBtn = document.getElementById('whatsappBtn');
+      if (whatsappBtn) {
+        const waText = "Hi Arjun! I came across your portfolio website and I'd like to discuss a project with you.";
+        whatsappBtn.href = "https://wa.me/919022664618?text=" + encodeURIComponent(waText);
+      }
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) {
         contact.classList.add('is-visible');
