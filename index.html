@@ -503,7 +503,8 @@
 
     <aside class="hero-about" aria-label="About me">
       <div class="about-copy">
-        <p class="about-text">Hi, I'm Arjun, a video editor and graphic designer based in Mumbai. For 2.5+ years I've been turning raw footage into reels, ads and brand films that make people stop scrolling, for finance, real estate, fashion and product brands.</p>
+        <h2 class="about-heading">Hi, I'm <span class="about-name">Arjun</span></h2>
+        <p class="about-text">A video editor and graphic designer based in Mumbai. For 2.5+ years I've been turning raw footage into reels, ads and brand films that make people stop scrolling, for finance, real estate, fashion and product brands.</p>
       </div>
     </aside>
 
@@ -512,7 +513,8 @@
   </main>
 
   <section class="hero-about-band" aria-label="About me">
-    <p class="about-text">Hi, I'm Arjun, a video editor and graphic designer based in Mumbai. For 2.5+ years I've been turning raw footage into reels, ads and brand films that make people stop scrolling, for finance, real estate, fashion and product brands.</p>
+    <h2 class="about-heading">Hi, I'm <span class="about-name">Arjun</span></h2>
+    <p class="about-text">A video editor and graphic designer based in Mumbai. For 2.5+ years I've been turning raw footage into reels, ads and brand films that make people stop scrolling, for finance, real estate, fashion and product brands.</p>
   </section>
 
   <style>
@@ -525,15 +527,32 @@
       pointer-events: auto;
     }
 
-    .about-copy {
+    .hero-about .about-heading {
       opacity: 0;
       transform: translateY(60px);
       transition: opacity 1.15s cubic-bezier(.16, 1, .3, 1) .12s, transform 1.15s cubic-bezier(.16, 1, .3, 1) .12s;
     }
 
-    .s-editor .about-copy {
+    .hero-about .about-text {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: opacity 1.15s cubic-bezier(.16, 1, .3, 1) .24s, transform 1.15s cubic-bezier(.16, 1, .3, 1) .24s;
+    }
+
+    .s-editor .hero-about .about-heading,
+    .s-editor .hero-about .about-text {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    .about-heading {
+      margin: 0 0 clamp(10px, 1vw, 20px);
+      font: 400 clamp(40px, 3.6vw, 88px)/1 Anton, Impact, sans-serif;
+      color: #ffffff;
+    }
+
+    .about-name {
+      color: #b9adff;
     }
 
     .about-text {
@@ -550,6 +569,11 @@
         width: min(35vw, 720px);
       }
 
+      .about-heading {
+        font-size: 56px;
+        margin-bottom: 10px;
+      }
+
       .about-text {
         font-size: 20px;
         line-height: 1.45;
@@ -561,6 +585,11 @@
       .hero-about {
         bottom: clamp(22px, 3.6vh, 44px);
         width: min(34vw, 465px);
+      }
+
+      .about-heading {
+        font-size: clamp(32px, 3.2vw, 48px);
+        margin-bottom: 8px;
       }
 
       .about-text {
@@ -575,6 +604,11 @@
         left: 20px;
         bottom: 18px;
         width: min(33vw, 350px);
+      }
+
+      .about-heading {
+        font-size: 32px;
+        margin-bottom: 6px;
       }
 
       .about-text {
@@ -604,6 +638,11 @@
         display: block;
       }
 
+      .hero-about-band .about-heading {
+        font-size: clamp(32px, 9vw, 48px);
+        margin-bottom: 10px;
+      }
+
       .hero-about-band .about-text {
         font-size: 15px;
         line-height: 1.6;
@@ -612,7 +651,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .about-copy {
+      .hero-about .about-heading,
+      .hero-about .about-text {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
