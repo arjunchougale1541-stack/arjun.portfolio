@@ -1713,7 +1713,7 @@ void main(){
       position: relative;
       min-height: 100vh;
       min-height: 100svh;
-      padding: clamp(72px, 8vw, 120px) 0 clamp(64px, 7vw, 108px);
+      padding: clamp(82px, 7.5vh, 110px) 0 clamp(24px, 3.5vh, 44px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1726,6 +1726,9 @@ void main(){
       --filmW: 560px;
       --filmH: 315px;
       --filmGap: 0.52;
+      --filmScale: 1;
+      --filmStageH: 425px;
+      --filmPersp: 1100px;
     }
 
     @media (max-width: 1023px) {
@@ -1738,16 +1741,20 @@ void main(){
 
     @media (max-width: 639px) {
       .films {
+        padding: clamp(72px, 8vw, 120px) 0 clamp(64px, 7vw, 108px);
         --filmW: 300px;
         --filmH: 169px;
         --filmGap: 0.38;
+        --filmScale: 1;
+        --filmStageH: 279px;
+        --filmPersp: 1100px;
       }
     }
 
     .films-head {
       text-align: center;
       padding: 0 20px;
-      margin-bottom: clamp(28px, 4vw, 56px);
+      margin-bottom: clamp(16px, 2.4vh, 32px);
     }
 
     .films-title {
@@ -1766,8 +1773,7 @@ void main(){
     .films-wrap {
       position: relative;
       width: 100%;
-      max-width: 1440px;
-      padding: 0 clamp(12px, 3vw, 48px);
+      padding: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1776,10 +1782,10 @@ void main(){
     .films-stage {
       position: relative;
       width: 100%;
-      height: calc(var(--filmH) + 110px);
+      height: var(--filmStageH);
       display: grid;
       place-items: center;
-      perspective: 1100px;
+      perspective: var(--filmPersp);
       perspective-origin: 50% 50%;
       touch-action: pan-y;
     }
@@ -1886,21 +1892,21 @@ void main(){
       right: 0;
       bottom: 0;
       z-index: 3;
-      padding: clamp(24px, 3vw, 44px) clamp(14px, 1.8vw, 24px) clamp(12px, 1.4vw, 20px);
+      padding: calc(32px * var(--filmScale, 1)) calc(20px * var(--filmScale, 1)) calc(16px * var(--filmScale, 1));
       background: linear-gradient(to top, rgba(16, 8, 48, 0.88) 0%, rgba(16, 8, 48, 0.42) 55%, transparent 100%);
       pointer-events: none;
     }
 
     .film-title {
       display: block;
-      font: 600 clamp(14px, 1.2vw, 18px)/1.2 Poppins, system-ui, sans-serif;
+      font: 600 clamp(14px, calc(16.5px * var(--filmScale, 1)), 28px)/1.2 Poppins, system-ui, sans-serif;
       color: #fff;
     }
 
     .film-cat {
       display: block;
       margin-top: 2px;
-      font: 400 clamp(11px, 0.95vw, 13px)/1.2 Poppins, system-ui, sans-serif;
+      font: 400 clamp(11px, calc(12.5px * var(--filmScale, 1)), 19px)/1.2 Poppins, system-ui, sans-serif;
       color: rgba(255, 255, 255, 0.8);
     }
 
@@ -1909,8 +1915,8 @@ void main(){
       left: 50%;
       top: 50%;
       z-index: 4;
-      width: clamp(42px, 3.8vw, 56px);
-      height: clamp(42px, 3.8vw, 56px);
+      width: clamp(42px, calc(52px * var(--filmScale, 1)), 84px);
+      height: clamp(42px, calc(52px * var(--filmScale, 1)), 84px);
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.95);
       box-shadow: 0 10px 28px rgba(18, 10, 56, 0.32);
@@ -1925,9 +1931,34 @@ void main(){
     .film-play::before {
       content: "";
       margin-left: 3px;
-      border-left: 13px solid #3a1fb8;
-      border-top: 8px solid transparent;
-      border-bottom: 8px solid transparent;
+      border-left: clamp(11px, calc(13px * var(--filmScale, 1)), 20px) solid #3a1fb8;
+      border-top: clamp(7px, calc(8px * var(--filmScale, 1)), 12px) solid transparent;
+      border-bottom: clamp(7px, calc(8px * var(--filmScale, 1)), 12px) solid transparent;
+    }
+
+    @media (max-width: 639px) {
+      .film-overlay {
+        padding: 24px 14px 12px;
+      }
+
+      .film-title {
+        font-size: 14px;
+      }
+
+      .film-cat {
+        font-size: 11px;
+      }
+
+      .film-play {
+        width: 42px;
+        height: 42px;
+      }
+
+      .film-play::before {
+        border-left-width: 12px;
+        border-top-width: 7px;
+        border-bottom-width: 7px;
+      }
     }
 
     .film-card.is-active:hover .film-play,
@@ -1968,11 +1999,21 @@ void main(){
     }
 
     .films-prev {
-      left: clamp(10px, 2.6vw, 40px);
+      left: var(--filmPrevLeft, clamp(10px, 2.6vw, 40px));
     }
 
     .films-next {
-      right: clamp(10px, 2.6vw, 40px);
+      right: var(--filmNextRight, clamp(10px, 2.6vw, 40px));
+    }
+
+    @media (max-width: 639px) {
+      .films-prev {
+        left: 10px;
+      }
+
+      .films-next {
+        right: 10px;
+      }
     }
 
     .films-dots {
@@ -1980,7 +2021,7 @@ void main(){
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin-top: clamp(12px, 2vw, 24px);
+      margin-top: clamp(10px, 1.8vh, 22px);
     }
 
     .film-dot {
@@ -2088,11 +2129,10 @@ void main(){
       /* ---------- Edit your horizontal (16:9) films here ----------
          Set ready: true (or remove ready: false) once you add the files to assets/films/. */
       const films = [
-        { title: "Brand Film", category: "YouTube Video", poster: "assets/films/film-01.webp", preview: "assets/films/film-01-preview.mp4", full: "assets/films/film-01.mp4", ready: false },
-        { title: "Fortune Wealth Story", category: "Brand Film", poster: "assets/films/film-02.webp", preview: "assets/films/film-02-preview.mp4", full: "assets/films/film-02.mp4", ready: true },
-        { title: "The Ascent — Fortune Wealth", category: "Motion Graphics Film", poster: "assets/films/film-03.webp", preview: "assets/films/film-03-preview.mp4", full: "assets/films/film-03.mp4", ready: true },
-        { title: "Kshoni BioEnzymes", category: "Brand Film", poster: "assets/films/film-04.webp", preview: "assets/films/film-04-preview.mp4", full: "assets/films/film-04.mp4", ready: true },
-        { title: "Motilal Oswal — Peak", category: "Styled Brand Edit", poster: "assets/films/film-05.webp", preview: "assets/films/film-05-preview.mp4", full: "assets/films/film-05.mp4", ready: true }
+        { title: "The Day the Markets Crashed", category: "Cinematic Brand Ad · Fortune Wealth", poster: "assets/films/film-02.webp", preview: "assets/films/film-02-preview.mp4", full: "assets/films/film-02.mp4", ready: true },
+        { title: "Real People. Real Insights.", category: "Motion Graphics Brand Film · Fortune Wealth", poster: "assets/films/film-03.webp", preview: "assets/films/film-03-preview.mp4", full: "assets/films/film-03.mp4", ready: true },
+        { title: "Kshoni: Rooted in Nature", category: "Product Film · Founder Story", poster: "assets/films/film-04.webp", preview: "assets/films/film-04-preview.mp4", full: "assets/films/film-04.mp4", ready: true },
+        { title: "PEAK Terminal by Motilal Oswal", category: "Product Explainer · Motion Graphics", poster: "assets/films/film-05.webp", preview: "assets/films/film-05-preview.mp4", full: "assets/films/film-05.mp4", ready: true }
       ];
 
       const section = document.getElementById('films');
@@ -2205,11 +2245,53 @@ void main(){
       });
 
       /* ---------- Helpers ---------- */
+      let metrics = { cardW: 560, cardH: 315, gap: 0.52, kScale: 1, isPhone: false };
+
+      function computeMetrics() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const isPhone = vw < 640;
+        let cardW, cardH, gap, kScale, stageH, persp;
+
+        if (isPhone) {
+          cardW = 300;
+          cardH = 169;
+          gap = 0.38;
+          kScale = 1;
+          stageH = cardH + 110;
+          persp = 1100;
+          section.style.removeProperty('--filmPrevLeft');
+          section.style.removeProperty('--filmNextRight');
+        } else {
+          const rawW = Math.min(vw * 0.44, (vh - 340) * 16 / 9);
+          cardW = Math.max(300, Math.min(rawW, 1100));
+          cardH = cardW * 9 / 16;
+          gap = 0.52;
+          kScale = cardW / 560;
+          stageH = Math.round(cardH + 120 * kScale);
+          persp = Math.round(1100 * kScale);
+
+          // Place prev/next 44px buttons just outside the fanned side cards
+          const sideHalf = cardW * gap + cardW * 0.5 * 0.94;
+          const arrowDist = Math.min(vw / 2 - 14, sideHalf + 24 + 44);
+          const edgeOffset = Math.max(12, Math.round(vw / 2 - arrowDist));
+          section.style.setProperty('--filmPrevLeft', `${edgeOffset}px`);
+          section.style.setProperty('--filmNextRight', `${edgeOffset}px`);
+        }
+
+        section.style.setProperty('--filmW', `${cardW.toFixed(1)}px`);
+        section.style.setProperty('--filmH', `${cardH.toFixed(1)}px`);
+        section.style.setProperty('--filmGap', String(gap));
+        section.style.setProperty('--filmScale', kScale.toFixed(4));
+        section.style.setProperty('--filmStageH', `${stageH}px`);
+        section.style.setProperty('--filmPersp', `${persp}px`);
+
+        metrics = { cardW, cardH, gap, kScale, isPhone };
+        return metrics;
+      }
+
       function getMetrics() {
-        const cs = getComputedStyle(section);
-        const cardW = parseFloat(cs.getPropertyValue('--filmW')) || 560;
-        const gap = parseFloat(cs.getPropertyValue('--filmGap')) || 0.52;
-        return { cardW, gap };
+        return metrics;
       }
 
       function signedOffset(index) {
@@ -2268,7 +2350,7 @@ void main(){
       }
 
       function render(dragX = 0) {
-        const { cardW, gap } = getMetrics();
+        const { cardW, gap, kScale } = getMetrics();
         items.forEach((it, i) => {
           const off = signedOffset(i);
           const absOff = Math.abs(off);
@@ -2288,14 +2370,14 @@ void main(){
 
           const x = off * cardW * gap + (isActive ? dragX : 0);
           const rz = off * 12 + (isActive ? dragX * 0.015 : 0);
-          const y = absOff * 10 - (isActive ? 22 : 0);
-          const tz = -absOff * 140;
+          const y = absOff * (10 * kScale) - (isActive ? 22 * kScale : 0);
+          const tz = -absOff * (140 * kScale);
           const rx = isActive ? 0 : 12;
           const scale = isActive ? 1.03 : 0.94;
           const blurPx = absOff * 3;
           const bright = Math.max(0.4, 1 - absOff * 0.12);
 
-          it.card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${tz}px) rotateX(${rx}deg) rotateZ(${rz.toFixed(2)}deg) scale(${scale})`;
+          it.card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${tz.toFixed(1)}px) rotateX(${rx}deg) rotateZ(${rz.toFixed(2)}deg) scale(${scale})`;
           it.card.style.filter = `blur(${blurPx}px) brightness(${bright.toFixed(2)})`;
           it.card.style.opacity = '1';
           it.card.style.pointerEvents = 'auto';
@@ -2467,7 +2549,16 @@ void main(){
       }, { threshold: 0.15 });
       visObserver.observe(section);
 
-      window.addEventListener('resize', () => render());
+      let resizeRaf = 0;
+      window.addEventListener('resize', () => {
+        if (resizeRaf) return;
+        resizeRaf = requestAnimationFrame(() => {
+          resizeRaf = 0;
+          computeMetrics();
+          render();
+        });
+      });
+      computeMetrics();
       render();
     }
   </script>
