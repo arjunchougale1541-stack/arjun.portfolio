@@ -2571,7 +2571,7 @@ void main(){
       position: relative;
       min-height: 100vh;
       min-height: 100svh;
-      padding: clamp(92px, 8vh, 128px) clamp(16px, 3vw, 48px) clamp(56px, 7vh, 88px);
+      padding: clamp(84px, 7.5vh, 118px) clamp(16px, 3vw, 48px) clamp(28px, 4vh, 52px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2581,6 +2581,11 @@ void main(){
       background-size: clamp(28px, 2.6vw, 50px) clamp(28px, 2.6vw, 50px);
       background-position: center top;
       overflow-x: clip;
+      --dFolderW: clamp(220px, min(24vw, 38vh), 560px);
+      --dFolderH: calc(var(--dFolderW) * 0.77);
+      --folderScale: 1;
+      --dCardH: clamp(220px, 50vh, 620px);
+      --dOverlap: -48px;
     }
 
     .design-head {
@@ -2588,7 +2593,7 @@ void main(){
       z-index: 2;
       text-align: center;
       padding: 0 20px;
-      margin-bottom: clamp(44px, 6vh, 76px);
+      margin-bottom: clamp(32px, 5.2vh, 72px);
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
@@ -2600,14 +2605,14 @@ void main(){
 
     .design-title {
       margin: 0;
-      font: 400 clamp(38px, 5vw, 72px)/1 Anton, Impact, sans-serif;
+      font: 400 clamp(48px, 5vw, 120px)/1 Anton, Impact, sans-serif;
       letter-spacing: 0.01em;
       color: #2f2f36;
     }
 
     .design-sub {
-      margin: clamp(6px, 0.8vw, 12px) 0 0;
-      font: 500 clamp(14px, 1.2vw, 20px)/1.3 Poppins, system-ui, sans-serif;
+      margin: clamp(6px, 0.8vw, 14px) 0 0;
+      font: 500 clamp(16px, 1.2vw, 28px)/1.3 Poppins, system-ui, sans-serif;
       color: #3a1fb8;
     }
 
@@ -2618,26 +2623,23 @@ void main(){
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: clamp(32px, 4.5vw, 72px);
+      gap: clamp(24px, 3vw, 80px);
       width: 100%;
-      max-width: 1200px;
     }
 
     .design-folder {
       position: relative;
-      width: 300px;
-      height: 230px;
+      width: var(--dFolderW);
       padding: 0;
       border: 0;
       background: transparent;
       cursor: pointer;
-      perspective: 800px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      gap: clamp(14px, 1.2vw, 22px);
       -webkit-appearance: none;
       appearance: none;
-      margin-bottom: 34px;
       transition: opacity 0.35s ease, transform 0.45s cubic-bezier(.22, 1.2, .36, 1);
     }
 
@@ -2655,6 +2657,26 @@ void main(){
 
     .design.is-open .design-folder.is-source {
       transform: scale(0.95);
+    }
+
+    /* Fixed 300x230 inner folder scaled smoothly to match --dFolderW */
+    .folder-box {
+      position: relative;
+      width: var(--dFolderW);
+      height: var(--dFolderH);
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
+    .folder-art {
+      position: relative;
+      width: 300px;
+      height: 230px;
+      flex: 0 0 auto;
+      perspective: 800px;
+      transform: scale(var(--folderScale, 1));
+      transform-origin: center center;
     }
 
     .folder-shadow {
@@ -2705,12 +2727,12 @@ void main(){
       z-index: 2;
     }
 
-    /* Tucked photo cards peeking above the front flap */
+    /* Tucked photo cards peeking ~18-21% above the front flap */
     .folder-peeks {
       position: absolute;
-      left: 16px;
-      right: 16px;
-      top: 30px;
+      left: 14px;
+      right: 14px;
+      top: 20px;
       bottom: 24px;
       z-index: 3;
       pointer-events: none;
@@ -2719,10 +2741,10 @@ void main(){
     .folder-peek {
       position: absolute;
       left: 50%;
-      top: 6px;
-      width: 112px;
-      height: 132px;
-      margin-left: -56px;
+      top: 0;
+      width: 118px;
+      height: 138px;
+      margin-left: -59px;
       border-radius: 10px;
       border: 3px solid #fff;
       background: linear-gradient(155deg, #745ad4 0%, #472d97 100%);
@@ -2785,16 +2807,13 @@ void main(){
     }
 
     .folder-label {
-      position: absolute;
-      left: 50%;
-      bottom: -36px;
-      transform: translateX(-50%);
+      position: relative;
       white-space: nowrap;
-      padding: 6px 14px;
+      padding: clamp(7px, 0.55vw, 11px) clamp(14px, 1.1vw, 22px);
       border-radius: 999px;
       background: rgba(30, 20, 80, 0.85);
       color: #fff;
-      font: 500 14px/1 Poppins, system-ui, sans-serif;
+      font: 500 clamp(13px, 0.9vw, 20px)/1 Poppins, system-ui, sans-serif;
       box-shadow: 0 6px 16px rgba(30, 20, 80, 0.2);
       z-index: 5;
     }
@@ -2846,7 +2865,7 @@ void main(){
 
     .design-open-title {
       margin: 0;
-      font: 400 clamp(28px, 3.6vw, 48px)/1 Anton, Impact, sans-serif;
+      font: 400 clamp(48px, 5vw, 120px)/1 Anton, Impact, sans-serif;
       color: #2f2f36;
       text-align: center;
       pointer-events: none;
@@ -2857,26 +2876,25 @@ void main(){
       align-items: center;
       justify-content: center;
       width: 100%;
-      max-width: 1440px;
-      padding: 28px 24px;
+      padding: clamp(24px, 3vh, 44px) clamp(16px, 2.5vw, 48px);
       touch-action: pan-x;
     }
 
     .design-card {
       position: relative;
       flex: 0 0 auto;
-      height: 260px;
+      height: var(--dCardH, clamp(220px, 50vh, 620px));
       width: auto;
       padding: 0;
-      border-radius: 16px;
-      border: 3px solid #fff;
+      border-radius: clamp(14px, 1.2vw, 24px);
+      border: clamp(3px, 0.25vw, 5px) solid #fff;
       background: linear-gradient(155deg, #472d97 0%, #3a1fb8 100%);
       box-shadow: 0 18px 40px rgba(46, 30, 140, 0.24), 0 4px 12px rgba(24, 14, 70, 0.14);
       overflow: hidden;
       cursor: grab;
       color: #fff;
       font: inherit;
-      margin-left: -34px;
+      margin-left: var(--dOverlap, -48px);
       transform: translate3d(0, 0, 0) scale(1);
       transition: transform 0.48s cubic-bezier(.22, 1.2, .36, 1), opacity 0.35s ease, box-shadow 0.3s ease;
       user-select: none;
@@ -2964,11 +2982,11 @@ void main(){
     }
 
     .design-hint {
-      padding: 8px 18px;
+      padding: clamp(8px, 0.6vw, 12px) clamp(18px, 1.3vw, 26px);
       border-radius: 999px;
       background: rgba(30, 20, 80, 0.85);
       color: #fff;
-      font: 500 13px/1.2 Poppins, system-ui, sans-serif;
+      font: 500 clamp(13px, 0.9vw, 20px)/1.2 Poppins, system-ui, sans-serif;
       box-shadow: 0 8px 20px rgba(30, 20, 80, 0.2);
       pointer-events: none;
     }
@@ -2999,33 +3017,22 @@ void main(){
     }
 
     @media (max-width: 639px) {
+      .design {
+        --dFolderW: 240px;
+        --dFolderH: 184px;
+        --folderScale: 0.8;
+      }
+
       .design-folders {
         flex-direction: column;
-        gap: 44px;
+        gap: 36px;
       }
 
       .design-folder {
-        width: 240px;
-        height: 184px;
-        margin-bottom: 24px;
-      }
-
-      .folder-tab {
-        height: 36px;
-      }
-
-      .folder-back {
-        top: 18px;
-      }
-
-      .folder-peek {
-        width: 90px;
-        height: 106px;
-        margin-left: -45px;
+        gap: 12px;
       }
 
       .folder-label {
-        bottom: -32px;
         font-size: 13px;
       }
 
@@ -3373,15 +3380,25 @@ void main(){
         flap.className = 'folder-flap';
         flap.setAttribute('aria-hidden', 'true');
 
+        const box = document.createElement('span');
+        box.className = 'folder-box';
+        box.setAttribute('aria-hidden', 'true');
+
+        const art = document.createElement('span');
+        art.className = 'folder-art';
+
         const label = document.createElement('span');
         label.className = 'folder-label';
         label.textContent = folder.name;
 
-        btn.appendChild(shadow);
-        btn.appendChild(tab);
-        btn.appendChild(back);
-        btn.appendChild(peeks);
-        btn.appendChild(flap);
+        art.appendChild(shadow);
+        art.appendChild(tab);
+        art.appendChild(back);
+        art.appendChild(peeks);
+        art.appendChild(flap);
+        box.appendChild(art);
+
+        btn.appendChild(box);
         btn.appendChild(label);
 
         btn.addEventListener('click', () => openFolder(key));
@@ -3397,6 +3414,66 @@ void main(){
         });
       }
 
+      /* ---------- Site-wide --fit + viewport-scaled folder/card sizing ---------- */
+      let rowMetrics = { cardH: 360, hoverPush: 48, hoverLift: -16 };
+
+      function parseRatio(ratioStr) {
+        const parts = String(ratioStr || '1/1').split('/').map(Number);
+        return parts.length === 2 && parts[0] > 0 && parts[1] > 0 ? parts[0] / parts[1] : 1;
+      }
+
+      function updateScale() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        // Site-wide CSS variable on :root
+        const fit = Math.max(0.55, Math.min(Math.min(vw / 1920, vh / 1080) * 1.25, 1.8));
+        document.documentElement.style.setProperty('--fit', fit.toFixed(4));
+
+        if (vw < 640) {
+          section.style.setProperty('--folderScale', '0.8');
+          section.style.setProperty('--dCardH', '240px');
+          section.style.setProperty('--dOverlap', '0px');
+          rowMetrics = { cardH: 240, hoverPush: 28, hoverLift: -12 };
+          return;
+        }
+
+        const folderW = Math.max(220, Math.min(Math.min(vw * 0.24, vh * 0.38), 560));
+        section.style.setProperty('--folderScale', (folderW / 300).toFixed(4));
+
+        const targetH = Math.max(220, Math.min(vh * 0.5, 620));
+        let cardH = targetH;
+        let overlap = -Math.round(cardH * 0.14);
+
+        if (activeKey && designFolders[activeKey]) {
+          const folder = designFolders[activeKey];
+          const count = Math.min(9, folder.images.length);
+          const ratio = parseRatio(folder.ratio);
+          const maxRowW = vw * 0.9;
+          // Ensure row fits cleanly inside the viewport without clipping side cards
+          const fitH = maxRowW / (Math.max(1, count) * ratio * 0.86);
+          cardH = Math.max(220, Math.min(targetH, fitH));
+          overlap = -Math.round(cardH * ratio * 0.16);
+        }
+
+        section.style.setProperty('--dCardH', `${Math.round(cardH)}px`);
+        section.style.setProperty('--dOverlap', `${overlap}px`);
+        rowMetrics = {
+          cardH,
+          hoverPush: Math.max(24, Math.min(92, Math.round(cardH * 0.14))),
+          hoverLift: -Math.max(12, Math.min(30, Math.round(cardH * 0.045))),
+        };
+      }
+
+      let scaleRaf = 0;
+      window.addEventListener('resize', () => {
+        if (scaleRaf) return;
+        scaleRaf = requestAnimationFrame(() => {
+          scaleRaf = 0;
+          updateScale();
+        });
+      });
+      updateScale();
+
       /* ---------- Open folder + FLIP fly-out row ---------- */
       function openFolder(key) {
         if (activeKey || isClosing) return;
@@ -3405,6 +3482,7 @@ void main(){
         if (!folder || !sourceBtn) return;
 
         activeKey = key;
+        updateScale();
         sourceBtn.classList.add('is-source');
         sourceBtn.setAttribute('aria-expanded', 'true');
 
@@ -3523,15 +3601,15 @@ void main(){
         let pointerId = null;
         let moved = false;
 
-        // Desktop hover lift + push neighbours apart
+        // Desktop hover lift + push neighbours apart (scaled to card height)
         card.addEventListener('pointerenter', () => {
           if (!isFine() || dragging || isClosing) return;
           card.classList.add('is-hovered');
           rowCards.forEach((other, j) => {
             if (j === index) {
-              other.style.transform = 'translate3d(0, -12px, 0) scale(1.06)';
+              other.style.transform = `translate3d(0, ${rowMetrics.hoverLift}px, 0) scale(1.06)`;
             } else {
-              const push = j < index ? -28 : 28;
+              const push = j < index ? -rowMetrics.hoverPush : rowMetrics.hoverPush;
               other.style.transform = `translate3d(${push}px, 0, 0) scale(1)`;
             }
           });
