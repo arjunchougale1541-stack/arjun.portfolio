@@ -297,12 +297,17 @@
 
     .co2 {
       left: 1142px;
-      top: 300px
+      top: 316px
     }
 
     .co3 {
       left: 508px;
       top: 372px
+    }
+
+    .co4 {
+      left: 1218px;
+      top: 448px
     }
 
     .badges {
@@ -464,27 +469,34 @@
           <mask id="m3" maskUnits="userSpaceOnUse">
             <path class="rev" d="M840 420 C 808 396, 764 394, 718 403" />
           </mask>
+          <mask id="m4" maskUnits="userSpaceOnUse">
+            <path class="rev" d="M1118 462 C 1144 446, 1172 448, 1200 464" />
+          </mask>
         </defs>
         <path class="line" mask="url(#m1)" d="M898 334 C 893 300, 868 284, 836 282" />
         <path class="line" mask="url(#m2)" d="M1032 408 C 1036 368, 1072 344, 1124 336" />
         <path class="line" mask="url(#m3)" d="M840 420 C 808 396, 764 394, 718 403" />
+        <path class="line" mask="url(#m4)" d="M1118 462 C 1144 446, 1172 448, 1200 464" />
+        <polygon class="head" points="0,0 -15,-7 -15,7" />
         <polygon class="head" points="0,0 -15,-7 -15,7" />
         <polygon class="head" points="0,0 -15,-7 -15,7" />
         <polygon class="head" points="0,0 -15,-7 -15,7" />
       </svg>
       <div class="abs co co1">Creative Thinking</div>
-      <div class="abs co co2">Good Design Sense</div>
-      <div class="abs co co3">Proficiency in
+      <div class="abs co co2">Story-First Editing</div>
+      <div class="abs co co3">My Toolkit
         <div class="badges"><span class="badge ps">Ps</span><span class="badge ai">Ai</span><span
             class="badge pr">Pr</span><span class="badge ae">Ae</span></div>
       </div>
+      <div class="abs co co4">Motion Graphics</div>
     </div>
 
     <div class="chips" aria-hidden="true">
       <span class="chip">Creative Thinking</span>
-      <span class="chip">Good Design Sense</span>
-      <span class="chip">Proficiency in <span class="badges"><span class="badge ps">Ps</span><span
+      <span class="chip">Story-First Editing</span>
+      <span class="chip">My Toolkit <span class="badges"><span class="badge ps">Ps</span><span
             class="badge ai">Ai</span><span class="badge pr">Pr</span><span class="badge ae">Ae</span></span></span>
+      <span class="chip">Motion Graphics</span>
     </div>
 
     <div class="foot"><span>PORTFOLIO 2026</span></div>
@@ -761,7 +773,7 @@ void main(){
 
       function showCallouts() {
         if (arrowsDone) return; arrowsDone = true;
-        const order = [0, 1, 2];
+        const order = [0, 1, 2, 3];
         order.forEach((i, n) => {
           const d = n * T.arrowGap;
           const p = lines[i];
