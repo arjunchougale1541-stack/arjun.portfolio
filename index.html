@@ -2593,7 +2593,7 @@ void main(){
       z-index: 2;
       text-align: center;
       padding: 0 20px;
-      margin-bottom: clamp(32px, 5.2vh, 72px);
+      margin-bottom: clamp(8px, 1.5vh, 20px);
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
@@ -2618,13 +2618,15 @@ void main(){
 
     .design-folders {
       position: relative;
-      z-index: 2;
+      z-index: 1;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: clamp(24px, 3vw, 80px);
       width: 100%;
+      /* Reserve exact scaled fan height above folder + gap so hovered cards never hit the subtitle */
+      padding-top: calc(48px * var(--folderScale, 1) + clamp(24px, 3vh, 56px));
     }
 
     .design-folder {
@@ -2852,7 +2854,7 @@ void main(){
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 24px;
+      gap: clamp(18px, 2.4vh, 32px);
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.3s ease;
@@ -2864,6 +2866,8 @@ void main(){
     }
 
     .design-open-title {
+      position: relative;
+      z-index: 2;
       margin: 0;
       font: 400 clamp(48px, 5vw, 120px)/1 Anton, Impact, sans-serif;
       color: #2f2f36;
@@ -2872,11 +2876,13 @@ void main(){
     }
 
     .design-row {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding: clamp(24px, 3vh, 44px) clamp(16px, 2.5vw, 48px);
+      padding: clamp(46px, 5.2vh, 72px) clamp(16px, 2.5vw, 48px) clamp(24px, 3vh, 40px);
       touch-action: pan-x;
     }
 
@@ -3026,6 +3032,7 @@ void main(){
       .design-folders {
         flex-direction: column;
         gap: 36px;
+        padding-top: 24px;
       }
 
       .design-folder {
@@ -3354,9 +3361,9 @@ void main(){
           p.style.setProperty('--tx', `${(t * 28).toFixed(1)}px`);
           p.style.setProperty('--ty', `${(Math.abs(t) * 6).toFixed(1)}px`);
           p.style.setProperty('--r', `${(t * 6).toFixed(1)}deg`);
-          // Fan-out targets on hover (40-70px up, spread into arc)
+          // Fan-out targets on hover (max ~46.5% of folder height above front flap, same angle)
           p.style.setProperty('--fx', `${(t * 78).toFixed(1)}px`);
-          p.style.setProperty('--fy', `${(-68 + Math.abs(t) * 24).toFixed(1)}px`);
+          p.style.setProperty('--fy', `${(-58 + Math.abs(t) * 22).toFixed(1)}px`);
           p.style.setProperty('--fr', `${(t * 16).toFixed(1)}deg`);
           p.style.zIndex = String(i + 1);
 
