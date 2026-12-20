@@ -127,8 +127,13 @@
     }
 
     .glass.on-dark {
-      background-color: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.25);
+      background-color: transparent;
+      border-color: rgba(255, 255, 255, .25);
+    }
+
+    .glass.on-dark > [data-lg-layer]:nth-child(2) {
+      background-color: rgba(255, 255, 255, 0.10) !important;
+      transition: background-color .3s ease;
     }
 
     .on .glass {
@@ -166,7 +171,7 @@
     .glass.on-dark .brand,
     .glass.on-dark .nav a {
       color: #ffffff;
-      text-shadow: 0 1px 2px rgba(14, 8, 40, .45)
+      text-shadow: 0 1px 2px rgba(0, 0, 0, .25)
     }
 
     .glass.on-dark .nav a::after {
@@ -179,6 +184,22 @@
 
     .glass.on-dark .menu span {
       background: #ffffff
+    }
+
+    @media (max-width:560px) {
+      .glass.on-dark .nav.open {
+        background: rgba(255, 255, 255, .78);
+        border: 1px solid rgba(255, 255, 255, .85)
+      }
+
+      .glass.on-dark .nav.open a {
+        color: var(--ink);
+        text-shadow: 0 1px 1px rgba(255, 255, 255, .5)
+      }
+
+      .glass.on-dark .nav.open a::after {
+        background: var(--callout)
+      }
     }
 
     .nav a::after {
@@ -4242,13 +4263,19 @@ void main(){
         whatsappBtn.href = "https://wa.me/919022664618?text=" + encodeURIComponent(waText);
       }
       if (headerGlass && contact) {
-        // Switch header to light-on-dark only when #contact sits behind the top header strip
-        const headerObs = new IntersectionObserver((entries) => {
-          entries.forEach((e) => {
-            headerGlass.classList.toggle('on-dark', e.isIntersecting);
-          });
-        }, { rootMargin: '0px 0px -88% 0px', threshold: 0 });
-        headerObs.observe(contact);
+        let themeRaf = 0;
+        function updateHeaderTheme() {
+          themeRaf = 0;
+          const headerMid = headerGlass.getBoundingClientRect().top + headerGlass.offsetHeight / 2;
+          const r = contact.getBoundingClientRect();
+          headerGlass.classList.toggle('on-dark', r.top <= headerMid && r.bottom >= headerMid);
+        }
+        function scheduleHeaderTheme() {
+          if (!themeRaf) themeRaf = requestAnimationFrame(updateHeaderTheme);
+        }
+        window.addEventListener('scroll', scheduleHeaderTheme, { passive: true });
+        window.addEventListener('resize', scheduleHeaderTheme);
+        updateHeaderTheme();
       }
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) {
