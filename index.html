@@ -119,10 +119,16 @@
       align-items: center;
       justify-content: space-between;
       border-radius: clamp(16px, 1.3vw, 24px);
+      border: 1px solid transparent;
       box-shadow: 0 12px 34px rgba(46, 30, 140, .12), 0 2px 6px rgba(46, 30, 140, .06);
       opacity: 0;
       transform: translateY(-24px);
-      transition: opacity .7s ease, transform .9s cubic-bezier(.16, 1, .3, 1);
+      transition: opacity .7s ease, transform .9s cubic-bezier(.16, 1, .3, 1), background-color .3s ease, border-color .3s ease;
+    }
+
+    .glass.on-dark {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
     }
 
     .on .glass {
@@ -139,7 +145,8 @@
       font: 400 clamp(22px, 2.3vw, 44px)/1 Anton, Impact, sans-serif;
       letter-spacing: .01em;
       color: var(--ink);
-      text-shadow: 0 1px 1px rgba(255, 255, 255, .5)
+      text-shadow: 0 1px 1px rgba(255, 255, 255, .5);
+      transition: color .3s ease, text-shadow .3s ease
     }
 
     .nav {
@@ -152,7 +159,26 @@
       color: var(--ink);
       text-shadow: 0 1px 1px rgba(255, 255, 255, .5);
       position: relative;
-      padding: 6px 0
+      padding: 6px 0;
+      transition: color .3s ease, text-shadow .3s ease
+    }
+
+    .glass.on-dark .brand,
+    .glass.on-dark .nav a {
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(14, 8, 40, .45)
+    }
+
+    .glass.on-dark .nav a::after {
+      background: #b9adff
+    }
+
+    .glass.on-dark .menu {
+      background: rgba(255, 255, 255, .16)
+    }
+
+    .glass.on-dark .menu span {
+      background: #ffffff
     }
 
     .nav a::after {
@@ -4163,7 +4189,7 @@ void main(){
 
         <div class="c-actions-wrap">
           <div class="c-actions">
-            <a class="c-btn c-btn-primary" href="mailto:YOUR_EMAIL_HERE" aria-label="Send an email to Arjun Chougale">
+            <a class="c-btn c-btn-primary" id="letsTalkBtn" href="mailto:arjunchougale1541@gmail.com?subject=Project%20enquiry%20from%20your%20portfolio&body=Hi%20Arjun%2C%0A%0AI%20came%20across%20your%20portfolio%20website%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.%0A%0AProject%20type%20(reel%20%2F%20ad%20%2F%20brand%20film%20%2F%20design)%3A%0ADeadline%3A%0A%0AThanks%2C" aria-label="Send an email to Arjun Chougale">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 7 10-7"/></svg>
               <span>Let's Talk &rarr;</span>
             </a>
@@ -4172,7 +4198,6 @@ void main(){
               <span>WhatsApp Me</span>
             </a>
           </div>
-          <p class="c-email-note">Email: YOUR_EMAIL_HERE</p>
         </div>
 
         <nav class="c-socials" aria-label="Social media profiles">
@@ -4204,10 +4229,26 @@ void main(){
   <script>
     {
       const contact = document.getElementById('contact');
+      const headerGlass = document.querySelector('.glass');
+      const letsTalkBtn = document.getElementById('letsTalkBtn');
+      if (letsTalkBtn) {
+        const subject = "Project enquiry from your portfolio";
+        const body = "Hi Arjun,\n\nI came across your portfolio website and I'd like to discuss a project with you.\n\nProject type (reel / ad / brand film / design):\nDeadline:\n\nThanks,";
+        letsTalkBtn.href = "mailto:arjunchougale1541@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      }
       const whatsappBtn = document.getElementById('whatsappBtn');
       if (whatsappBtn) {
         const waText = "Hi Arjun! I came across your portfolio website and I'd like to discuss a project with you.";
         whatsappBtn.href = "https://wa.me/919022664618?text=" + encodeURIComponent(waText);
+      }
+      if (headerGlass && contact) {
+        // Switch header to light-on-dark only when #contact sits behind the top header strip
+        const headerObs = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            headerGlass.classList.toggle('on-dark', e.isIntersecting);
+          });
+        }, { rootMargin: '0px 0px -88% 0px', threshold: 0 });
+        headerObs.observe(contact);
       }
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) {
