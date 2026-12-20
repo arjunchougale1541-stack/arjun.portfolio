@@ -774,10 +774,10 @@
         hero.classList.toggle('portrait', portrait);
         let s, visW;
         if (portrait) {
-          s = Math.min(w / 820, 0.62 * h / 1080); // middle of the artboard, at most 62% of the screen tall
+          s = Math.min(Math.min(w / 820, 0.62 * h / 1080), 1); // middle of the artboard, at most 62% of the screen tall, capped at 1
           visW = w / s;
         } else {
-          s = Math.max(w / 1920, h / 1080);    // cover
+          s = Math.min(Math.max(w / 1920, h / 1080), 1);    // cover, capped at design size
           visW = w / s;
         }
         const left = (w - 1920 * s) / 2;
