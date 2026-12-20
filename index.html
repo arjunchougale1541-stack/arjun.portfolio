@@ -105,185 +105,6 @@
 
 <body>
 
-  <!-- ============ GLASS HEADER ============ -->
-  <style>
-    .glass {
-      position: fixed;
-      z-index: 50;
-      top: clamp(10px, 1.6vw, 24px);
-      left: clamp(10px, 2.2vw, 44px);
-      right: clamp(10px, 2.2vw, 44px);
-      height: clamp(58px, 5vw, 92px);
-      padding: 0 clamp(18px, 2.2vw, 40px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-radius: clamp(16px, 1.3vw, 24px);
-      border: 1px solid transparent;
-      box-shadow: 0 12px 34px rgba(46, 30, 140, .12), 0 2px 6px rgba(46, 30, 140, .06);
-      opacity: 0;
-      transform: translateY(-24px);
-      transition: opacity .7s ease, transform .9s cubic-bezier(.16, 1, .3, 1), background-color .3s ease, border-color .3s ease;
-    }
-
-    .glass.on-dark {
-      background-color: transparent;
-      border-color: rgba(255, 255, 255, .25);
-    }
-
-    .glass.on-dark > [data-lg-layer]:nth-child(2) {
-      background-color: rgba(255, 255, 255, 0.10) !important;
-      transition: background-color .3s ease;
-    }
-
-    .on .glass {
-      opacity: 1;
-      transform: none
-    }
-
-    :where(.glass > :not([data-lg-layer])) {
-      position: relative;
-      z-index: 1
-    }
-
-    .brand {
-      font: 400 clamp(22px, 2.3vw, 44px)/1 Anton, Impact, sans-serif;
-      letter-spacing: .01em;
-      color: var(--ink);
-      text-shadow: 0 1px 1px rgba(255, 255, 255, .5);
-      transition: color .3s ease, text-shadow .3s ease
-    }
-
-    .nav {
-      display: flex;
-      gap: clamp(22px, 4.6vw, 92px)
-    }
-
-    .nav a {
-      font: 400 clamp(18px, 2.3vw, 44px)/1 Anton, Impact, sans-serif;
-      color: var(--ink);
-      text-shadow: 0 1px 1px rgba(255, 255, 255, .5);
-      position: relative;
-      padding: 6px 0;
-      transition: color .3s ease, text-shadow .3s ease
-    }
-
-    .glass.on-dark .brand,
-    .glass.on-dark .nav a {
-      color: #ffffff;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, .25)
-    }
-
-    .glass.on-dark .nav a::after {
-      background: #b9adff
-    }
-
-    .glass.on-dark .menu {
-      background: rgba(255, 255, 255, .16)
-    }
-
-    .glass.on-dark .menu span {
-      background: #ffffff
-    }
-
-    @media (max-width:560px) {
-      .glass.on-dark .nav.open {
-        background: rgba(255, 255, 255, .78);
-        border: 1px solid rgba(255, 255, 255, .85)
-      }
-
-      .glass.on-dark .nav.open a {
-        color: var(--ink);
-        text-shadow: 0 1px 1px rgba(255, 255, 255, .5)
-      }
-
-      .glass.on-dark .nav.open a::after {
-        background: var(--callout)
-      }
-    }
-
-    .nav a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 3px;
-      border-radius: 3px;
-      background: var(--callout);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .35s cubic-bezier(.16, 1, .3, 1)
-    }
-
-    .nav a:hover::after,
-    .nav a:focus-visible::after {
-      transform: scaleX(1)
-    }
-
-    .menu {
-      display: none;
-      width: 44px;
-      height: 44px;
-      border: 0;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, .5);
-      cursor: pointer
-    }
-
-    .menu span {
-      display: block;
-      width: 20px;
-      height: 2px;
-      margin: 4px auto;
-      background: var(--ink);
-      border-radius: 2px
-    }
-
-    @media (max-width:560px) {
-      .menu {
-        display: block
-      }
-
-      .nav {
-        position: fixed;
-        top: 78px;
-        right: 10px;
-        flex-direction: column;
-        gap: 6px;
-        padding: 14px 22px;
-        border-radius: 16px;
-        box-shadow: 0 12px 34px rgba(46, 30, 140, .14);
-        opacity: 0;
-        pointer-events: none;
-        transform: translateY(-8px);
-        transition: .25s
-      }
-
-      .nav.open {
-        opacity: 1;
-        pointer-events: auto;
-        transform: none
-      }
-
-      .nav a {
-        font-size: 24px;
-        z-index: 1
-      }
-    }
-  </style>
-  <header class="glass">
-    <a class="brand" href="#top">ARJUN CHOUGALE</a>
-    <button class="menu" id="menuBtn" aria-label="Open menu"
-      aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav class="nav" id="nav">
-      <a href="#work">WORK</a>
-      <a href="#design">DESIGN</a>
-      <a href="#services">SERVICES</a>
-      <a href="#contact">CONTACT</a>
-    </nav>
-  </header>
-
   <!-- ============ HERO ============ -->
   <style>
     .hero {
@@ -529,7 +350,7 @@
       bottom: clamp(16px, 3vw, 48px);
       padding: 0 clamp(18px, 4.2vw, 80px);
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: flex-end;
       color: #fff;
       font: 400 clamp(13px, 1.55vw, 30px)/1 Poppins, sans-serif;
@@ -539,62 +360,6 @@
     }
 
     .s-editor .foot {
-      opacity: 1;
-      transform: translateY(0)
-    }
-
-    .cta {
-      white-space: nowrap;
-      position: absolute;
-      left: clamp(18px, 4.2vw, 80px);
-      bottom: clamp(54px, 7.4vw, 136px);
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: clamp(10px, .9vw, 16px) clamp(18px, 1.6vw, 30px);
-      border-radius: 999px;
-      color: #fff;
-      font: 500 clamp(14px, 1.15vw, 22px)/1 Poppins, sans-serif;
-      background: linear-gradient(135deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .08));
-      border: 1px solid rgba(255, 255, 255, .45);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 10px 30px rgba(20, 10, 80, .25);
-      opacity: 0;
-      transform: translateY(60px);
-      transition: opacity 1.15s cubic-bezier(.16, 1, .3, 1) .12s, transform 1.15s cubic-bezier(.16, 1, .3, 1) .12s, background .25s
-    }
-
-    .cta:hover,
-    .cta:focus-visible {
-      background: linear-gradient(135deg, rgba(255, 255, 255, .4), rgba(255, 255, 255, .16))
-    }
-
-    .cta:focus-visible,
-    .nav a:focus-visible,
-    .brand:focus-visible {
-      outline: 2px solid var(--callout);
-      outline-offset: 4px
-    }
-
-    .cta i {
-      width: clamp(26px, 2vw, 38px);
-      height: clamp(26px, 2vw, 38px);
-      border-radius: 50%;
-      background: #fff;
-      display: grid;
-      place-items: center
-    }
-
-    .cta i::before {
-      content: "";
-      margin-left: 3px;
-      border-left: 11px solid var(--purple);
-      border-top: 7px solid transparent;
-      border-bottom: 7px solid transparent
-    }
-
-    .s-editor .cta {
       opacity: 1;
       transform: translateY(0)
     }
@@ -668,25 +433,6 @@
         padding: 8px 11px
       }
     }
-
-    .portrait .cta {
-      left: 50%;
-      bottom: auto;
-      top: var(--ctaTop, 200px);
-      transform: translate(-50%, 60px);
-      color: var(--purple);
-      background: var(--purple);
-      color: #fff;
-      border-color: transparent
-    }
-
-    .portrait.s-editor .cta {
-      transform: translate(-50%, 0)
-    }
-
-    .portrait .cta i::before {
-      border-left-color: var(--purple)
-    }
   </style>
   <main id="top" class="hero" aria-label="Intro">
     <div class="stage" id="stage">
@@ -741,14 +487,12 @@
             class="badge ai">Ai</span><span class="badge pr">Pr</span><span class="badge ae">Ae</span></span></span>
     </div>
 
-    <a class="cta" href="#work"><i></i>Watch Showreel</a>
-    <div class="foot"><span>@heyy_arjun</span><span>PORTFOLIO 2026</span></div>
+    <div class="foot"><span>PORTFOLIO 2026</span></div>
 
     <video id="vid" src="assets/arjun-wave.mp4" muted playsinline preload="auto"
       style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></video>
   </main>
 
-  <script src="js/liquid-glass.js"></script>
   <script>
     {
       /* ---------- timing (seconds) — tweak here ---------- */
@@ -769,47 +513,6 @@
       const vid = document.getElementById('vid');
       const cv = document.getElementById('cv');
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      /* ---------- liquid glass header + phone menu ---------- */
-      const glassOpts = {
-        material: 'clear',
-        appearance: 'light',
-        refraction: 24,
-        bezel: 24,
-        blur: 1,
-        dispersion: 0
-      };
-      const headerEl = document.querySelector('.glass');
-      if (window.applyLiquidGlass && headerEl) {
-        window.applyLiquidGlass(headerEl, glassOpts);
-      }
-
-      /* ---------- menu ---------- */
-      const menuBtn = document.getElementById('menuBtn'), nav = document.getElementById('nav');
-      const mobileMq = matchMedia('(max-width: 560px)');
-      let navGlass = null;
-      function syncNavGlass(open) {
-        if (open && mobileMq.matches && window.applyLiquidGlass) {
-          if (!navGlass) navGlass = window.applyLiquidGlass(nav, glassOpts);
-          else navGlass.rebuild();
-        } else if (navGlass) {
-          navGlass.destroy();
-          navGlass = null;
-        }
-      }
-      menuBtn.addEventListener('click', () => {
-        const open = nav.classList.toggle('open');
-        menuBtn.setAttribute('aria-expanded', open);
-        syncNavGlass(open);
-      });
-      nav.addEventListener('click', () => {
-        nav.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', false);
-        syncNavGlass(false);
-      });
-      addEventListener('resize', () => {
-        if (!mobileMq.matches && navGlass) syncNavGlass(false);
-      });
 
       /* ---------- fit the 1920x1080 stage to the screen ---------- */
       function fit() {
@@ -833,14 +536,11 @@
         root.style.setProperty('--edK', k);
         if (portrait) {
           edScale.style.transform = `translateY(120px) scale(${k})`;
-          // centre the chips + button in the free space between the header and EDITOR
+          // centre the chips in the free space above EDITOR
           const edTop = top + (96 + 120 + 39 * k) * s;
-          const chipsEl = document.querySelector('.chips'), ctaEl = document.querySelector('.cta');
-          const blockH = chipsEl.offsetHeight + 18 + ctaEl.offsetHeight;
-          const hd = document.querySelector('.glass'), headerB = hd.offsetTop + hd.offsetHeight;
-          const chipsTop = Math.max(headerB + 16, headerB + (edTop - headerB - blockH) / 2);
+          const chipsEl = document.querySelector('.chips');
+          const chipsTop = Math.max(24, (edTop - chipsEl.offsetHeight) / 2);
           root.style.setProperty('--chipsTop', chipsTop + 'px');
-          root.style.setProperty('--ctaTop', (chipsTop + chipsEl.offsetHeight + 18) + 'px');
         }
       }
       addEventListener('resize', fit);
@@ -1032,7 +732,7 @@ void main(){
       top: 0;
       height: 100vh;
       height: 100svh;
-      padding-top: clamp(86px, 8vw, 128px);
+      padding-top: clamp(28px, 4vh, 52px);
       padding-bottom: clamp(14px, 2vh, 28px);
       display: flex;
       flex-direction: column;
@@ -1761,7 +1461,7 @@ void main(){
       position: relative;
       min-height: 100vh;
       min-height: 100svh;
-      padding: clamp(82px, 7.5vh, 110px) 0 clamp(24px, 3.5vh, 44px);
+      padding: clamp(28px, 4vh, 52px) 0 clamp(24px, 3.5vh, 44px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2618,7 +2318,7 @@ void main(){
       position: relative;
       min-height: 100vh;
       min-height: 100svh;
-      padding: clamp(84px, 7.5vh, 118px) clamp(16px, 3vw, 48px) clamp(28px, 4vh, 52px);
+      padding: clamp(32px, 4vh, 56px) clamp(16px, 3vw, 48px) clamp(28px, 4vh, 52px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2896,7 +2596,7 @@ void main(){
       position: absolute;
       inset: 0;
       z-index: 6;
-      padding: clamp(92px, 8vh, 128px) clamp(16px, 3vw, 48px) clamp(32px, 5vh, 56px);
+      padding: clamp(32px, 4vh, 56px) clamp(16px, 3vw, 48px) clamp(32px, 5vh, 56px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -3046,7 +2746,7 @@ void main(){
 
     .design-close {
       position: absolute;
-      top: clamp(86px, 10vw, 110px);
+      top: clamp(16px, 3vw, 28px);
       right: clamp(14px, 3vw, 28px);
       z-index: 45;
       width: 44px;
@@ -3889,7 +3589,7 @@ void main(){
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: clamp(96px, 9vh, 140px) clamp(20px, 5vw, 120px) clamp(24px, 3vh, 36px);
+      padding: clamp(48px, 6vh, 80px) clamp(20px, 5vw, 120px) clamp(24px, 3vh, 36px);
       background-color: #1b1150;
       background-image:
         radial-gradient(ellipse 56% 64% at 78% 48%, rgba(123, 111, 196, 0.35) 0%, rgba(123, 111, 196, 0) 70%),
@@ -4254,7 +3954,6 @@ void main(){
   <script>
     {
       const contact = document.getElementById('contact');
-      const headerGlass = document.querySelector('.glass');
       const letsTalkBtn = document.getElementById('letsTalkBtn');
       if (letsTalkBtn) {
         const subject = "Project enquiry from your portfolio";
@@ -4265,21 +3964,6 @@ void main(){
       if (whatsappBtn) {
         const waText = "Hi Arjun! I came across your portfolio website and I'd like to discuss a project with you.";
         whatsappBtn.href = "https://wa.me/919022664618?text=" + encodeURIComponent(waText);
-      }
-      if (headerGlass && contact) {
-        let themeRaf = 0;
-        function updateHeaderTheme() {
-          themeRaf = 0;
-          const headerMid = headerGlass.getBoundingClientRect().top + headerGlass.offsetHeight / 2;
-          const r = contact.getBoundingClientRect();
-          headerGlass.classList.toggle('on-dark', r.top <= headerMid && r.bottom >= headerMid);
-        }
-        function scheduleHeaderTheme() {
-          if (!themeRaf) themeRaf = requestAnimationFrame(updateHeaderTheme);
-        }
-        window.addEventListener('scroll', scheduleHeaderTheme, { passive: true });
-        window.addEventListener('resize', scheduleHeaderTheme);
-        updateHeaderTheme();
       }
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) {
