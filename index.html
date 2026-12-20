@@ -119,37 +119,10 @@
       align-items: center;
       justify-content: space-between;
       border-radius: clamp(16px, 1.3vw, 24px);
-      background: linear-gradient(135deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .22) 55%, rgba(255, 255, 255, .38));
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, .75);
-      box-shadow: 0 12px 34px rgba(46, 30, 140, .12), 0 2px 6px rgba(46, 30, 140, .06), inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(255, 255, 255, .35);
-      overflow: hidden;
+      box-shadow: 0 12px 34px rgba(46, 30, 140, .12), 0 2px 6px rgba(46, 30, 140, .06);
       opacity: 0;
       transform: translateY(-24px);
       transition: opacity .7s ease, transform .9s cubic-bezier(.16, 1, .3, 1);
-    }
-
-    /* glossy highlight + a one-time light sweep */
-    .glass::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      border-radius: inherit;
-      background: radial-gradient(120% 140% at 12% -40%, rgba(255, 255, 255, .85), transparent 55%), linear-gradient(180deg, rgba(255, 255, 255, .35), transparent 45%)
-    }
-
-    .glass::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      bottom: -50%;
-      width: 22%;
-      left: -30%;
-      pointer-events: none;
-      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .65), transparent);
-      transform: skewX(-18deg)
     }
 
     .on .glass {
@@ -157,17 +130,7 @@
       transform: none
     }
 
-    .on .glass::after {
-      animation: sweep 1.6s .5s cubic-bezier(.4, 0, .2, 1) forwards
-    }
-
-    @keyframes sweep {
-      to {
-        left: 120%
-      }
-    }
-
-    .glass>* {
+    :where(.glass > :not([data-lg-layer])) {
       position: relative;
       z-index: 1
     }
@@ -175,7 +138,8 @@
     .brand {
       font: 400 clamp(22px, 2.3vw, 44px)/1 Anton, Impact, sans-serif;
       letter-spacing: .01em;
-      color: var(--ink)
+      color: var(--ink);
+      text-shadow: 0 1px 1px rgba(255, 255, 255, .5)
     }
 
     .nav {
@@ -186,6 +150,7 @@
     .nav a {
       font: 400 clamp(18px, 2.3vw, 44px)/1 Anton, Impact, sans-serif;
       color: var(--ink);
+      text-shadow: 0 1px 1px rgba(255, 255, 255, .5);
       position: relative;
       padding: 6px 0
     }
@@ -241,10 +206,6 @@
         gap: 6px;
         padding: 14px 22px;
         border-radius: 16px;
-        background: rgba(255, 255, 255, .75);
-        -webkit-backdrop-filter: blur(22px) saturate(180%);
-        backdrop-filter: blur(22px) saturate(180%);
-        border: 1px solid rgba(255, 255, 255, .8);
         box-shadow: 0 12px 34px rgba(46, 30, 140, .14);
         opacity: 0;
         pointer-events: none;
@@ -259,7 +220,8 @@
       }
 
       .nav a {
-        font-size: 24px
+        font-size: 24px;
+        z-index: 1
       }
     }
   </style>
@@ -738,6 +700,7 @@
       style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></video>
   </main>
 
+  <script src="js/liquid-glass.js"></script>
   <script>
     {
       /* ---------- timing (seconds) — tweak here ---------- */
@@ -759,13 +722,46 @@
       const cv = document.getElementById('cv');
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+      /* ---------- liquid glass header + phone menu ---------- */
+      const glassOpts = {
+        material: 'clear',
+        appearance: 'light',
+        refraction: 24,
+        bezel: 24,
+        blur: 1,
+        dispersion: 0
+      };
+      const headerEl = document.querySelector('.glass');
+      if (window.applyLiquidGlass && headerEl) {
+        window.applyLiquidGlass(headerEl, glassOpts);
+      }
+
       /* ---------- menu ---------- */
       const menuBtn = document.getElementById('menuBtn'), nav = document.getElementById('nav');
+      const mobileMq = matchMedia('(max-width: 560px)');
+      let navGlass = null;
+      function syncNavGlass(open) {
+        if (open && mobileMq.matches && window.applyLiquidGlass) {
+          if (!navGlass) navGlass = window.applyLiquidGlass(nav, glassOpts);
+          else navGlass.rebuild();
+        } else if (navGlass) {
+          navGlass.destroy();
+          navGlass = null;
+        }
+      }
       menuBtn.addEventListener('click', () => {
         const open = nav.classList.toggle('open');
         menuBtn.setAttribute('aria-expanded', open);
+        syncNavGlass(open);
       });
-      nav.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); });
+      nav.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', false);
+        syncNavGlass(false);
+      });
+      addEventListener('resize', () => {
+        if (!mobileMq.matches && navGlass) syncNavGlass(false);
+      });
 
       /* ---------- fit the 1920x1080 stage to the screen ---------- */
       function fit() {
