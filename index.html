@@ -231,6 +231,7 @@
       aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav">
       <a href="#work">WORK</a>
+      <a href="#design">DESIGN</a>
       <a href="#services">SERVICES</a>
       <a href="#contact">CONTACT</a>
     </nav>
@@ -2561,6 +2562,1184 @@ void main(){
       });
       computeMetrics();
       render();
+    }
+  </script>
+
+  <!-- ============ GRAPHIC DESIGN (FOLDERS) ============ -->
+  <style>
+    .design {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: clamp(92px, 8vh, 128px) clamp(16px, 3vw, 48px) clamp(56px, 7vh, 88px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg);
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: clamp(28px, 2.6vw, 50px) clamp(28px, 2.6vw, 50px);
+      background-position: center top;
+      overflow-x: clip;
+    }
+
+    .design-head {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 20px;
+      margin-bottom: clamp(44px, 6vh, 76px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .design.is-open .design-head {
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+    }
+
+    .design-title {
+      margin: 0;
+      font: 400 clamp(38px, 5vw, 72px)/1 Anton, Impact, sans-serif;
+      letter-spacing: 0.01em;
+      color: #2f2f36;
+    }
+
+    .design-sub {
+      margin: clamp(6px, 0.8vw, 12px) 0 0;
+      font: 500 clamp(14px, 1.2vw, 20px)/1.3 Poppins, system-ui, sans-serif;
+      color: #3a1fb8;
+    }
+
+    .design-folders {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(32px, 4.5vw, 72px);
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .design-folder {
+      position: relative;
+      width: 300px;
+      height: 230px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      perspective: 800px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      -webkit-appearance: none;
+      appearance: none;
+      margin-bottom: 34px;
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(.22, 1.2, .36, 1);
+    }
+
+    .design-folder:focus-visible {
+      outline: 3px solid #3a1fb8;
+      outline-offset: 12px;
+      border-radius: 22px;
+    }
+
+    .design.is-open .design-folder {
+      opacity: 0;
+      transform: scale(0.84);
+      pointer-events: none;
+    }
+
+    .design.is-open .design-folder.is-source {
+      transform: scale(0.95);
+    }
+
+    .folder-shadow {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: -10px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(58, 31, 184, 0.34) 0%, rgba(58, 31, 184, 0) 72%);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.5s cubic-bezier(.22, 1.2, .36, 1);
+    }
+
+    /* Back panel + top-left tab */
+    .folder-tab {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 40%;
+      height: 44px;
+      border-radius: 16px 16px 0 0;
+      background: linear-gradient(180deg, #6b52cc 0%, #5a3fc0 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      z-index: 1;
+    }
+
+    .folder-tab::after {
+      content: "";
+      position: absolute;
+      right: -18px;
+      bottom: 0;
+      width: 22px;
+      height: 22px;
+      background: radial-gradient(circle at 100% 0, transparent 20px, #5a3fc0 20.5px);
+      pointer-events: none;
+    }
+
+    .folder-back {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 22px;
+      bottom: 0;
+      border-radius: 0 18px 18px 18px;
+      background: linear-gradient(180deg, #5a3fc0 0%, #472d97 100%);
+      box-shadow: 0 16px 36px rgba(58, 31, 184, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      z-index: 2;
+    }
+
+    /* Tucked photo cards peeking above the front flap */
+    .folder-peeks {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 30px;
+      bottom: 24px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .folder-peek {
+      position: absolute;
+      left: 50%;
+      top: 6px;
+      width: 112px;
+      height: 132px;
+      margin-left: -56px;
+      border-radius: 10px;
+      border: 3px solid #fff;
+      background: linear-gradient(155deg, #745ad4 0%, #472d97 100%);
+      box-shadow: 0 6px 16px rgba(24, 14, 70, 0.26);
+      overflow: hidden;
+      transform-origin: bottom center;
+      transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) rotate(var(--r, 0deg));
+      transition: transform 0.5s cubic-bezier(.22, 1.2, .36, 1);
+    }
+
+    .folder-peek img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .folder-peek span {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 8px;
+      text-align: center;
+      font: 500 10px/1.2 Poppins, system-ui, sans-serif;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Glossy macOS-style front flap (lower 70%) */
+    .folder-flap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 70%;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #8b74e0 0%, #6d53d4 52%, #5a3fc0 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 14px 28px rgba(255, 255, 255, 0.14),
+        inset 0 -10px 24px rgba(35, 18, 96, 0.26),
+        0 14px 30px rgba(58, 31, 184, 0.28);
+      transform-origin: bottom center;
+      transform: rotateX(0deg);
+      transition: transform 0.5s cubic-bezier(.22, 1.2, .36, 1), box-shadow 0.4s ease;
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .folder-flap::before {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      top: -20%;
+      height: 62%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.3), transparent 70%);
+      pointer-events: none;
+    }
+
+    .folder-label {
+      position: absolute;
+      left: 50%;
+      bottom: -36px;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(30, 20, 80, 0.85);
+      color: #fff;
+      font: 500 14px/1 Poppins, system-ui, sans-serif;
+      box-shadow: 0 6px 16px rgba(30, 20, 80, 0.2);
+      z-index: 5;
+    }
+
+    /* Desktop hover fan-out + flap tilt */
+    @media (hover: hover) and (pointer: fine) {
+      .design:not(.is-open) .design-folder:hover .folder-flap,
+      .design:not(.is-open) .design-folder:focus-visible .folder-flap {
+        transform: rotateX(-9deg);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.7),
+          inset 0 14px 28px rgba(255, 255, 255, 0.2),
+          inset 0 -10px 24px rgba(35, 18, 96, 0.24),
+          0 22px 40px rgba(58, 31, 184, 0.34);
+      }
+
+      .design:not(.is-open) .design-folder:hover .folder-peek,
+      .design:not(.is-open) .design-folder:focus-visible .folder-peek {
+        transform: translate3d(var(--fx, 0px), var(--fy, -56px), 0) rotate(var(--fr, 0deg));
+      }
+
+      .design:not(.is-open) .design-folder:hover .folder-shadow,
+      .design:not(.is-open) .design-folder:focus-visible .folder-shadow {
+        transform: scaleX(1.06);
+        opacity: 0.9;
+      }
+    }
+
+    /* Open folder overlay row */
+    .design-open {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      padding: clamp(92px, 8vh, 128px) clamp(16px, 3vw, 48px) clamp(32px, 5vh, 56px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .design.is-open .design-open {
+      pointer-events: auto;
+      opacity: 1;
+    }
+
+    .design-open-title {
+      margin: 0;
+      font: 400 clamp(28px, 3.6vw, 48px)/1 Anton, Impact, sans-serif;
+      color: #2f2f36;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .design-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 1440px;
+      padding: 28px 24px;
+      touch-action: pan-x;
+    }
+
+    .design-card {
+      position: relative;
+      flex: 0 0 auto;
+      height: 260px;
+      width: auto;
+      padding: 0;
+      border-radius: 16px;
+      border: 3px solid #fff;
+      background: linear-gradient(155deg, #472d97 0%, #3a1fb8 100%);
+      box-shadow: 0 18px 40px rgba(46, 30, 140, 0.24), 0 4px 12px rgba(24, 14, 70, 0.14);
+      overflow: hidden;
+      cursor: grab;
+      color: #fff;
+      font: inherit;
+      margin-left: -34px;
+      transform: translate3d(0, 0, 0) scale(1);
+      transition: transform 0.48s cubic-bezier(.22, 1.2, .36, 1), opacity 0.35s ease, box-shadow 0.3s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      z-index: var(--z, 1);
+    }
+
+    .design-card:first-child {
+      margin-left: 0;
+    }
+
+    .design-card.is-dragging {
+      cursor: grabbing;
+      transition: box-shadow 0.2s ease;
+      z-index: 40;
+    }
+
+    .design-card.is-flying {
+      transition: transform 0.55s cubic-bezier(.22, 1.2, .36, 1), opacity 0.38s ease;
+    }
+
+    .design-card.is-hovered {
+      z-index: 30;
+      box-shadow: 0 28px 58px rgba(46, 30, 140, 0.34), 0 10px 22px rgba(24, 14, 70, 0.2);
+    }
+
+    .design-card:focus-visible {
+      outline: 3px solid #3a1fb8;
+      outline-offset: 4px;
+      z-index: 35;
+    }
+
+    .design-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .design-card-ph {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      pointer-events: none;
+      background: radial-gradient(circle at 22% 14%, rgba(255, 255, 255, 0.16), transparent 55%), linear-gradient(155deg, #472d97 0%, #3a1fb8 100%);
+    }
+
+    .design-card-ph strong {
+      font: 400 clamp(18px, 1.8vw, 24px)/1.05 Anton, Impact, sans-serif;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .design-card-ph span {
+      margin-top: 6px;
+      font: 400 12px/1.2 Poppins, system-ui, sans-serif;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .design-card-more {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(155deg, #2d1b78 0%, #472d97 100%);
+      cursor: pointer;
+    }
+
+    .design-card-more strong {
+      font: 400 32px/1 Anton, Impact, sans-serif;
+      color: #fff;
+    }
+
+    .design-card-more span {
+      margin-top: 4px;
+      font: 500 13px/1.2 Poppins, system-ui, sans-serif;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .design-hint {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(30, 20, 80, 0.85);
+      color: #fff;
+      font: 500 13px/1.2 Poppins, system-ui, sans-serif;
+      box-shadow: 0 8px 20px rgba(30, 20, 80, 0.2);
+      pointer-events: none;
+    }
+
+    .design-close {
+      position: absolute;
+      top: clamp(86px, 10vw, 110px);
+      right: clamp(14px, 3vw, 28px);
+      z-index: 45;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.65);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 22px rgba(46, 30, 140, 0.18);
+      color: #2f2f36;
+      font: 400 26px/1 system-ui, sans-serif;
+      display: none;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .design-close:focus-visible {
+      outline: 3px solid #3a1fb8;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 639px) {
+      .design-folders {
+        flex-direction: column;
+        gap: 44px;
+      }
+
+      .design-folder {
+        width: 240px;
+        height: 184px;
+        margin-bottom: 24px;
+      }
+
+      .folder-tab {
+        height: 36px;
+      }
+
+      .folder-back {
+        top: 18px;
+      }
+
+      .folder-peek {
+        width: 90px;
+        height: 106px;
+        margin-left: -45px;
+      }
+
+      .folder-label {
+        bottom: -32px;
+        font-size: 13px;
+      }
+
+      .design-open {
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .design-row {
+        justify-content: flex-start;
+        gap: 14px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 20px 24px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .design-card {
+        margin-left: 0;
+        height: 240px;
+        scroll-snap-align: center;
+        cursor: pointer;
+        touch-action: pan-x pan-y;
+      }
+
+      .design.is-open .design-close {
+        display: grid;
+      }
+
+      .design-hint {
+        font-size: 12px;
+      }
+    }
+
+    /* Graphic design image lightbox (matches .reel-lightbox style) */
+    .design-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 3vw, 48px);
+      background: rgba(14, 8, 36, 0.88);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .design-lightbox[hidden] {
+      display: none;
+    }
+
+    .dlb-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      max-width: 92vw;
+      max-height: 90svh;
+    }
+
+    .dlb-img {
+      display: block;
+      max-width: 88vw;
+      max-height: 78svh;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.55);
+      background: #140c36;
+    }
+
+    .dlb-img[hidden] {
+      display: none;
+    }
+
+    .dlb-placeholder {
+      width: min(86vw, 460px);
+      max-height: 74svh;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(155deg, #472d97 0%, #3a1fb8 100%);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.5);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    .dlb-placeholder[hidden] {
+      display: none;
+    }
+
+    .dlb-placeholder h3 {
+      margin: 0;
+      font: 400 clamp(26px, 3.6vw, 40px)/1.05 Anton, Impact, sans-serif;
+    }
+
+    .dlb-placeholder p {
+      margin: 10px 0 0;
+      font: 500 14px/1.4 Poppins, system-ui, sans-serif;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .dlb-caption {
+      font: 500 14px/1.3 Poppins, system-ui, sans-serif;
+      color: rgba(255, 255, 255, 0.88);
+      text-align: center;
+    }
+
+    .dlb-nav {
+      position: fixed;
+      top: 50%;
+      z-index: 121;
+      width: 46px;
+      height: 46px;
+      margin-top: -23px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .dlb-nav:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: scale(1.06);
+    }
+
+    .dlb-nav:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .dlb-prev {
+      left: clamp(12px, 3vw, 32px);
+    }
+
+    .dlb-next {
+      right: clamp(12px, 3vw, 32px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .design-head,
+      .design-folder,
+      .folder-shadow,
+      .folder-peek,
+      .folder-flap,
+      .design-open,
+      .design-card,
+      .design-card.is-flying {
+        transition: opacity 0.2s ease !important;
+      }
+
+      .design-folder:hover .folder-flap,
+      .design-folder:focus-visible .folder-flap,
+      .design-folder:hover .folder-peek,
+      .design-folder:focus-visible .folder-peek {
+        transform: none !important;
+      }
+    }
+  </style>
+
+  <section id="design" class="design" aria-labelledby="designTitle">
+    <div class="design-head">
+      <h2 id="designTitle" class="design-title">Graphic Design</h2>
+      <p class="design-sub">Logos, social media posts and photography</p>
+    </div>
+
+    <div class="design-folders" id="designFolders"></div>
+
+    <div class="design-open" id="designOpen" hidden aria-live="polite">
+      <button type="button" class="design-close" id="designClose" aria-label="Close folder">&times;</button>
+      <h3 class="design-open-title" id="designOpenTitle"></h3>
+      <div class="design-row" id="designRow"></div>
+      <p class="design-hint">Drag a photo down to close · or press Esc</p>
+    </div>
+  </section>
+
+  <div class="design-lightbox" id="designLightbox" role="dialog" aria-modal="true" aria-labelledby="dlbCaption" hidden>
+    <button type="button" class="lb-close" id="dlbClose" aria-label="Close image">&times;</button>
+    <button type="button" class="dlb-nav dlb-prev" id="dlbPrev" aria-label="Previous image">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="dlb-stage">
+      <img class="dlb-img" id="dlbImg" alt="" hidden>
+      <div class="dlb-placeholder" id="dlbPlaceholder" hidden>
+        <h3 id="dlbPhTitle"></h3>
+        <p id="dlbPhSub"></p>
+      </div>
+      <div class="dlb-caption" id="dlbCaption"></div>
+    </div>
+    <button type="button" class="dlb-nav dlb-next" id="dlbNext" aria-label="Next image">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <script>
+    {
+      /* ---------- Edit your graphic design folders here ----------
+         Set ready: true once you add real images to assets/design/<folder>/.
+         Each entry in images can be a string path or { src, alt }. */
+      const designFolders = {
+        logos: {
+          name: "Logo Designs",
+          ratio: "1/1",
+          ready: false,
+          images: [
+            "assets/design/logos/logo-01.webp",
+            "assets/design/logos/logo-02.webp",
+            "assets/design/logos/logo-03.webp",
+            "assets/design/logos/logo-04.webp",
+            "assets/design/logos/logo-05.webp"
+          ]
+        },
+        social: {
+          name: "Social Media Posts",
+          ratio: "4/5",
+          ready: false,
+          images: [
+            "assets/design/social/post-01.webp",
+            "assets/design/social/post-02.webp",
+            "assets/design/social/post-03.webp",
+            "assets/design/social/post-04.webp",
+            "assets/design/social/post-05.webp"
+          ]
+        },
+        photos: {
+          name: "Photography",
+          ratio: "3/4",
+          ready: false,
+          images: [
+            "assets/design/photography/photo-01.webp",
+            "assets/design/photography/photo-02.webp",
+            "assets/design/photography/photo-03.webp",
+            "assets/design/photography/photo-04.webp",
+            "assets/design/photography/photo-05.webp"
+          ]
+        }
+      };
+
+      const section = document.getElementById('design');
+      const foldersWrap = document.getElementById('designFolders');
+      const openView = document.getElementById('designOpen');
+      const openTitle = document.getElementById('designOpenTitle');
+      const row = document.getElementById('designRow');
+      const closeBtn = document.getElementById('designClose');
+
+      const dlb = document.getElementById('designLightbox');
+      const dlbClose = document.getElementById('dlbClose');
+      const dlbPrev = document.getElementById('dlbPrev');
+      const dlbNext = document.getElementById('dlbNext');
+      const dlbImg = document.getElementById('dlbImg');
+      const dlbPlaceholder = document.getElementById('dlbPlaceholder');
+      const dlbPhTitle = document.getElementById('dlbPhTitle');
+      const dlbPhSub = document.getElementById('dlbPhSub');
+      const dlbCaption = document.getElementById('dlbCaption');
+
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const folderKeys = Object.keys(designFolders);
+      const folderEls = new Map();
+      const peekImages = [];
+
+      let nearScreen = false;
+      let activeKey = null;
+      let activeIndex = 0;
+      let isClosing = false;
+      let lbFolderKey = null;
+      let lbIndex = 0;
+      let lbTrigger = null;
+
+      function normalizeImages(folder) {
+        return folder.images.map((item, idx) => {
+          if (typeof item === 'string') {
+            return { src: item, alt: `${folder.name} — ${idx + 1}` };
+          }
+          return { src: item.src, alt: item.alt || `${folder.name} — ${idx + 1}` };
+        });
+      }
+
+      /* ---------- Build folders ---------- */
+      folderKeys.forEach((key) => {
+        const folder = designFolders[key];
+        const imgs = normalizeImages(folder);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'design-folder';
+        btn.setAttribute('aria-label', `Open ${folder.name} folder`);
+        btn.setAttribute('aria-expanded', 'false');
+
+        const shadow = document.createElement('span');
+        shadow.className = 'folder-shadow';
+        shadow.setAttribute('aria-hidden', 'true');
+
+        const tab = document.createElement('span');
+        tab.className = 'folder-tab';
+        tab.setAttribute('aria-hidden', 'true');
+
+        const back = document.createElement('span');
+        back.className = 'folder-back';
+        back.setAttribute('aria-hidden', 'true');
+
+        const peeks = document.createElement('span');
+        peeks.className = 'folder-peeks';
+        peeks.setAttribute('aria-hidden', 'true');
+
+        const peekCount = Math.min(5, imgs.length);
+        const mid = (peekCount - 1) / 2;
+        for (let i = 0; i < peekCount; i++) {
+          const t = peekCount > 1 ? (i - mid) / mid : 0; // -1 .. 1
+          const p = document.createElement('span');
+          p.className = 'folder-peek';
+          p.style.setProperty('--tx', `${(t * 28).toFixed(1)}px`);
+          p.style.setProperty('--ty', `${(Math.abs(t) * 6).toFixed(1)}px`);
+          p.style.setProperty('--r', `${(t * 6).toFixed(1)}deg`);
+          // Fan-out targets on hover (40-70px up, spread into arc)
+          p.style.setProperty('--fx', `${(t * 78).toFixed(1)}px`);
+          p.style.setProperty('--fy', `${(-68 + Math.abs(t) * 24).toFixed(1)}px`);
+          p.style.setProperty('--fr', `${(t * 16).toFixed(1)}deg`);
+          p.style.zIndex = String(i + 1);
+
+          if (folder.ready !== false) {
+            const im = document.createElement('img');
+            im.alt = '';
+            im.loading = 'lazy';
+            im.dataset.src = imgs[i].src;
+            im.addEventListener('error', () => { im.remove(); });
+            p.appendChild(im);
+            peekImages.push(im);
+          } else {
+            const lbl = document.createElement('span');
+            lbl.textContent = folder.name;
+            p.appendChild(lbl);
+          }
+          peeks.appendChild(p);
+        }
+
+        const flap = document.createElement('span');
+        flap.className = 'folder-flap';
+        flap.setAttribute('aria-hidden', 'true');
+
+        const label = document.createElement('span');
+        label.className = 'folder-label';
+        label.textContent = folder.name;
+
+        btn.appendChild(shadow);
+        btn.appendChild(tab);
+        btn.appendChild(back);
+        btn.appendChild(peeks);
+        btn.appendChild(flap);
+        btn.appendChild(label);
+
+        btn.addEventListener('click', () => openFolder(key));
+        foldersWrap.appendChild(btn);
+        folderEls.set(key, btn);
+      });
+
+      function loadPeekImages() {
+        peekImages.forEach((im) => {
+          if (im.dataset.src && !im.getAttribute('src')) {
+            im.src = im.dataset.src;
+          }
+        });
+      }
+
+      /* ---------- Open folder + FLIP fly-out row ---------- */
+      function openFolder(key) {
+        if (activeKey || isClosing) return;
+        const folder = designFolders[key];
+        const sourceBtn = folderEls.get(key);
+        if (!folder || !sourceBtn) return;
+
+        activeKey = key;
+        sourceBtn.classList.add('is-source');
+        sourceBtn.setAttribute('aria-expanded', 'true');
+
+        const imgs = normalizeImages(folder);
+        const maxRow = 8;
+        const showCount = Math.min(maxRow, imgs.length);
+        const extra = imgs.length - showCount;
+
+        openTitle.textContent = folder.name;
+        row.innerHTML = '';
+
+        const rowCards = [];
+        for (let i = 0; i < showCount; i++) {
+          const item = imgs[i];
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'design-card';
+          card.style.aspectRatio = folder.ratio;
+          card.style.setProperty('--z', String(i + 1));
+          card.setAttribute('aria-label', `View ${item.alt}`);
+
+          if (folder.ready !== false) {
+            const im = document.createElement('img');
+            im.alt = item.alt;
+            im.loading = 'lazy';
+            im.src = item.src;
+            im.addEventListener('error', () => {
+              im.remove();
+              card.appendChild(makePlaceholder(folder.name, item.alt));
+            });
+            card.appendChild(im);
+          } else {
+            card.appendChild(makePlaceholder(folder.name, `${i + 1} / ${imgs.length}`));
+          }
+
+          attachCardInteractions(card, i, rowCards, key);
+          row.appendChild(card);
+          rowCards.push(card);
+        }
+
+        if (extra > 0) {
+          const more = document.createElement('button');
+          more.type = 'button';
+          more.className = 'design-card design-card-more';
+          more.style.aspectRatio = folder.ratio;
+          more.style.setProperty('--z', String(showCount + 1));
+          more.setAttribute('aria-label', `View ${extra} more in ${folder.name}`);
+          more.innerHTML = `<strong>+${extra}</strong><span>more</span>`;
+          more.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openDesignLightbox(key, showCount, more);
+          });
+          row.appendChild(more);
+          rowCards.push(more);
+        }
+
+        openView.hidden = false;
+        const srcRect = sourceBtn.getBoundingClientRect();
+        const srcCx = srcRect.left + srcRect.width / 2;
+        const srcCy = srcRect.top + srcRect.height / 2;
+
+        if (!reducedMotion) {
+          const deltas = rowCards.map((card, i) => {
+            const r = card.getBoundingClientRect();
+            const dx = srcCx - (r.left + r.width / 2);
+            const dy = srcCy - (r.top + r.height / 2);
+            const rot = ((i - (rowCards.length - 1) / 2) * 3).toFixed(1);
+            return { card, dx, dy, rot };
+          });
+
+          deltas.forEach(({ card, dx, dy, rot }) => {
+            card.style.transition = 'none';
+            card.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(0.32) rotate(${rot}deg)`;
+            card.style.opacity = '0';
+          });
+          void openView.offsetWidth;
+
+          section.classList.add('is-open');
+          requestAnimationFrame(() => {
+            deltas.forEach(({ card }, i) => {
+              card.style.transition = '';
+              card.classList.add('is-flying');
+              card.style.transitionDelay = `${i * 30}ms`;
+              card.style.transform = 'translate3d(0, 0, 0) scale(1) rotate(0deg)';
+              card.style.opacity = '1';
+              setTimeout(() => {
+                card.classList.remove('is-flying');
+                card.style.transitionDelay = '';
+              }, 600 + i * 30);
+            });
+          });
+        } else {
+          section.classList.add('is-open');
+        }
+
+        if (rowCards[0]) rowCards[0].focus({ preventScroll: true });
+      }
+
+      function makePlaceholder(title, sub) {
+        const ph = document.createElement('span');
+        ph.className = 'design-card-ph';
+        const strong = document.createElement('strong');
+        strong.textContent = title;
+        const span = document.createElement('span');
+        span.textContent = sub;
+        ph.appendChild(strong);
+        ph.appendChild(span);
+        return ph;
+      }
+
+      function attachCardInteractions(card, index, rowCards, folderKey) {
+        const isFine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
+        let dragging = false;
+        let startY = 0;
+        let deltaY = 0;
+        let pointerId = null;
+        let moved = false;
+
+        // Desktop hover lift + push neighbours apart
+        card.addEventListener('pointerenter', () => {
+          if (!isFine() || dragging || isClosing) return;
+          card.classList.add('is-hovered');
+          rowCards.forEach((other, j) => {
+            if (j === index) {
+              other.style.transform = 'translate3d(0, -12px, 0) scale(1.06)';
+            } else {
+              const push = j < index ? -28 : 28;
+              other.style.transform = `translate3d(${push}px, 0, 0) scale(1)`;
+            }
+          });
+        });
+
+        card.addEventListener('pointerleave', () => {
+          if (!isFine() || dragging || isClosing) return;
+          card.classList.remove('is-hovered');
+          rowCards.forEach((other) => {
+            other.style.transform = 'translate3d(0, 0, 0) scale(1)';
+          });
+        });
+
+        // Drag down > 120px to close folder (works with mouse & touch)
+        card.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          if (isClosing) return;
+          dragging = true;
+          moved = false;
+          startY = e.clientY;
+          deltaY = 0;
+          pointerId = e.pointerId;
+          if (card.setPointerCapture) {
+            try { card.setPointerCapture(pointerId); } catch (_) { }
+          }
+        });
+
+        card.addEventListener('pointermove', (e) => {
+          if (!dragging || e.pointerId !== pointerId) return;
+          deltaY = e.clientY - startY;
+          if (Math.abs(deltaY) > 8) {
+            moved = true;
+            card.classList.add('is-dragging');
+            const clampedY = Math.max(-24, deltaY);
+            const fade = Math.max(0.45, 1 - Math.max(0, clampedY) / 300);
+            card.style.transform = `translate3d(0, ${clampedY.toFixed(1)}px, 0) scale(1.03)`;
+            card.style.opacity = fade.toFixed(2);
+          }
+        });
+
+        const endDrag = (e) => {
+          if (!dragging || (e.pointerId !== undefined && e.pointerId !== pointerId)) return;
+          if (card.releasePointerCapture && pointerId !== null) {
+            try { card.releasePointerCapture(pointerId); } catch (_) { }
+          }
+          dragging = false;
+          pointerId = null;
+          card.classList.remove('is-dragging');
+
+          if (deltaY > 120) {
+            closeFolder();
+          } else if (moved) {
+            card.style.transform = 'translate3d(0, 0, 0) scale(1)';
+            card.style.opacity = '1';
+          }
+        };
+
+        card.addEventListener('pointerup', endDrag);
+        card.addEventListener('pointercancel', endDrag);
+
+        card.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (moved) {
+            moved = false;
+            return;
+          }
+          openDesignLightbox(folderKey, index, card);
+        });
+      }
+
+      /* ---------- Close folder (fly photos back in) ---------- */
+      function closeFolder() {
+        if (!activeKey || isClosing) return;
+        isClosing = true;
+        const key = activeKey;
+        const sourceBtn = folderEls.get(key);
+        const cards = [...row.querySelectorAll('.design-card')];
+
+        if (!reducedMotion && sourceBtn && cards.length) {
+          const srcRect = sourceBtn.getBoundingClientRect();
+          const srcCx = srcRect.left + srcRect.width / 2;
+          const srcCy = srcRect.top + srcRect.height / 2;
+
+          cards.forEach((card, i) => {
+            card.classList.remove('is-hovered');
+            card.classList.add('is-flying');
+            const r = card.getBoundingClientRect();
+            const dx = srcCx - (r.left + r.width / 2);
+            const dy = srcCy - (r.top + r.height / 2);
+            const rot = ((i - (cards.length - 1) / 2) * 3).toFixed(1);
+            card.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(0.32) rotate(${rot}deg)`;
+            card.style.opacity = '0';
+          });
+
+          setTimeout(() => {
+            finishClose(sourceBtn);
+          }, 420);
+        } else {
+          finishClose(sourceBtn);
+        }
+      }
+
+      function finishClose(sourceBtn) {
+        section.classList.remove('is-open');
+        openView.hidden = true;
+        row.innerHTML = '';
+        if (sourceBtn) {
+          sourceBtn.classList.remove('is-source');
+          sourceBtn.setAttribute('aria-expanded', 'false');
+          sourceBtn.focus({ preventScroll: true });
+        }
+        activeKey = null;
+        isClosing = false;
+      }
+
+      closeBtn.addEventListener('click', closeFolder);
+
+      // Click empty background inside open overlay to close
+      openView.addEventListener('click', (e) => {
+        if (e.target === openView || e.target === row) closeFolder();
+      });
+
+      /* ---------- Design Lightbox ---------- */
+      function renderDesignLightbox() {
+        const folder = designFolders[lbFolderKey];
+        if (!folder) return;
+        const imgs = normalizeImages(folder);
+        const item = imgs[lbIndex];
+
+        if (folder.ready !== false) {
+          dlbPlaceholder.hidden = true;
+          dlbImg.hidden = false;
+          dlbImg.alt = item.alt;
+          dlbImg.src = item.src;
+          dlbImg.onerror = () => {
+            dlbImg.hidden = true;
+            dlbPhTitle.textContent = folder.name;
+            dlbPhSub.textContent = item.alt;
+            dlbPlaceholder.style.aspectRatio = folder.ratio;
+            dlbPlaceholder.hidden = false;
+          };
+        } else {
+          dlbImg.hidden = true;
+          dlbPhTitle.textContent = folder.name;
+          dlbPhSub.textContent = item.alt;
+          dlbPlaceholder.style.aspectRatio = folder.ratio;
+          dlbPlaceholder.hidden = false;
+        }
+        dlbCaption.textContent = `${item.alt} (${lbIndex + 1} / ${imgs.length})`;
+      }
+
+      function openDesignLightbox(key, index, trigger) {
+        lbFolderKey = key;
+        lbIndex = index;
+        lbTrigger = trigger || null;
+        renderDesignLightbox();
+        dlb.hidden = false;
+        document.body.style.overflow = 'hidden';
+        dlbClose.focus();
+      }
+
+      function closeDesignLightbox() {
+        if (dlb.hidden) return;
+        dlb.hidden = true;
+        dlbImg.removeAttribute('src');
+        document.body.style.overflow = '';
+        if (lbTrigger) {
+          lbTrigger.focus({ preventScroll: true });
+          lbTrigger = null;
+        }
+      }
+
+      function stepDesignLightbox(delta) {
+        const folder = designFolders[lbFolderKey];
+        if (!folder) return;
+        const len = folder.images.length;
+        lbIndex = ((lbIndex + delta) % len + len) % len;
+        renderDesignLightbox();
+      }
+
+      dlbClose.addEventListener('click', closeDesignLightbox);
+      dlbPrev.addEventListener('click', (e) => { e.stopPropagation(); stepDesignLightbox(-1); });
+      dlbNext.addEventListener('click', (e) => { e.stopPropagation(); stepDesignLightbox(1); });
+      dlb.addEventListener('click', (e) => {
+        if (e.target === dlb) closeDesignLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!dlb.hidden) {
+          if (e.key === 'Escape') closeDesignLightbox();
+          else if (e.key === 'ArrowLeft') stepDesignLightbox(-1);
+          else if (e.key === 'ArrowRight') stepDesignLightbox(1);
+          return;
+        }
+        if (e.key === 'Escape' && activeKey) {
+          closeFolder();
+        }
+      });
+
+      /* ---------- Lazy load folder previews within 200px ---------- */
+      const preloadObserver = new IntersectionObserver((entries) => {
+        if (!nearScreen && entries.some((e) => e.isIntersecting)) {
+          nearScreen = true;
+          loadPeekImages();
+          preloadObserver.disconnect();
+        }
+      }, { rootMargin: '200px' });
+      preloadObserver.observe(section);
     }
   </script>
 </body>
