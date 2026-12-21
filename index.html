@@ -1412,8 +1412,6 @@ void main(){
       -webkit-appearance: none;
       appearance: none;
       transform: rotateY(var(--angle, 0deg)) translateZ(var(--radius));
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
       transition: box-shadow 0.3s ease;
     }
 
@@ -1425,8 +1423,6 @@ void main(){
       pointer-events: none;
       border-radius: inherit;
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, transparent 40%, rgba(255, 255, 255, 0.05) 100%);
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
     }
 
     .reel-card:hover,
@@ -1447,8 +1443,6 @@ void main(){
       height: 100%;
       object-fit: cover;
       pointer-events: none;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
     }
 
     .reel-poster {
@@ -1474,8 +1468,6 @@ void main(){
       padding: 20px;
       text-align: center;
       pointer-events: none;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
     }
 
     .reel-placeholder span {
@@ -1500,8 +1492,6 @@ void main(){
       padding: clamp(28px, 3vw, 44px) clamp(12px, 1.2vw, 18px) clamp(12px, 1.2vw, 18px);
       background: linear-gradient(to top, rgba(16, 8, 48, 0.88) 0%, rgba(16, 8, 48, 0.42) 55%, transparent 100%);
       pointer-events: none;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
     }
 
     .reel-title {
@@ -1532,8 +1522,6 @@ void main(){
       pointer-events: none;
       opacity: 0;
       transform: translate(-50%, -50%) scale(0.86);
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
       transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -1983,24 +1971,10 @@ void main(){
           ring.style.transform = `rotateY(${totalAngle.toFixed(3)}deg)`;
 
           cards.forEach((item) => {
-            let rel = (((item.baseAngle + totalAngle) % 360) + 360) % 360;
-            if (rel > 180) rel -= 360;
-            const angleFromFront = Math.abs(rel);
-
-            if (angleFromFront <= 70) {
-              item.btn.style.opacity = '1';
-              item.btn.style.visibility = 'visible';
-              item.btn.style.pointerEvents = 'auto';
-            } else if (angleFromFront <= 90) {
-              const fade = (90 - angleFromFront) / 20;
-              item.btn.style.opacity = fade.toFixed(3);
-              item.btn.style.visibility = 'visible';
-              item.btn.style.pointerEvents = 'auto';
-            } else {
-              item.btn.style.opacity = '0';
-              item.btn.style.visibility = 'hidden';
-              item.btn.style.pointerEvents = 'none';
-            }
+            const mod = (((item.baseAngle + totalAngle) % 360) + 360) % 360;
+            const angleFromFront = mod > 180 ? 360 - mod : mod;
+            const opacity = Math.max(0.3, 1 - angleFromFront / 180);
+            item.btn.style.opacity = opacity.toFixed(3);
 
             const v = item.previewEl;
             if (!v || v.dataset.failed === '1') return;
@@ -2022,7 +1996,7 @@ void main(){
                   });
                 }
               }
-            } else if (item.playing || (angleFromFront > 90 && !v.paused)) {
+            } else if (item.playing) {
               v.pause();
               item.playing = false;
               item.btn.classList.remove('is-playing');
