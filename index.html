@@ -525,6 +525,164 @@
       height: 16px
     }
 
+    /* Hero "Hire Me" liquid glass button (inside 1920x1080 stage) */
+    .hire-wrap {
+      position: absolute;
+      left: 726px;
+      top: 795px;
+      z-index: 6;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .5s cubic-bezier(.16, 1, .3, 1) .4s, transform .5s cubic-bezier(.16, 1, .3, 1) .4s
+    }
+
+    .s-editor .hire-wrap {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .hire-btn {
+      position: relative;
+      isolation: isolate;
+      width: 150px;
+      height: 50px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #fff;
+      font: 600 16px/1 Poppins, system-ui, sans-serif;
+      letter-spacing: .01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      box-shadow: 0 8px 24px rgba(20, 8, 60, .35);
+      outline: none;
+      white-space: nowrap
+    }
+
+    .hire-btn svg {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 15px;
+      transition: transform .22s ease
+    }
+
+    .hire-btn:hover svg {
+      transform: translate(2px, -2px)
+    }
+
+    .hire-btn:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 4px
+    }
+
+    .hire-arrow {
+      position: absolute;
+      left: 100%;
+      top: 50%;
+      width: 24px;
+      height: 14px;
+      margin-top: -7px;
+      margin-left: 2px;
+      pointer-events: none;
+      color: rgba(255, 255, 255, .75)
+    }
+
+    .hero.portrait .hire-wrap {
+      left: 650px;
+      top: 785px
+    }
+
+    .hero.portrait .hire-btn {
+      min-width: 150px;
+      min-height: 50px
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hire-wrap {
+        transition: opacity .2s ease !important;
+        transform: none !important
+      }
+      .hire-btn svg {
+        transition: none !important
+      }
+    }
+
+    /* Floating WhatsApp button (phones < 768px only) */
+    .wa-fab {
+      position: fixed;
+      right: calc(16px + env(safe-area-inset-right, 0px));
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      z-index: 95;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+      opacity: 0;
+      transform: scale(.78);
+      pointer-events: none;
+      transition: opacity .28s ease, transform .3s cubic-bezier(.22, 1.2, .36, 1)
+    }
+
+    .wa-fab.is-visible {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto
+    }
+
+    .wa-fab svg {
+      width: 28px;
+      height: 28px;
+      display: block
+    }
+
+    .wa-fab::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid #25D366;
+      opacity: 0;
+      pointer-events: none;
+      animation: waPulse 6s ease-out infinite
+    }
+
+    @keyframes waPulse {
+      0%, 72% { transform: scale(1); opacity: 0 }
+      78% { opacity: .65 }
+      100% { transform: scale(1.55); opacity: 0 }
+    }
+
+    .wa-fab:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px
+    }
+
+    @media (min-width: 768px) {
+      .wa-fab {
+        display: none !important
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wa-fab::before {
+        animation: none !important
+      }
+      .wa-fab {
+        transition: opacity .2s ease !important;
+        transform: none !important
+      }
+    }
+
     @media (max-width: 379px) {
       .spin-badge {
         display: none
@@ -671,6 +829,17 @@
             class="badge pr">Pr</span><span class="badge ae">Ae</span></div>
       </div>
       <div class="abs co co4">Motion Graphics</div>
+
+      <div class="hire-wrap" id="hireWrap">
+        <button type="button" class="hire-btn" id="hireBtn" aria-label="Hire Me — Scroll to Contact">
+          <span>Hire Me</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/></svg>
+        </button>
+        <svg class="hire-arrow" viewBox="0 0 24 14" fill="none" aria-hidden="true">
+          <path d="M1 7 H18" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3" stroke-linecap="round"/>
+          <path d="M15 3.5 L21 7 L15 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
 
       <button type="button" class="spin-badge" id="spinBadge" aria-label="Creativity in Motion — Scroll to Work">
         <span class="sr-only">Creativity in Motion</span>
@@ -1003,6 +1172,44 @@
         plantShadow.style.transform = `rotate(${slopeDeg.toFixed(2)}deg)`;
       }
 
+      const hireWrap = document.getElementById('hireWrap');
+      const hireBtn = document.getElementById('hireBtn');
+      if (hireBtn) {
+        hireBtn.addEventListener('click', () => {
+          const contact = document.getElementById('contact');
+          if (contact) contact.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+        });
+      }
+
+      function positionHireBtn(portrait) {
+        if (!hireWrap) return;
+        // Left jeans cuff measured at stage x~901, y~795..840 (centre y=820).
+        // On portrait (s~0.443) keep it left of the cuff with a comfortable gap & safe size.
+        if (portrait) {
+          const w = hero.clientWidth || window.innerWidth;
+          const vh = window.innerHeight;
+          const s = Math.min(Math.min(w / 880, 0.78 * vh / 1080), 1);
+          const minStageW = 44 / s;
+          const btnW = Math.max(150, Math.round(minStageW * 1.45));
+          const btnH = Math.max(50, Math.round(minStageW));
+          if (hireBtn) {
+            hireBtn.style.width = `${btnW}px`;
+            hireBtn.style.height = `${btnH}px`;
+            hireBtn.style.fontSize = `${Math.max(16, Math.round(btnH * 0.34))}px`;
+          }
+          hireWrap.style.left = `${Math.round(876 - btnW)}px`;
+          hireWrap.style.top = `${Math.round(820 - btnH / 2)}px`;
+        } else {
+          if (hireBtn) {
+            hireBtn.style.width = '';
+            hireBtn.style.height = '';
+            hireBtn.style.fontSize = '';
+          }
+          hireWrap.style.left = '726px';
+          hireWrap.style.top = '795px';
+        }
+      }
+
       /* ---------- fit the 1920x1080 stage to the screen ---------- */
       function fit() {
         positionPlant();
@@ -1033,6 +1240,7 @@
           hero.style.height = `${heroH}px`;
           hero.style.minHeight = '0';
           positionSpinBadge(w, s, left, stageTop, heroH, true);
+          positionHireBtn(true);
           return;
         }
         // Desktop / landscape: restore full-viewport hero
@@ -1044,6 +1252,7 @@
         const top = vh - 1080 * s;              // keep the curve anchored to the bottom
         stage.style.transform = `translate(${left}px,${top}px) scale(${s})`;
         positionSpinBadge(w, s, left, top, vh, false);
+        positionHireBtn(false);
         // shrink EDITOR so it always fits the visible width
         const k = Math.min(1, (visW - 60) / 1700);
         edScale.style.transform = `scale(${k})`;
@@ -5119,6 +5328,11 @@ void main(){
     </footer>
   </section>
 
+  <a class="wa-fab" id="waFab" href="https://wa.me/919022664618?text=Hi%20Arjun!%20I%20came%20across%20your%20portfolio%20website%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.%0AProject%20type%20(reel%20%2F%20ad%20%2F%20brand%20film%20%2F%20design)%3A%0ADeadline%3A" target="_blank" rel="noopener noreferrer" aria-label="Chat with Arjun on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+  </a>
+
+  <script src="js/liquid-glass-button.js"></script>
   <script src="js/fluid-type.js"></script>
   <script>
     {
@@ -5150,9 +5364,63 @@ void main(){
         letsTalkBtn.href = "mailto:arjunchougale1541@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       }
       const whatsappBtn = document.getElementById('whatsappBtn');
+      const waFab = document.getElementById('waFab');
       if (whatsappBtn) {
         const waText = "Hi Arjun! I came across your portfolio website and I'd like to discuss a project with you.\nProject type (reel / ad / brand film / design):\nDeadline:";
-        whatsappBtn.href = "https://wa.me/919022664618?text=" + encodeURIComponent(waText);
+        const waUrl = "https://wa.me/919022664618?text=" + encodeURIComponent(waText);
+        whatsappBtn.href = waUrl;
+        if (waFab) waFab.href = waUrl;
+      }
+
+      // Initialize liquid glass "Hire Me" button in the hero
+      const hireBtnEl = document.getElementById('hireBtn');
+      if (window.applyLiquidGlassButton && hireBtnEl) {
+        window.applyLiquidGlassButton(hireBtnEl, {
+          material: 'clear',
+          appearance: 'dark',
+          refraction: 14,
+          bezel: 20,
+          blur: 1,
+          dispersion: 0,
+          mode: 'auto',
+          interactive: true,
+          tint: '#8b6cff'
+        });
+      }
+
+      // Floating WhatsApp button visibility (phones < 768px only)
+      if (waFab) {
+        const heroSec = document.querySelector('.hero');
+        const reelLb = document.getElementById('reelLightbox');
+        const designLb = document.getElementById('designLightbox');
+        const designSec = document.getElementById('design');
+        let heroVisible = true;
+        let contactVisible = false;
+
+        const updateWaFab = () => {
+          const overlayOpen =
+            (reelLb && !reelLb.hidden) ||
+            (designLb && !designLb.hidden) ||
+            (designSec && designSec.classList.contains('is-open'));
+          waFab.classList.toggle('is-visible', !heroVisible && !contactVisible && !overlayOpen);
+        };
+
+        if (heroSec) {
+          new IntersectionObserver((entries) => {
+            heroVisible = entries.some((e) => e.isIntersecting);
+            updateWaFab();
+          }, { threshold: 0.08 }).observe(heroSec);
+        }
+        new IntersectionObserver((entries) => {
+          contactVisible = entries.some((e) => e.isIntersecting);
+          updateWaFab();
+        }, { threshold: 0.05 }).observe(contact);
+
+        const mo = new MutationObserver(updateWaFab);
+        if (reelLb) mo.observe(reelLb, { attributes: true, attributeFilter: ['hidden'] });
+        if (designLb) mo.observe(designLb, { attributes: true, attributeFilter: ['hidden'] });
+        if (designSec) mo.observe(designSec, { attributes: true, attributeFilter: ['class'] });
+        updateWaFab();
       }
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) {
