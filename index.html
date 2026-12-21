@@ -389,10 +389,18 @@
       position: absolute;
       left: calc(14px + env(safe-area-inset-left, 0px));
       right: calc(14px + env(safe-area-inset-right, 0px));
-      top: var(--chipsTop, 18px);
+      top: calc(env(safe-area-inset-top, 0px) + 16px);
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px
+    }
+
+    .hero.portrait {
+      min-height: 0;
+    }
+
+    .hero.portrait .foot {
+      bottom: 14px;
     }
 
     .chip {
@@ -626,8 +634,9 @@
     .hero-about-band {
       display: none;
       position: relative;
+      margin-top: -1px;
       background: var(--curve, #472d97);
-      padding: 28px 20px 36px;
+      padding: 24px 20px 36px;
       color: #fff;
     }
 
@@ -689,34 +698,46 @@
 
       /* ---------- fit the 1920x1080 stage to the screen ---------- */
       function fit() {
-        const w = hero.clientWidth, h = hero.clientHeight;
-        const portrait = w / h < 0.9;
+        const w = hero.clientWidth || window.innerWidth;
+        const vh = window.innerHeight;
+        const portrait = w / vh < 0.9;
         hero.classList.toggle('portrait', portrait);
         let s, visW;
         if (portrait) {
-          s = Math.min(Math.min(w / 880, 0.78 * h / 1080), 1); // keep whole plant + centered Arjun inside narrow phones
+          // Use viewport height (not hero.clientHeight) so setting hero height never feeds back
+          s = Math.min(Math.min(w / 880, 0.78 * vh / 1080), 1);
           visW = w / s;
-        } else {
-          s = Math.min(Math.max(w / 1920, h / 1080), 1);    // cover, capped at design size
-          visW = w / s;
+          const k = Math.min(1, (visW - 60) / 1700);
+          const edShiftY = 0;
+          edScale.style.transform = `translateY(${edShiftY}px) scale(${k})`;
+          root.style.setProperty('--edK', k);
+
+          const chipsEl = document.querySelector('.chips');
+          const chipsBottom = chipsEl ? (chipsEl.offsetTop + chipsEl.offsetHeight) : 92;
+          const edArtY = 96 + edShiftY + 39 * k; // artboard Y of EDITOR's visible top
+          const edDesiredTop = chipsBottom + 20; // crisp 20px gap below chips
+          const stageTop = edDesiredTop - edArtY * s;
+          const left = (w - 1920 * s) / 2;
+          stage.style.transform = `translate(${left}px,${stageTop.toFixed(1)}px) scale(${s})`;
+
+          // Size hero tightly to chips + gap + visible artboard (down to Arjun's shoes / PORTFOLIO 2026)
+          const heroH = Math.ceil(stageTop + 1080 * s);
+          hero.style.height = `${heroH}px`;
+          hero.style.minHeight = '0';
+          return;
         }
+        // Desktop / landscape: restore full-viewport hero
+        hero.style.height = '';
+        hero.style.minHeight = '';
+        s = Math.min(Math.max(w / 1920, vh / 1080), 1);    // cover, capped at design size
+        visW = w / s;
         const left = (w - 1920 * s) / 2;
-        const top = h - 1080 * s;              // keep the curve anchored to the bottom
+        const top = vh - 1080 * s;              // keep the curve anchored to the bottom
         stage.style.transform = `translate(${left}px,${top}px) scale(${s})`;
         // shrink EDITOR so it always fits the visible width
         const k = Math.min(1, (visW - 60) / 1700);
         edScale.style.transform = `scale(${k})`;
         root.style.setProperty('--edK', k);
-        if (portrait) {
-          // Place chips directly above EDITOR with a crisp 24px gap so there's no empty gap in the middle
-          const edShiftY = 28;
-          edScale.style.transform = `translateY(${edShiftY}px) scale(${k})`;
-          const chipsEl = document.querySelector('.chips');
-          const edTop = top + (96 + edShiftY + 39 * k) * s;
-          const chipsH = chipsEl ? chipsEl.offsetHeight : 72;
-          const chipsTop = Math.max(18, edTop - chipsH - 24);
-          root.style.setProperty('--chipsTop', `${chipsTop.toFixed(1)}px`);
-        }
       }
       addEventListener('resize', fit);
       fit();
