@@ -3373,7 +3373,17 @@ void main(){
       color: rgba(255, 255, 255, 0.85);
     }
 
+    .design-open-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
     .design-hint {
+      margin: 0;
       padding: clamp(8px, 0.6vw, 12px) clamp(18px, 1.3vw, 26px);
       border-radius: 999px;
       background: rgba(30, 20, 80, 0.85);
@@ -3398,29 +3408,24 @@ void main(){
     }
 
     .design-back {
-      position: absolute;
-      top: calc(clamp(16px, 2.6vh, 32px) + env(safe-area-inset-top, 0px));
-      left: calc(clamp(16px, 3vw, 40px) + env(safe-area-inset-left, 0px));
-      z-index: 45;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      min-height: 44px;
-      padding: clamp(8px, 0.6vw, 12px) clamp(16px, 1.25vw, 24px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: clamp(8px, 0.6vw, 12px) clamp(18px, 1.3vw, 26px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 999px;
-      background: rgba(30, 20, 80, 0.85);
+      background: #472d97;
       color: #fff;
-      font: 500 clamp(13px, 0.95vw, 18px)/1 Poppins, system-ui, sans-serif;
-      box-shadow: 0 8px 20px rgba(30, 20, 80, 0.22);
+      font: 600 clamp(13px, 0.9vw, 20px)/1.2 Poppins, system-ui, sans-serif;
+      box-shadow: 0 8px 22px rgba(71, 45, 151, 0.34);
       cursor: pointer;
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      transition: background-color 0.22s ease, transform 0.22s cubic-bezier(.22, 1.2, .36, 1);
+      transition: background-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(.22, 1.2, .36, 1);
     }
 
     .design-back:hover {
-      background: #472d97;
+      background: #5a3cc0;
+      box-shadow: 0 12px 28px rgba(90, 60, 192, 0.48);
       transform: translateY(-1px);
     }
 
@@ -3521,7 +3526,6 @@ void main(){
       }
 
       .design-open {
-        padding-top: calc(76px + env(safe-area-inset-top, 0px));
         padding-left: 0;
         padding-right: 0;
       }
@@ -3548,7 +3552,13 @@ void main(){
       }
 
       .design-hint {
-        font-size: 12px;
+        font-size: 13px;
+      }
+
+      .design-back {
+        min-height: 44px;
+        font-size: 13px;
+        padding: 10px 22px;
       }
     }
 
@@ -3814,14 +3824,16 @@ void main(){
     <div class="design-folders" id="designFolders"></div>
 
     <div class="design-open" id="designOpen" hidden aria-live="polite">
-      <button type="button" class="design-back" id="designBack" aria-label="Back to folders">&larr; Back to folders</button>
       <button type="button" class="design-close" id="designClose" aria-label="Close folder">&times;</button>
       <h3 class="design-open-title" id="designOpenTitle"></h3>
       <div class="design-row" id="designRow"></div>
-      <p class="design-hint">
-        <span class="hint-desktop">Click a design to view · Esc to go back</span>
-        <span class="hint-phone">Tap a design to view</span>
-      </p>
+      <div class="design-open-footer">
+        <p class="design-hint">
+          <span class="hint-desktop">Click a design to view · Esc to go back</span>
+          <span class="hint-phone">Tap a design to view</span>
+        </p>
+        <button type="button" class="design-back" id="designBack" aria-label="Back to folders">&larr; Back to folders</button>
+      </div>
     </div>
   </section>
 
@@ -4034,7 +4046,7 @@ void main(){
         btn.appendChild(box);
         btn.appendChild(label);
 
-        btn.addEventListener('click', () => openFolder(key));
+        btn.addEventListener('click', (e) => openFolder(key, e.detail === 0));
         foldersWrap.appendChild(btn);
         folderEls.set(key, btn);
       });
@@ -4111,7 +4123,7 @@ void main(){
       updateScale();
 
       /* ---------- Open folder + FLIP fly-out row ---------- */
-      function openFolder(key) {
+      function openFolder(key, fromKeyboard = false) {
         if (activeKey || isClosing) return;
         const folder = designFolders[key];
         const sourceBtn = folderEls.get(key);
@@ -4214,7 +4226,7 @@ void main(){
           section.classList.add('is-open');
         }
 
-        if (rowCards[0]) rowCards[0].focus({ preventScroll: true });
+        if (fromKeyboard && rowCards[0]) rowCards[0].focus({ preventScroll: true });
       }
 
       function makePlaceholder(title, sub) {
