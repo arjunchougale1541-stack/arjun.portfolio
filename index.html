@@ -202,6 +202,7 @@
 
     .curve {
       position: absolute;
+      z-index: 1;
       left: -1665.4px;
       top: 603.6px;
       width: 5200px;
@@ -213,6 +214,7 @@
     }
 
     .person {
+      z-index: 4;
       left: 755.2px;
       top: 275px;
       width: 478.4px;
@@ -239,14 +241,31 @@
       opacity: 0
     }
 
+    .plant-shadow {
+      position: absolute;
+      z-index: 2;
+      width: 54px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(20, 8, 60, .45), transparent 70%);
+      filter: blur(4px);
+      pointer-events: none;
+      transform-origin: center center
+    }
+
     .plant {
+      z-index: 3;
       left: 1232px;
       top: 561px;
       width: 142px;
-      height: 255px
+      height: 255px;
+      filter: drop-shadow(0 6px 8px rgba(20, 8, 60, .35));
+      transform-origin: 54px 81px;
+      pointer-events: none
     }
 
     .hit {
+      z-index: 5;
       left: 850px;
       top: 280px;
       width: 300px;
@@ -611,7 +630,8 @@
 
       <div class="rise">
         <div class="curve"></div>
-        <img class="abs plant" src="assets/plant.webp" alt="" width="142" height="255">
+        <div class="plant-shadow" id="plantShadow" aria-hidden="true"></div>
+        <img class="abs plant" id="plant" src="assets/plant.webp" alt="" width="142" height="255">
         <div class="abs person" id="person">
           <img src="assets/arjun-poster.webp" alt="Arjun Chougale sitting with a laptop and headphones" width="960"
             height="1600">
@@ -936,8 +956,56 @@
         spinBadge.style.top = `${topStage.toFixed(1)}px`;
       }
 
+      const curveEl = hero.querySelector('.curve');
+      const plantEl = document.getElementById('plant');
+      const plantShadow = document.getElementById('plantShadow');
+
+      /* ---------- sit the plant pot cleanly on the curve ellipse edge ---------- */
+      // Measured inside assets/plant.webp (142x255): black pot bottom spans x=30..76 (w~48px),
+      // bottom-centre at (54, 81), with the pot cut already angled ~9.8deg along the curve.
+      const POT_CX = 54;
+      const POT_BY = 81;
+      const POT_W = 48;
+      const POT_CUT_DEG = 9.8;
+      const PLANT_STAGE_LEFT = 1232;
+
+      function positionPlant() {
+        if (!curveEl || !plantEl || !plantShadow) return;
+        const cs = getComputedStyle(curveEl);
+        const left = parseFloat(cs.left) || -1665.4;
+        const top = parseFloat(cs.top) || 603.6;
+        const width = parseFloat(cs.width) || 5200;
+        const height = parseFloat(cs.height) || 5486;
+        const cx = left + width / 2;
+        const cy = top + height / 2;
+        const rx = width / 2;
+        const ry = height / 2;
+
+        const potX = PLANT_STAGE_LEFT + POT_CX;
+        const u = Math.max(-0.999, Math.min(0.999, (potX - cx) / rx));
+        const root = Math.sqrt(1 - u * u);
+        const edgeY = cy - ry * root;
+        const slopeDeg = Math.atan((ry * (potX - cx)) / (rx * rx * root)) * (180 / Math.PI);
+        // Subtract the baked-in cut angle so the visible pot base matches the curve slope
+        const tiltDeg = slopeDeg - POT_CUT_DEG;
+
+        plantEl.style.left = `${PLANT_STAGE_LEFT}px`;
+        plantEl.style.top = `${(edgeY - 2 - POT_BY).toFixed(2)}px`;
+        plantEl.style.transformOrigin = `${POT_CX}px ${POT_BY}px`;
+        plantEl.style.transform = `rotate(${tiltDeg.toFixed(2)}deg)`;
+
+        const shW = POT_W * 1.1;
+        const shH = 11;
+        plantShadow.style.width = `${shW.toFixed(1)}px`;
+        plantShadow.style.height = `${shH}px`;
+        plantShadow.style.left = `${(potX - shW / 2).toFixed(2)}px`;
+        plantShadow.style.top = `${(edgeY - shH / 2 + 1).toFixed(2)}px`;
+        plantShadow.style.transform = `rotate(${slopeDeg.toFixed(2)}deg)`;
+      }
+
       /* ---------- fit the 1920x1080 stage to the screen ---------- */
       function fit() {
+        positionPlant();
         const w = hero.clientWidth || window.innerWidth;
         const vh = window.innerHeight;
         const portrait = w / vh < 0.9;
