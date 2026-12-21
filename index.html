@@ -2103,6 +2103,9 @@ void main(){
       border-radius: 18px;
       border: 1px solid rgba(255, 255, 255, 0.6);
       background: linear-gradient(155deg, #472d97 0%, #3a1fb8 100%);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       box-shadow: 0 24px 52px rgba(58, 31, 184, 0.24), 0 8px 18px rgba(46, 30, 140, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.45);
       overflow: hidden;
       cursor: pointer;
@@ -2447,10 +2450,10 @@ void main(){
       /* ---------- Edit your horizontal (16:9) films here ----------
          Set ready: true (or remove ready: false) once you add the files to assets/films/. */
       const films = [
-        { title: "The Day the Markets Crashed", category: "Cinematic Brand Ad · Fortune Wealth", poster: "assets/films/film-02.webp", preview: "assets/films/film-02-preview.mp4", full: "assets/films/film-02.mp4", ready: true },
-        { title: "Real People. Real Insights.", category: "Motion Graphics Brand Film · Fortune Wealth", poster: "assets/films/film-03.webp", preview: "assets/films/film-03-preview.mp4", full: "assets/films/film-03.mp4", ready: true },
-        { title: "Kshoni: Rooted in Nature", category: "Product Film · Founder Story", poster: "assets/films/film-04.webp", preview: "assets/films/film-04-preview.mp4", full: "assets/films/film-04.mp4", ready: true },
-        { title: "PEAK Terminal by Motilal Oswal", category: "Product Explainer · Motion Graphics", poster: "assets/films/film-05.webp", preview: "assets/films/film-05-preview.mp4", full: "assets/films/film-05.mp4", ready: true }
+        { title: "The Day the Markets Crashed", category: "Cinematic Brand Ad · Fortune Wealth", poster: "assets/films/film-1-poster.webp", preview: "assets/films/film-02-preview.mp4", full: "assets/films/film-02.mp4", ready: true },
+        { title: "Real People. Real Insights.", category: "Motion Graphics Brand Film · Fortune Wealth", poster: "assets/films/film-2-poster.webp", preview: "assets/films/film-03-preview.mp4", full: "assets/films/film-03.mp4", ready: true },
+        { title: "Kshoni: Rooted in Nature", category: "Product Film · Founder Story", poster: "assets/films/film-3-poster.webp", preview: "assets/films/film-04-preview.mp4", full: "assets/films/film-04.mp4", ready: true },
+        { title: "PEAK Terminal by Motilal Oswal", category: "Product Explainer · Motion Graphics", poster: "assets/films/film-4-poster.webp", preview: "assets/films/film-05-preview.mp4", full: "assets/films/film-05.mp4", ready: true }
       ];
 
       const section = document.getElementById('films');
@@ -2486,11 +2489,13 @@ void main(){
         let previewEl = null;
 
         if (hasMedia && film.poster) {
+          card.style.backgroundImage = `url("${film.poster}"), linear-gradient(155deg, #472d97 0%, #3a1fb8 100%)`;
           posterEl = document.createElement('img');
           posterEl.className = 'film-poster';
           posterEl.alt = '';
           posterEl.loading = 'lazy';
-          posterEl.dataset.src = film.poster;
+          posterEl.decoding = 'async';
+          posterEl.src = film.poster;
           posterEl.addEventListener('error', () => { posterEl.remove(); });
           card.appendChild(posterEl);
         } else {
@@ -2512,6 +2517,7 @@ void main(){
           previewEl.setAttribute('playsinline', '');
           previewEl.setAttribute('webkit-playsinline', '');
           previewEl.preload = 'none';
+          if (film.poster) previewEl.poster = film.poster;
           previewEl.dataset.src = film.preview;
           previewEl.addEventListener('error', () => {
             previewEl.dataset.failed = '1';
@@ -2642,15 +2648,23 @@ void main(){
       }
 
       function syncPreviews() {
+        const nextIdx = (active + 1) % n;
         items.forEach((it, i) => {
           const v = it.previewEl;
           if (!v || v.dataset.failed === '1') return;
-          const shouldPlay = nearScreen && onScreen && i === active && sharedLightbox.hidden;
+          const isCenter = i === active;
+          const isNext = i === nextIdx;
+          const shouldLoad = nearScreen && (isCenter || isNext);
+          const shouldPlay = nearScreen && onScreen && isCenter && sharedLightbox.hidden;
+
+          if (shouldLoad && !it.loadedPreview && v.dataset.src) {
+            v.preload = isCenter ? 'auto' : 'metadata';
+            v.src = v.dataset.src;
+            it.loadedPreview = true;
+          }
+
           if (shouldPlay) {
-            if (!it.loadedPreview && v.dataset.src) {
-              v.src = v.dataset.src;
-              it.loadedPreview = true;
-            }
+            v.preload = 'auto';
             if (!it.playing) {
               it.playing = true;
               const p = v.play();
@@ -2662,7 +2676,7 @@ void main(){
                 });
               }
             }
-          } else if (it.playing) {
+          } else if (it.playing || !v.paused) {
             v.pause();
             it.playing = false;
             it.card.classList.remove('is-playing');
