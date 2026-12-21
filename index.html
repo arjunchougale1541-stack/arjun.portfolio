@@ -142,16 +142,28 @@
     .ed-clip {
       position: absolute;
       left: 0;
-      top: 96px;
+      top: 36px;
       width: 1920px;
-      height: 640px;
+      height: 700px;
       overflow: hidden
     }
 
     .ed-scale {
       position: absolute;
-      inset: 0;
+      left: 0;
+      right: 0;
+      top: 60px;
+      bottom: 0;
+      perspective: 1200px;
       transform-origin: 960px 0
+    }
+
+    .ed-tilt {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform-origin: 50% 60%;
+      will-change: transform
     }
 
     .editor {
@@ -456,7 +468,9 @@
     <div class="stage" id="stage">
       <div class="ed-clip" aria-hidden="true">
         <div class="ed-scale" id="edScale">
-          <div class="editor" id="editor">EDITOR</div>
+          <div class="ed-tilt" id="edTilt">
+            <div class="editor" id="editor">EDITOR</div>
+          </div>
         </div>
       </div>
 
@@ -871,7 +885,69 @@ void main(){
         const landed = (T.rise + T.riseDur * 0.82) * 1000;   // the ease is almost settled here
         setTimeout(() => hero.classList.add('s-editor'), landed + T.editorAfter * 1000);
         setTimeout(showCallouts, landed + (T.editorAfter + T.calloutsAfterEditor) * 1000);
+        setTimeout(enableTilt, landed + (T.editorAfter + 1.15) * 1000);
         setTimeout(playWave, landed);
+      }
+
+      /* ---------- subtle desktop 3D tilt + opposite Arjun parallax ---------- */
+      const canTilt = !reduce && matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const edTilt = document.getElementById('edTilt');
+      const riseLayer = hero.querySelector('.rise');
+      let tiltReady = false, heroInView = true, tiltRaf = 0;
+      let tx = 0, ty = 0, cx = 0, cy = 0;
+
+      function applyTilt() {
+        edTilt.style.transform = `translate3d(${(cx * 12).toFixed(2)}px, ${(cy * 8).toFixed(2)}px, 0) rotateX(${(-cy * 5).toFixed(2)}deg) rotateY(${(cx * 7).toFixed(2)}deg)`;
+        if (riseLayer) {
+          if (Math.abs(cx) < 0.001 && Math.abs(cy) < 0.001) {
+            riseLayer.style.translate = '';
+          } else {
+            riseLayer.style.translate = `${(-cx * 5).toFixed(2)}px ${(-cy * 4).toFixed(2)}px`;
+          }
+        }
+      }
+
+      function tickTilt() {
+        if (!heroInView || !tiltReady) { tiltRaf = 0; return; }
+        cx += (tx - cx) * 0.08;
+        cy += (ty - cy) * 0.08;
+        const settled = Math.abs(tx - cx) < 0.001 && Math.abs(ty - cy) < 0.001;
+        if (settled) { cx = tx; cy = ty; }
+        applyTilt();
+        tiltRaf = settled ? 0 : requestAnimationFrame(tickTilt);
+      }
+
+      function wakeTilt() {
+        if (canTilt && tiltReady && heroInView && !tiltRaf) {
+          tiltRaf = requestAnimationFrame(tickTilt);
+        }
+      }
+
+      function enableTilt() {
+        if (!canTilt || !edTilt || tiltReady) return;
+        tiltReady = true;
+        hero.addEventListener('pointermove', (e) => {
+          if (!heroInView) return;
+          const r = hero.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+          ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+          wakeTilt();
+        }, { passive: true });
+        hero.addEventListener('pointerleave', () => {
+          tx = 0; ty = 0;
+          wakeTilt();
+        });
+        const heroObs = new IntersectionObserver((entries) => {
+          heroInView = entries.some((e) => e.isIntersecting);
+          if (!heroInView && tiltRaf) {
+            cancelAnimationFrame(tiltRaf);
+            tiltRaf = 0;
+          } else if (heroInView && (Math.abs(tx - cx) >= 0.001 || Math.abs(ty - cy) >= 0.001)) {
+            wakeTilt();
+          }
+        }, { threshold: 0.01 });
+        heroObs.observe(hero);
       }
 
       // wait for fonts + the poster so nothing pops in half-loaded
