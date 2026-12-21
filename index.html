@@ -1241,21 +1241,28 @@ void main(){
       overflow: hidden;
     }
 
-    @media (max-width: 639px) {
+    @media (max-width: 767px) {
       .work {
         position: relative;
         overflow-x: clip;
       }
 
       .work-sticky {
+        height: auto;
         justify-content: flex-start;
         gap: 16px;
         padding-top: calc(clamp(56px, 14vw, 80px) + env(safe-area-inset-top, 0px));
-        padding-bottom: calc(clamp(56px, 14vw, 80px) + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(clamp(40px, 9vw, 56px) + env(safe-area-inset-bottom, 0px));
       }
 
       .work-sticky .ring-scene {
         flex: 0 0 auto;
+        height: 420px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .work-sticky .ring-scene {
         height: 360px;
       }
     }
@@ -3334,6 +3341,52 @@ void main(){
       pointer-events: none;
     }
 
+    .design-hint .hint-phone {
+      display: none;
+    }
+
+    @media (hover: none), (max-width: 767px) {
+      .design-hint .hint-desktop {
+        display: none;
+      }
+
+      .design-hint .hint-phone {
+        display: inline;
+      }
+    }
+
+    .design-back {
+      position: absolute;
+      top: calc(clamp(16px, 2.6vh, 32px) + env(safe-area-inset-top, 0px));
+      left: calc(clamp(16px, 3vw, 40px) + env(safe-area-inset-left, 0px));
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: clamp(8px, 0.6vw, 12px) clamp(16px, 1.25vw, 24px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      background: rgba(30, 20, 80, 0.85);
+      color: #fff;
+      font: 500 clamp(13px, 0.95vw, 18px)/1 Poppins, system-ui, sans-serif;
+      box-shadow: 0 8px 20px rgba(30, 20, 80, 0.22);
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      transition: background-color 0.22s ease, transform 0.22s cubic-bezier(.22, 1.2, .36, 1);
+    }
+
+    .design-back:hover {
+      background: #472d97;
+      transform: translateY(-1px);
+    }
+
+    .design-back:focus-visible {
+      outline: 3px solid #3a1fb8;
+      outline-offset: 4px;
+    }
+
     .design-close {
       position: absolute;
       top: calc(clamp(16px, 3vw, 28px) + env(safe-area-inset-top, 0px));
@@ -3426,6 +3479,7 @@ void main(){
       }
 
       .design-open {
+        padding-top: calc(76px + env(safe-area-inset-top, 0px));
         padding-left: 0;
         padding-right: 0;
       }
@@ -3718,10 +3772,14 @@ void main(){
     <div class="design-folders" id="designFolders"></div>
 
     <div class="design-open" id="designOpen" hidden aria-live="polite">
+      <button type="button" class="design-back" id="designBack" aria-label="Back to folders">&larr; Back to folders</button>
       <button type="button" class="design-close" id="designClose" aria-label="Close folder">&times;</button>
       <h3 class="design-open-title" id="designOpenTitle"></h3>
       <div class="design-row" id="designRow"></div>
-      <p class="design-hint">Drag a photo down to close · or press Esc</p>
+      <p class="design-hint">
+        <span class="hint-desktop">Click a design to view · Esc to go back</span>
+        <span class="hint-phone">Tap a design to view</span>
+      </p>
     </div>
   </section>
 
@@ -3808,6 +3866,7 @@ void main(){
       const openTitle = document.getElementById('designOpenTitle');
       const row = document.getElementById('designRow');
       const closeBtn = document.getElementById('designClose');
+      const backBtn = document.getElementById('designBack');
 
       const dlb = document.getElementById('designLightbox');
       const dlbClose = document.getElementById('dlbClose');
@@ -4261,6 +4320,7 @@ void main(){
       }
 
       closeBtn.addEventListener('click', closeFolder);
+      if (backBtn) backBtn.addEventListener('click', closeFolder);
 
       // Click empty background inside open overlay to close
       openView.addEventListener('click', (e) => {
@@ -5011,16 +5071,23 @@ void main(){
       const contact = document.getElementById('contact');
       const contactHeadline = document.getElementById('contactHeadline');
       if (window.initFluidType && contact && contactHeadline) {
-        window.initFluidType({
-          heading: contactHeadline,
-          section: contact,
-          colors: ['#2a1580', '#8b6cff', '#7a1fa8', '#e58cff'],
-          spill: 0.08,
-          linger: 1,
-          swirl: 1,
-          aberration: 40,
-          outline: 'rgba(255,255,255,0)'
-        });
+        const startFluidType = () => {
+          window.initFluidType({
+            heading: contactHeadline,
+            section: contact,
+            colors: ['#2a1580', '#8b6cff', '#7a1fa8', '#e58cff'],
+            spill: 0.08,
+            linger: 1,
+            swirl: 1,
+            aberration: 40,
+            outline: 'rgba(255,255,255,0)'
+          });
+        };
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(startFluidType);
+        } else {
+          startFluidType();
+        }
       }
       const letsTalkBtn = document.getElementById('letsTalkBtn');
       if (letsTalkBtn) {

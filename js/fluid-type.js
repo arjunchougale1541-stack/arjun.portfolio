@@ -267,21 +267,31 @@ void main() {
       gl.shaderSource(s, src);
       gl.compileShader(s);
       if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-        console.warn("FluidType shader:", gl.getShaderInfoLog(s));
+        gl.deleteShader(s);
+        return null;
       }
       return s;
     };
 
     const vs = compile(gl.VERTEX_SHADER, VERT);
+    if (!vs) {
+      if (el.parentNode) el.parentNode.removeChild(el);
+      return null;
+    }
     const shaders = [vs];
     const program = (src) => {
       const fs = compile(gl.FRAGMENT_SHADER, src);
+      if (!fs) return null;
       shaders.push(fs);
       const p = gl.createProgram();
       gl.attachShader(p, vs);
       gl.attachShader(p, fs);
       gl.bindAttribLocation(p, 0, "aPos");
       gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+        gl.deleteProgram(p);
+        return null;
+      }
       const uniforms = {};
       const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
       for (let i = 0; i < n; i++) {
@@ -297,6 +307,12 @@ void main() {
       paint: program(PAINT),
       display: program(DISPLAY),
     };
+    if (!P.copy || !P.blur || !P.paint || !P.display) {
+      Object.values(P).forEach((p) => { if (p) gl.deleteProgram(p.p); });
+      shaders.forEach((s) => gl.deleteShader(s));
+      if (el.parentNode) el.parentNode.removeChild(el);
+      return null;
+    }
 
     // One triangle that covers the screen.
     const vao = gl.createVertexArray();
@@ -319,6 +335,11 @@ void main() {
       const fbo = gl.createFramebuffer();
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
+        gl.deleteTexture(tex);
+        gl.deleteFramebuffer(fbo);
+        return null;
+      }
       gl.viewport(0, 0, w, h);
       gl.clearColor(0.5, 0.5, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -632,23 +653,33 @@ void main() {
       raf = requestAnimationFrame(frame);
     };
 
-    const io = new IntersectionObserver(
+    const ioVis = new IntersectionObserver(
       (entries) => {
-        const isIn = entries.some((e) => e.isIntersecting);
-        visible = isIn;
-        if (isIn && intro === -1) {
+        visible = entries.some((e) => e.isIntersecting);
+        if (visible && (intro >= 0 || performance.now() < busyUntil)) {
+          wake();
+        }
+      },
+      { threshold: 0 }
+    );
+    ioVis.observe(section);
+
+    const ioIntro = new IntersectionObserver(
+      (entries) => {
+        if (intro === -1 && entries.some((e) => e.isIntersecting)) {
+          visible = true;
           intro = performance.now();
           busyUntil = intro + 3000 * Math.max(1, opts.linger);
-        }
-        if (isIn && (intro >= 0 || performance.now() < busyUntil)) {
           wake();
+          ioIntro.disconnect();
         }
       },
       { threshold: opts.introThreshold }
     );
-    io.observe(section);
+    ioIntro.observe(section);
 
     const onMove = (e) => {
+      if (W <= 0 || H <= 0) layout();
       const b = el.getBoundingClientRect();
       mouse.x = e.clientX - b.left;
       mouse.y = e.clientY - b.top;
@@ -658,6 +689,7 @@ void main() {
         seen = true;
         fresh = true;
       }
+      visible = true;
       pointing = true;
       if (intro >= 0) intro = -2;
       busyUntil = performance.now() + 3000 * Math.max(1, opts.linger);
@@ -711,7 +743,8 @@ void main() {
       disposed = true;
       cancelAnimationFrame(raf);
       clearTimeout(timer);
-      io.disconnect();
+      ioVis.disconnect();
+      ioIntro.disconnect();
       ro.disconnect();
       fitObs.disconnect();
       section.removeEventListener("pointermove", onMove);
