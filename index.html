@@ -4736,9 +4736,23 @@ void main(){
     </footer>
   </section>
 
+  <script src="js/fluid-type.js"></script>
   <script>
     {
       const contact = document.getElementById('contact');
+      const contactHeadline = document.getElementById('contactHeadline');
+      if (window.initFluidType && contact && contactHeadline) {
+        window.initFluidType({
+          heading: contactHeadline,
+          section: contact,
+          colors: ['#2a1580', '#8b6cff', '#7a1fa8', '#e58cff'],
+          spill: 0.08,
+          linger: 1,
+          swirl: 1,
+          aberration: 40,
+          outline: 'rgba(255,255,255,0)'
+        });
+      }
       const letsTalkBtn = document.getElementById('letsTalkBtn');
       if (letsTalkBtn) {
         const subject = "Project enquiry from your portfolio";
