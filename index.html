@@ -3698,7 +3698,7 @@ void main(){
   <section id="design" class="design" aria-labelledby="designTitle">
     <div class="design-head">
       <h2 id="designTitle" class="design-title">Graphic Design</h2>
-      <p class="design-sub">Logos, social media posts and photography</p>
+      <p class="design-sub">Logos, social media posts and posters</p>
     </div>
 
     <div class="design-folders" id="designFolders"></div>
@@ -3774,16 +3774,16 @@ void main(){
             { src: "assets/design/social/post-08.webp", alt: "Marbex — Invitation to Relax" }
           ]
         },
-        photos: {
-          name: "Photography",
-          ratio: "3/4",
-          ready: false,
+        posters: {
+          name: "Poster Designs",
+          ratio: "2/3",
+          ready: true,
           images: [
-            "assets/design/photography/photo-01.webp",
-            "assets/design/photography/photo-02.webp",
-            "assets/design/photography/photo-03.webp",
-            "assets/design/photography/photo-04.webp",
-            "assets/design/photography/photo-05.webp"
+            { src: "assets/graphic-design/poster-designs/poster-01.webp", thumb: "assets/graphic-design/poster-designs/poster-01-thumb.webp", alt: "Poster Design" },
+            { src: "assets/graphic-design/poster-designs/poster-02.webp", thumb: "assets/graphic-design/poster-designs/poster-02-thumb.webp", alt: "Poster Design" },
+            { src: "assets/graphic-design/poster-designs/poster-03.webp", thumb: "assets/graphic-design/poster-designs/poster-03-thumb.webp", alt: "Poster Design" },
+            { src: "assets/graphic-design/poster-designs/poster-04.webp", thumb: "assets/graphic-design/poster-designs/poster-04-thumb.webp", alt: "Poster Design" },
+            { src: "assets/graphic-design/poster-designs/poster-05.webp", thumb: "assets/graphic-design/poster-designs/poster-05-thumb.webp", alt: "Poster Design" }
           ]
         }
       };
@@ -3831,9 +3831,9 @@ void main(){
       function normalizeImages(folder) {
         return folder.images.map((item, idx) => {
           if (typeof item === 'string') {
-            return { src: item, alt: `${folder.name} — ${idx + 1}` };
+            return { src: item, thumb: item, alt: `${folder.name} — ${idx + 1}` };
           }
-          return { src: item.src, alt: item.alt || `${folder.name} — ${idx + 1}` };
+          return { src: item.src, thumb: item.thumb || item.src, alt: item.alt || `${folder.name} — ${idx + 1}` };
         });
       }
 
@@ -3882,7 +3882,7 @@ void main(){
             const im = document.createElement('img');
             im.alt = '';
             im.loading = 'lazy';
-            im.dataset.src = imgs[i].src;
+            im.dataset.src = imgs[i].thumb;
             im.addEventListener('error', () => { im.remove(); });
             p.appendChild(im);
             peekImages.push(im);
@@ -4029,7 +4029,7 @@ void main(){
             const im = document.createElement('img');
             im.alt = item.alt;
             im.loading = 'lazy';
-            im.src = item.src;
+            im.src = item.thumb;
             im.addEventListener('error', () => {
               im.remove();
               card.appendChild(makePlaceholder(folder.name, item.alt));
