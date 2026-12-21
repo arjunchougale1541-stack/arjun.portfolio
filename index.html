@@ -3227,6 +3227,7 @@ void main(){
       user-select: none;
       -webkit-user-select: none;
       flex: 0 0 auto;
+      transition: width 0.35s ease, height 0.35s ease;
     }
 
     .dlb-flipper {
@@ -3245,10 +3246,10 @@ void main(){
       height: 100%;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      background: #120b2e;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #140c36;
+      border: 2px solid rgba(255, 255, 255, 0.35);
       border-radius: 0;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.55);
       overflow: hidden;
       display: grid;
       place-items: center;
@@ -3265,15 +3266,6 @@ void main(){
       border-radius: 0;
       pointer-events: none;
       object-fit: contain;
-    }
-
-    .dlb-face.is-logo {
-      padding: clamp(14px, 2vw, 24px);
-      background: #120b2e;
-    }
-
-    .dlb-face.is-cover img {
-      object-fit: cover;
     }
 
     .dlb-face-ph {
@@ -3304,15 +3296,16 @@ void main(){
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: clamp(10px, 1.4vh, 14px);
       width: 100%;
-      max-width: min(92vw, 760px);
+      max-width: min(92vw, 860px);
+      flex: 0 0 auto;
     }
 
     .dlb-title-wrap {
       position: relative;
       width: 100%;
-      min-height: clamp(28px, 3.2vw, 44px);
+      min-height: clamp(26px, 2.8vw, 34px);
       perspective: 1000px;
       overflow: hidden;
       display: grid;
@@ -3323,29 +3316,24 @@ void main(){
       grid-area: 1 / 1;
       margin: 0;
       padding: 0 12px;
-      font: 600 clamp(20px, 2.2vw, 34px)/1.2 Poppins, system-ui, sans-serif;
-      color: #ffffff;
+      font: 500 clamp(14px, 1.15vw, 18px)/1.35 Poppins, system-ui, sans-serif;
+      color: rgba(255, 255, 255, 0.92);
       text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       max-width: 100%;
       will-change: transform, opacity;
     }
 
-    .dlb-counter {
-      margin: 0;
-      font: 500 13px/1.2 Poppins, system-ui, sans-serif;
-      letter-spacing: 0.06em;
+    .dlb-count {
       color: rgba(255, 255, 255, 0.65);
+      font-weight: 400;
+      white-space: nowrap;
     }
 
     .dlb-controls {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      margin-top: 6px;
+      gap: clamp(12px, 2vw, 22px);
     }
 
     .dlb-dots {
@@ -3353,6 +3341,7 @@ void main(){
       align-items: center;
       justify-content: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .dlb-dot {
@@ -3370,7 +3359,7 @@ void main(){
     .dlb-dot::after {
       content: "";
       position: absolute;
-      inset: -14px -8px;
+      inset: -14px -6px;
     }
 
     .dlb-dot.is-active {
@@ -3384,12 +3373,10 @@ void main(){
     }
 
     .dlb-nav {
-      position: fixed;
-      top: 50%;
-      z-index: 122;
+      position: static;
+      flex: 0 0 48px;
       width: 48px;
       height: 48px;
-      margin-top: -24px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.45);
       background: rgba(255, 255, 255, 0.14);
@@ -3413,36 +3400,26 @@ void main(){
       outline-offset: 3px;
     }
 
-    .dlb-prev {
-      left: calc(clamp(12px, 3vw, 40px) + env(safe-area-inset-left, 0px));
-    }
-
-    .dlb-next {
-      right: calc(clamp(12px, 3vw, 40px) + env(safe-area-inset-right, 0px));
-    }
-
     @media (max-width: 639px) {
       .dlb-title {
-        white-space: normal;
-        font-size: 18px;
+        font-size: 14px;
       }
 
       .dlb-nav {
-        position: static;
+        flex: 0 0 44px;
         width: 44px;
         height: 44px;
-        margin-top: 0;
-        flex: 0 0 44px;
       }
 
       .dlb-controls {
-        width: 100%;
-        justify-content: center;
         gap: 12px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .dlb-card-wrap {
+        transition: none !important;
+      }
       .design-head,
       .design-folder,
       .folder-shadow,
@@ -3488,18 +3465,17 @@ void main(){
           <div class="dlb-face dlb-back" id="dlbBack"></div>
         </div>
       </div>
-      <div class="dlb-meta">
+      <div class="dlb-meta" id="dlbMeta">
         <div class="dlb-title-wrap">
           <h3 class="dlb-title" id="dlbTitleCur"></h3>
           <h3 class="dlb-title" id="dlbTitleNext" aria-hidden="true"></h3>
         </div>
-        <p class="dlb-counter" id="dlbCounter"></p>
         <div class="dlb-controls">
-          <button type="button" class="dlb-nav dlb-prev" id="dlbPrev" aria-label="Previous">
+          <button type="button" class="dlb-nav dlb-prev" id="dlbPrev" aria-label="Previous image">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
           <div class="dlb-dots" id="dlbDots" role="tablist" aria-label="Choose image"></div>
-          <button type="button" class="dlb-nav dlb-next" id="dlbNext" aria-label="Next">
+          <button type="button" class="dlb-nav dlb-next" id="dlbNext" aria-label="Next image">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
           </button>
         </div>
@@ -3574,7 +3550,7 @@ void main(){
       const dlbBack = document.getElementById('dlbBack');
       const dlbTitleCur = document.getElementById('dlbTitleCur');
       const dlbTitleNext = document.getElementById('dlbTitleNext');
-      const dlbCounter = document.getElementById('dlbCounter');
+      const dlbMeta = document.getElementById('dlbMeta');
       const dlbDots = document.getElementById('dlbDots');
 
       const hasGsap = typeof window.gsap !== 'undefined';
@@ -3688,7 +3664,7 @@ void main(){
         btn.appendChild(box);
         btn.appendChild(label);
 
-        btn.addEventListener('click', () => openDesignLightbox(key, 0, btn));
+        btn.addEventListener('click', () => openFolder(key));
         foldersWrap.appendChild(btn);
         folderEls.set(key, btn);
       });
@@ -4041,60 +4017,45 @@ void main(){
         const vh = window.innerHeight;
         const isPhone = vw < 640;
         let ratio = parseFolderRatio(designFolders[folderKey].ratio);
-        if (folderKey === 'photos' && natW > 0 && natH > 0) {
+        if (natW > 0 && natH > 0) {
           ratio = natW / natH;
         }
-        let maxW, maxH;
-        if (isPhone) {
-          maxW = vw * 0.88;
-          maxH = vh * 0.6;
-        } else if (folderKey === 'logos') {
-          maxW = Math.min(vw * 0.9, vh * 0.7);
-          maxH = vh * 0.7;
-          ratio = 1;
-        } else if (folderKey === 'social') {
-          maxW = vw * 0.9;
-          maxH = vh * 0.78;
-          ratio = 4 / 5;
-        } else {
-          maxW = vw * 0.85;
-          maxH = vh * 0.78;
-        }
+        const padY = isPhone ? 44 : 68;
+        const metaH = Math.max(isPhone ? 96 : 108, dlbMeta ? dlbMeta.offsetHeight : 108);
+        const gapH = Math.min(22, Math.max(14, vh * 0.02));
+        const availH = Math.max(180, vh - padY - metaH - gapH);
+        const maxW = vw * 0.9;
+        const maxH = Math.min(vh * 0.78, availH);
+
         let cardW = maxH * ratio;
         let cardH = maxH;
         if (cardW > maxW) {
           cardW = maxW;
           cardH = cardW / ratio;
         }
-        dlbCardWrap.style.width = `${Math.round(cardW)}px`;
-        dlbCardWrap.style.height = `${Math.round(cardH)}px`;
-        return { cardW: Math.round(cardW), cardH: Math.round(cardH), ratio };
+        const w = Math.round(cardW);
+        const h = Math.round(cardH);
+        dlbCardWrap.style.width = `${w}px`;
+        dlbCardWrap.style.height = `${h}px`;
+        return { cardW: w, cardH: h, ratio };
       }
 
       function buildFaceContent(face, folderKey, item) {
         const folder = designFolders[folderKey];
         face.innerHTML = '';
-        face.classList.remove('is-logo', 'is-cover');
-
-        if (folderKey === 'logos') face.classList.add('is-logo');
 
         if (folder.ready !== false && item.src) {
           const img = document.createElement('img');
           img.alt = item.alt;
           img.decoding = 'async';
-          img.src = item.src;
           img.addEventListener('load', () => {
             if (dlb.hidden) return;
-            const natRatio = img.naturalWidth / (img.naturalHeight || 1);
-            if (folderKey === 'photos' && face === (lbShowingFront ? dlbFront : dlbBack)) {
+            if (face === (lbShowingFront ? dlbFront : dlbBack)) {
               sizeViewerCard(folderKey, img.naturalWidth, img.naturalHeight);
-            } else if (folderKey === 'social') {
-              if (Math.abs(natRatio - 4 / 5) < 0.03) face.classList.add('is-cover');
             }
           });
           img.addEventListener('error', () => {
             face.innerHTML = '';
-            face.classList.remove('is-logo', 'is-cover');
             const ph = document.createElement('div');
             ph.className = 'dlb-face-ph';
             const h3 = document.createElement('h3');
@@ -4105,9 +4066,9 @@ void main(){
             ph.appendChild(p);
             face.appendChild(ph);
           });
+          img.src = item.src;
           face.appendChild(img);
         } else {
-          face.classList.remove('is-logo', 'is-cover');
           const ph = document.createElement('div');
           ph.className = 'dlb-face-ph';
           const h3 = document.createElement('h3');
@@ -4153,8 +4114,16 @@ void main(){
         }
       }
 
-      function syncDotsAndCounter(idx, len) {
-        dlbCounter.textContent = `${idx + 1} / ${len}`;
+      function setCaptionContent(el, text, idx, len) {
+        el.textContent = '';
+        el.appendChild(document.createTextNode(text + ' '));
+        const span = document.createElement('span');
+        span.className = 'dlb-count';
+        span.textContent = `(${idx + 1} / ${len})`;
+        el.appendChild(span);
+      }
+
+      function syncDots(idx) {
         lbDotsArr.forEach((dot, i) => {
           const act = i === idx;
           dot.classList.toggle('is-active', act);
@@ -4162,16 +4131,16 @@ void main(){
         });
       }
 
-      function animateTitle(newText, dir) {
+      function animateTitle(newText, idx, len, dir) {
         if (!hasGsap || reducedMotion) {
-          lbTitleCurEl.textContent = newText;
+          setCaptionContent(lbTitleCurEl, newText, idx, len);
           lbTitleNextEl.textContent = '';
           if (hasGsap) gsap.set(lbTitleCurEl, { xPercent: 0, rotateY: 0, opacity: 1 });
           return;
         }
         const outEl = lbTitleCurEl;
         const inEl = lbTitleNextEl;
-        inEl.textContent = newText;
+        setCaptionContent(inEl, newText, idx, len);
         gsap.killTweensOf([outEl, inEl]);
         gsap.fromTo(
           inEl,
@@ -4220,18 +4189,19 @@ void main(){
         lbTitleNextEl.setAttribute('aria-hidden', 'true');
         dlb.setAttribute('aria-labelledby', lbTitleCurEl.id);
 
-        sizeViewerCard(key, 0, 0);
-        buildFaceContent(dlbFront, key, imgs[lbIndex]);
-        dlbBack.innerHTML = '';
-
-        lbTitleCurEl.textContent = imgs[lbIndex].alt;
+        setCaptionContent(lbTitleCurEl, imgs[lbIndex].alt, lbIndex, imgs.length);
         lbTitleNextEl.textContent = '';
         renderDots(imgs.length);
-        syncDotsAndCounter(lbIndex, imgs.length);
-        preloadNeighbors(key, lbIndex);
+        syncDots(lbIndex);
 
         dlb.hidden = false;
         document.body.style.overflow = 'hidden';
+
+        sizeViewerCard(key, 0, 0);
+        buildFaceContent(dlbFront, key, imgs[lbIndex]);
+        dlbBack.innerHTML = '';
+        preloadNeighbors(key, lbIndex);
+
         dlbClose.focus();
       }
 
@@ -4266,7 +4236,7 @@ void main(){
         // Swap image onto hidden face only so there's never a flash
         buildFaceContent(hiddenFace, lbFolderKey, item);
         lbIndex = nextIdx;
-        syncDotsAndCounter(lbIndex, len);
+        syncDots(lbIndex);
         preloadNeighbors(lbFolderKey, lbIndex);
 
         if (reducedMotion || !hasGsap) {
@@ -4277,7 +4247,7 @@ void main(){
                 lbShowingFront = true;
                 lbRotation = 0;
                 gsap.set(dlbFlipper, { rotateY: 0 });
-                lbTitleCurEl.textContent = item.alt;
+                setCaptionContent(lbTitleCurEl, item.alt, lbIndex, len);
                 gsap.to(dlbFlipper, { opacity: 1, duration: 0.16, onComplete: () => { lbAnimating = false; } });
               }
             });
@@ -4286,7 +4256,7 @@ void main(){
             lbShowingFront = true;
             lbRotation = 0;
             dlbFlipper.style.transform = 'rotateY(0deg)';
-            lbTitleCurEl.textContent = item.alt;
+            setCaptionContent(lbTitleCurEl, item.alt, lbIndex, len);
             lbAnimating = false;
           }
           return;
@@ -4294,7 +4264,7 @@ void main(){
 
         lbRotation += dir * 180;
         lbShowingFront = !lbShowingFront;
-        animateTitle(item.alt, dir);
+        animateTitle(item.alt, lbIndex, len, dir);
 
         gsap.to(dlbFlipper, {
           rotateY: lbRotation,
