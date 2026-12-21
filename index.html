@@ -91,6 +91,11 @@
       text-decoration: none
     }
 
+    section:focus,
+    section:focus-visible {
+      outline: none;
+    }
+
     @media (prefers-reduced-motion:reduce) {
 
       *,
@@ -689,7 +694,7 @@
         hero.classList.toggle('portrait', portrait);
         let s, visW;
         if (portrait) {
-          s = Math.min(Math.min(w / 680, 0.78 * h / 1080), 1); // fill mobile screen cleanly without cutting off Arjun
+          s = Math.min(Math.min(w / 880, 0.78 * h / 1080), 1); // keep whole plant + centered Arjun inside narrow phones
           visW = w / s;
         } else {
           s = Math.min(Math.max(w / 1920, h / 1080), 1);    // cover, capped at design size
