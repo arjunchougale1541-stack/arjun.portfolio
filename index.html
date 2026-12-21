@@ -386,6 +386,141 @@
       transform: translateY(0)
     }
 
+    /* spinning circular text badge (inside 1920x1080 stage) */
+    .spin-badge {
+      position: absolute;
+      left: 1653px;
+      top: 824px;
+      width: 150px;
+      height: 150px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: none;
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      --spin-r: 62px;
+      opacity: 0;
+      transform: scale(.8);
+      transition: opacity .6s cubic-bezier(.16, 1, .3, 1) .2s, transform .6s cubic-bezier(.16, 1, .3, 1) .2s;
+      z-index: 4
+    }
+
+    .s-editor .spin-badge {
+      opacity: 1;
+      transform: scale(1)
+    }
+
+    .spin-badge:focus-visible {
+      outline: 3px solid #b9adff;
+      outline-offset: 6px
+    }
+
+    .spin-badge .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0
+    }
+
+    .spin-ring {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      animation: spinRing 14s linear infinite;
+      will-change: transform
+    }
+
+    .spin-ring span {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      font: 500 12.5px/1 Poppins, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      padding-left: .12em;
+      color: #fff;
+      white-space: pre;
+      transform: translate(-50%, -50%) rotate(calc(360deg / var(--total) * var(--i))) translateY(calc(-1 * var(--spin-r)))
+    }
+
+    .spin-center {
+      position: relative;
+      z-index: 1;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .35);
+      background: transparent;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      transition: background-color .28s ease, border-color .28s ease, color .28s ease, transform .28s cubic-bezier(.22, 1.2, .36, 1)
+    }
+
+    .spin-center svg {
+      width: 14px;
+      height: 14px;
+      margin-left: 2px;
+      display: block
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .spin-badge:hover .spin-center {
+        background: #fff;
+        border-color: #fff;
+        color: #472d97;
+        transform: scale(1.06)
+      }
+    }
+
+    @keyframes spinRing {
+      from { transform: rotate(0deg) }
+      to { transform: rotate(360deg) }
+    }
+
+    .hero.portrait .spin-badge {
+      width: 160px;
+      height: 160px;
+      --spin-r: 66px
+    }
+
+    .hero.portrait .spin-ring span {
+      font-size: 13.5px
+    }
+
+    .hero.portrait .spin-center {
+      width: 48px;
+      height: 48px
+    }
+
+    .hero.portrait .spin-center svg {
+      width: 16px;
+      height: 16px
+    }
+
+    @media (max-width: 379px) {
+      .spin-badge {
+        display: none
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spin-ring {
+        animation: none !important
+      }
+      .spin-badge {
+        transition: none !important
+      }
+    }
+
     /* portrait phones: callouts become chips above the scene */
     .chips {
       display: none
@@ -516,6 +651,14 @@
             class="badge pr">Pr</span><span class="badge ae">Ae</span></div>
       </div>
       <div class="abs co co4">Motion Graphics</div>
+
+      <button type="button" class="spin-badge" id="spinBadge" aria-label="Creativity in Motion — Scroll to Work">
+        <span class="sr-only">Creativity in Motion</span>
+        <span class="spin-ring" id="spinRing" aria-hidden="true"></span>
+        <span class="spin-center" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.2 2.4L13.4 8l-9.2 5.6z"/></svg>
+        </span>
+      </button>
     </div>
 
     <div class="chips" aria-hidden="true">
@@ -710,6 +853,89 @@
       const cv = document.getElementById('cv');
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+      const footEl = hero.querySelector('.foot');
+      const footSpan = footEl ? footEl.querySelector('span') : null;
+      const spinBadge = document.getElementById('spinBadge');
+      const spinRing = document.getElementById('spinRing');
+
+      /* ---------- circular spinning text badge ---------- */
+      if (spinRing) {
+        const badgeText = 'CREATIVITY IN MOTION \u2022 CREATIVITY IN MOTION \u2022 ';
+        const chars = Array.from(badgeText);
+        spinRing.style.setProperty('--total', chars.length);
+        const frag = document.createDocumentFragment();
+        chars.forEach((ch, i) => {
+          const sp = document.createElement('span');
+          sp.style.setProperty('--i', i);
+          sp.textContent = ch === ' ' ? '\u00A0' : ch;
+          frag.appendChild(sp);
+        });
+        spinRing.appendChild(frag);
+      }
+
+      if (spinBadge) {
+        spinBadge.addEventListener('click', () => {
+          const work = document.getElementById('work');
+          if (work) work.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+        });
+
+        // Smooth hover slowdown via Web Animations API playbackRate (no angle jump)
+        if (!reduce && spinRing && matchMedia('(hover: hover) and (pointer: fine)').matches && typeof spinRing.animate === 'function') {
+          spinRing.style.animation = 'none';
+          const spinAnim = spinRing.animate(
+            [{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }],
+            { duration: 14000, iterations: Infinity, easing: 'linear' }
+          );
+          let targetRate = 1, currentRate = 1, rateRaf = 0;
+          const easeRate = () => {
+            currentRate += (targetRate - currentRate) * 0.08;
+            if (Math.abs(targetRate - currentRate) < 0.005) {
+              currentRate = targetRate;
+              spinAnim.playbackRate = currentRate;
+              rateRaf = 0;
+              return;
+            }
+            spinAnim.playbackRate = currentRate;
+            rateRaf = requestAnimationFrame(easeRate);
+          };
+          const setRate = (r) => {
+            targetRate = r;
+            if (!rateRaf) rateRaf = requestAnimationFrame(easeRate);
+          };
+          spinBadge.addEventListener('pointerenter', () => setRate(14 / 30));
+          spinBadge.addEventListener('pointerleave', () => setRate(1));
+        }
+      }
+
+      function positionSpinBadge(w, s, stageLeft, stageTop, heroH, portrait) {
+        if (!spinBadge || !footEl || !footSpan) return;
+        const size = portrait ? 160 : 150;
+        const footCS = getComputedStyle(footEl);
+        const footBottomPx = parseFloat(footCS.bottom) || 0;
+        const footRightPx = parseFloat(footCS.paddingRight) || 0;
+        const footW = footSpan.offsetWidth || 160;
+        const footH = footSpan.offsetHeight || 24;
+        const footCxScreen = w - footRightPx - footW / 2;
+        const footTopScreen = heroH - footBottomPx - footH;
+        const gapScreen = portrait ? 16 : 28 * s;
+
+        let cxStage = (footCxScreen - stageLeft) / s;
+        let topStage = (footTopScreen - gapScreen - stageTop) / s - size;
+
+        if (portrait) {
+          // Keep below the plant (y=816) and inside the right edge
+          topStage = Math.max(820, topStage);
+          const maxRightStage = (w - 8 - stageLeft) / s;
+          cxStage = Math.min(cxStage, maxRightStage - size / 2);
+        } else {
+          // Keep fully inside the purple curve even on ultra-wide / zoomed-out screens
+          cxStage = Math.max(1460, Math.min(1825, cxStage));
+        }
+
+        spinBadge.style.left = `${(cxStage - size / 2).toFixed(1)}px`;
+        spinBadge.style.top = `${topStage.toFixed(1)}px`;
+      }
+
       /* ---------- fit the 1920x1080 stage to the screen ---------- */
       function fit() {
         const w = hero.clientWidth || window.innerWidth;
@@ -738,6 +964,7 @@
           const heroH = Math.ceil(stageTop + 1080 * s);
           hero.style.height = `${heroH}px`;
           hero.style.minHeight = '0';
+          positionSpinBadge(w, s, left, stageTop, heroH, true);
           return;
         }
         // Desktop / landscape: restore full-viewport hero
@@ -748,6 +975,7 @@
         const left = (w - 1920 * s) / 2;
         const top = vh - 1080 * s;              // keep the curve anchored to the bottom
         stage.style.transform = `translate(${left}px,${top}px) scale(${s})`;
+        positionSpinBadge(w, s, left, top, vh, false);
         // shrink EDITOR so it always fits the visible width
         const k = Math.min(1, (visW - 60) / 1700);
         edScale.style.transform = `scale(${k})`;
@@ -755,6 +983,7 @@
       }
       addEventListener('resize', fit);
       fit();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
       /* ---------- WebGL: draw the packed-alpha video (colour on the left, alpha on the right) ---------- */
       let gl = null, tex = null;
