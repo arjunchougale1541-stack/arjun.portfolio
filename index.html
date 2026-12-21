@@ -384,7 +384,7 @@
       position: absolute;
       left: calc(14px + env(safe-area-inset-left, 0px));
       right: calc(14px + env(safe-area-inset-right, 0px));
-      top: calc(env(safe-area-inset-top, 0px) + 18px);
+      top: var(--chipsTop, 18px);
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px
@@ -620,8 +620,9 @@
     /* Mobile / portrait band directly below the hero */
     .hero-about-band {
       display: none;
+      position: relative;
       background: var(--curve, #472d97);
-      padding: 32px 20px;
+      padding: 28px 20px 36px;
       color: #fff;
     }
 
@@ -702,7 +703,14 @@
         edScale.style.transform = `scale(${k})`;
         root.style.setProperty('--edK', k);
         if (portrait) {
-          edScale.style.transform = `translateY(28px) scale(${k})`;
+          // Place chips directly above EDITOR with a crisp 24px gap so there's no empty gap in the middle
+          const edShiftY = 28;
+          edScale.style.transform = `translateY(${edShiftY}px) scale(${k})`;
+          const chipsEl = document.querySelector('.chips');
+          const edTop = top + (96 + edShiftY + 39 * k) * s;
+          const chipsH = chipsEl ? chipsEl.offsetHeight : 72;
+          const chipsTop = Math.max(18, edTop - chipsH - 24);
+          root.style.setProperty('--chipsTop', `${chipsTop.toFixed(1)}px`);
         }
       }
       addEventListener('resize', fit);
@@ -903,11 +911,16 @@ void main(){
     }
 
     @media (max-width: 639px) {
+      .work {
+        position: relative;
+        overflow-x: clip;
+      }
+
       .work-sticky {
-        justify-content: center;
-        gap: 10px;
-        padding-top: calc(20px + env(safe-area-inset-top, 0px));
-        padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+        justify-content: flex-start;
+        gap: 16px;
+        padding-top: calc(clamp(56px, 14vw, 80px) + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(clamp(56px, 14vw, 80px) + env(safe-area-inset-bottom, 0px));
       }
 
       .work-sticky .ring-scene {
@@ -1672,8 +1685,10 @@ void main(){
 
     @media (max-width: 639px) {
       .films {
-        min-height: auto;
-        padding: clamp(36px, 7vw, 52px) 0 clamp(32px, 6vw, 48px);
+        position: relative;
+        min-height: 0;
+        height: auto;
+        padding: clamp(56px, 14vw, 80px) 0;
         --filmW: 300px;
         --filmH: 169px;
         --filmGap: 0.38;
@@ -2619,12 +2634,13 @@ void main(){
     }
 
     .folder-art {
-      position: relative;
+      position: absolute;
+      left: 50%;
+      top: 50%;
       width: 300px;
       height: 230px;
-      flex: 0 0 auto;
       perspective: 800px;
-      transform: scale(var(--folderScale, 1));
+      transform: translate(-50%, -50%) scale(var(--folderScale, 1));
       transform-origin: center center;
     }
 
@@ -2981,28 +2997,58 @@ void main(){
 
     @media (max-width: 639px) {
       .design {
-        min-height: auto;
-        padding: calc(40px + env(safe-area-inset-top, 0px)) 12px 44px;
-        --dFolderW: 44vw;
-        --dFolderH: calc(44vw * 0.77);
+        position: relative;
+        min-height: 0;
+        height: auto;
+        padding: clamp(56px, 14vw, 80px) 0;
+        overflow-x: clip;
+        --dFolderW: min(200px, calc((100vw - 48px) / 2));
+        --dFolderH: calc(var(--dFolderW) * 0.77);
       }
 
       .design-folders {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 34px 4vw;
-        padding-top: 22px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
+        padding: 24px 16px 0;
+        width: 100%;
+        max-width: 100%;
+        align-items: start;
+        justify-items: center;
       }
 
       .design-folder {
-        width: 44vw;
-        gap: 10px;
+        width: 100%;
+        max-width: 200px;
+        margin: 0;
+        transform: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .design-folder:nth-child(3) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 8px);
+        max-width: 200px;
+      }
+
+      .folder-box {
+        width: 100%;
+        height: var(--dFolderH);
       }
 
       .folder-label {
-        font-size: 12px;
-        padding: 6px 12px;
+        position: relative;
+        left: auto;
+        transform: none;
+        max-width: 100%;
+        font-size: clamp(10.5px, 3vw, 12.5px);
+        padding: 6px 10px;
+        white-space: nowrap;
+        text-align: center;
       }
 
       .design-open {
@@ -3403,7 +3449,7 @@ void main(){
         document.documentElement.style.setProperty('--fit', fit.toFixed(4));
 
         if (vw < 640) {
-          const fw = vw * 0.44;
+          const fw = Math.min(200, (vw - 48) / 2);
           section.style.setProperty('--dFolderW', `${fw.toFixed(1)}px`);
           section.style.setProperty('--dFolderH', `${(fw * 0.77).toFixed(1)}px`);
           section.style.setProperty('--folderScale', (fw / 300).toFixed(4));
@@ -4076,6 +4122,20 @@ void main(){
 
       .contact-side {
         max-width: 600px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .contact {
+        position: relative;
+        min-height: 0;
+        height: auto;
+        padding: calc(clamp(56px, 14vw, 80px) + env(safe-area-inset-top, 0px)) calc(20px + env(safe-area-inset-right, 0px)) calc(clamp(56px, 14vw, 80px) + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px));
+        overflow-x: clip;
+      }
+
+      .contact-grid {
+        margin: 0;
       }
     }
 
