@@ -547,10 +547,12 @@
       width: 150px;
       height: 50px;
       padding: 0 18px;
-      border: 0;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-color: oklch(100% 0 0 / .12);
       border-radius: 999px;
       background: transparent;
-      color: #fff;
+      color: #fafafa;
+      color: oklch(98.5% 0 0);
       font: 600 16px/1 Poppins, system-ui, sans-serif;
       letter-spacing: .01em;
       display: inline-flex;
@@ -560,7 +562,7 @@
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
-      box-shadow: 0 8px 24px rgba(20, 8, 60, .35);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .18), 0 8px 24px -6px rgba(0, 0, 0, .32);
       outline: none;
       white-space: nowrap
     }
@@ -577,7 +579,7 @@
     }
 
     .hire-btn:focus-visible {
-      outline: 3px solid #fff;
+      outline: 2px solid rgba(255, 255, 255, .7);
       outline-offset: 4px
     }
 
@@ -5385,7 +5387,7 @@ void main(){
           dispersion: 0,
           mode: 'auto',
           interactive: true,
-          tint: '#8b6cff'
+          tint: null
         });
       }
 

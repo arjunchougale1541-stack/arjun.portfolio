@@ -826,7 +826,7 @@
       "position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;" +
       (tintRGB
         ? `background:linear-gradient(180deg, rgba(${Math.round(tintRGB[0] * 255)},${Math.round(tintRGB[1] * 255)},${Math.round(tintRGB[2] * 255)},0.34) 0%, rgba(${Math.round(tintRGB[0] * 255)},${Math.round(tintRGB[1] * 255)},${Math.round(tintRGB[2] * 255)},0.18) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.48), inset 0 -1px 0 rgba(255,255,255,0.18);`
-        : "background:rgba(8,8,10,0.14);");
+        : "background:rgba(8,8,10,0.18);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 0 rgba(255,255,255,0.10);");
 
     const glow = document.createElement("span");
     glow.setAttribute("aria-hidden", "true");
@@ -864,7 +864,7 @@
 
       let bd = frostFilter;
       if (activeMode === "refract" && fieldUrl) {
-        const filterId = `lgb-${w}x${h}r${radius}b${bezel}f${Math.round(opts.refraction * 10)}${opts.tint.replace("#", "")}`;
+        const filterId = `lgb-${w}x${h}r${radius}b${bezel}f${Math.round(opts.refraction * 10)}${opts.tint ? opts.tint.replace("#", "") : "none"}`;
         const markup = filterMarkup({
           w,
           h,
