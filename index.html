@@ -2710,6 +2710,7 @@ void main(){
       const films = [
         { title: "The Day the Markets Crashed", category: "Cinematic Brand Ad · Fortune Wealth", poster: "assets/films/film-1-poster.webp", preview: "assets/films/film-02-preview.mp4", full: "assets/films/film-02.mp4", ready: true },
         { title: "Real People. Real Insights.", category: "Motion Graphics Brand Film · Fortune Wealth", poster: "assets/films/film-2-poster.webp", preview: "assets/films/film-03-preview.mp4", full: "assets/films/film-03.mp4", ready: true },
+        { title: "I Don't Go Anywhere Without a Watch", category: "Brand Film · IAG Media", poster: "assets/films/film-01-poster.webp", preview: "assets/films/film-01-preview.mp4", full: "assets/films/film-01.mp4", ready: true },
         { title: "Kshoni: Rooted in Nature", category: "Product Film · Founder Story", poster: "assets/films/film-3-poster.webp", preview: "assets/films/film-04-preview.mp4", full: "assets/films/film-04.mp4", ready: true },
         { title: "PEAK Terminal by Motilal Oswal", category: "Product Explainer · Motion Graphics", poster: "assets/films/film-4-poster.webp", preview: "assets/films/film-05-preview.mp4", full: "assets/films/film-05.mp4", ready: true }
       ];
@@ -2724,7 +2725,7 @@ void main(){
 
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const n = films.length;
-      let active = 0;
+      let active = 2;
       let nearScreen = false;
       let onScreen = false;
       let isHovered = false;
