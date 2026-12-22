@@ -3463,7 +3463,7 @@ void main(){
       font: 400 clamp(48px, 5vw, 120px)/1 Anton, Impact, sans-serif;
       color: #2f2f36;
       text-align: center;
-      pointer-events: none;
+      pointer-events: auto;
     }
 
     .design-row {
@@ -3597,7 +3597,7 @@ void main(){
       color: #fff;
       font: 500 clamp(13px, 0.9vw, 20px)/1.2 Poppins, system-ui, sans-serif;
       box-shadow: 0 8px 20px rgba(30, 20, 80, 0.2);
-      pointer-events: none;
+      pointer-events: auto;
     }
 
     .design-hint .hint-phone {
@@ -3639,6 +3639,12 @@ void main(){
     .design-back:focus-visible {
       outline: 3px solid #3a1fb8;
       outline-offset: 4px;
+    }
+
+    @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+      .design-back {
+        display: none;
+      }
     }
 
     .design-close {
@@ -4036,7 +4042,7 @@ void main(){
       <div class="design-row" id="designRow"></div>
       <div class="design-open-footer">
         <p class="design-hint">
-          <span class="hint-desktop">Click a design to view · Esc to go back</span>
+          <span class="hint-desktop">Click a design to view · Esc or click outside to go back</span>
           <span class="hint-phone">Tap a design to view</span>
         </p>
         <button type="button" class="design-back" id="designBack" aria-label="Back to folders">&larr; Back to folders</button>
