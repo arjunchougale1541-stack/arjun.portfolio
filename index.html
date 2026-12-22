@@ -1497,14 +1497,6 @@ void main(){
       }
     }
 
-    @media (max-width: 639px) {
-      .work {
-        --cardW: 150px;
-        --cardH: 267px;
-        --radius: 300px;
-      }
-    }
-
     .work-sticky {
       position: sticky;
       top: 0;
@@ -1522,25 +1514,31 @@ void main(){
       .work {
         position: relative;
         overflow-x: clip;
+        --cardW: min(58vw, 260px);
+        --cardH: calc(var(--cardW) * 16 / 9);
+        --radius: calc(var(--cardW) * 2.15);
       }
 
       .work-sticky {
-        height: auto;
-        justify-content: flex-start;
-        gap: 16px;
-        padding-top: calc(clamp(56px, 14vw, 80px) + env(safe-area-inset-top, 0px));
-        padding-bottom: calc(clamp(40px, 9vw, 56px) + env(safe-area-inset-bottom, 0px));
+        height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 0;
+        padding-top: calc(16px + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
       }
 
       .work-sticky .ring-scene {
         flex: 0 0 auto;
-        height: 420px;
+        height: calc(var(--cardH) * 1.34);
+        margin-top: 28px;
+        margin-bottom: 20px;
       }
-    }
 
-    @media (max-width: 639px) {
-      .work-sticky .ring-scene {
-        height: 360px;
+      .work-hint {
+        margin: 0;
       }
     }
 
