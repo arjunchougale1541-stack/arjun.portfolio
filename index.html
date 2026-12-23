@@ -5416,13 +5416,6 @@ void main(){
       color: rgba(255, 255, 255, 0.76);
     }
 
-    .enq-label .opt {
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      text-transform: none;
-      color: rgba(255, 255, 255, 0.45);
-    }
-
     .enq-input,
     .enq-select,
     .enq-textarea {
@@ -5806,27 +5799,19 @@ void main(){
             </div>
           </div>
 
-          <div class="enq-row-2">
-            <div class="enq-field" data-field="whatsapp">
-              <label class="enq-label" for="enqWhatsapp">WhatsApp Number <span class="opt">(optional)</span></label>
-              <input class="enq-input" id="enqWhatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+91 98XXX XXXXX">
-              <span class="enq-err" id="err-whatsapp" aria-live="polite"></span>
+          <div class="enq-field" data-field="service">
+            <label class="enq-label" for="enqService">Service You Need</label>
+            <div class="enq-select-wrap">
+              <select class="enq-select" id="enqService" name="service" required>
+                <option value="" disabled selected>Select a service…</option>
+                <option value="Brand Identity & Logo Design">Brand Identity &amp; Logo Design</option>
+                <option value="Packaging & Visual Merch">Packaging &amp; Visual Merch</option>
+                <option value="Video Editing & Motion Graphics">Video Editing &amp; Motion Graphics</option>
+                <option value="Full Creative Suite & Retainer">Full Creative Suite &amp; Retainer</option>
+              </select>
+              <svg class="enq-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </div>
-
-            <div class="enq-field" data-field="service">
-              <label class="enq-label" for="enqService">Service You Need</label>
-              <div class="enq-select-wrap">
-                <select class="enq-select" id="enqService" name="service" required>
-                  <option value="" disabled selected>Select a service…</option>
-                  <option value="Brand Identity & Logo Design">Brand Identity &amp; Logo Design</option>
-                  <option value="Packaging & Visual Merch">Packaging &amp; Visual Merch</option>
-                  <option value="Video Editing & Motion Graphics">Video Editing &amp; Motion Graphics</option>
-                  <option value="Full Creative Suite & Retainer">Full Creative Suite &amp; Retainer</option>
-                </select>
-                <svg class="enq-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-              </div>
-              <span class="enq-err" id="err-service" aria-live="polite"></span>
-            </div>
+            <span class="enq-err" id="err-service" aria-live="polite"></span>
           </div>
 
           <div class="enq-field" data-field="message">
@@ -5917,7 +5902,6 @@ void main(){
       const enqForm = document.getElementById('enquiryForm');
       const enqName = document.getElementById('enqName');
       const enqEmail = document.getElementById('enqEmail');
-      const enqWhatsapp = document.getElementById('enqWhatsapp');
       const enqService = document.getElementById('enqService');
       const enqMessage = document.getElementById('enqMessage');
       const enqSubmit = document.getElementById('enqSubmit');
@@ -5929,7 +5913,7 @@ void main(){
       let enqGlassInit = false;
       let enqCloseTimer = 0;
 
-      const enqFields = { name: enqName, email: enqEmail, whatsapp: enqWhatsapp, service: enqService, message: enqMessage };
+      const enqFields = { name: enqName, email: enqEmail, service: enqService, message: enqMessage };
       let enqSubmitted = false;
 
       function clearFieldErrors() {
@@ -5984,7 +5968,6 @@ void main(){
         return Boolean(
           enqName.value.trim() ||
           enqEmail.value.trim() ||
-          enqWhatsapp.value.trim() ||
           enqService.value.trim() ||
           enqMessage.value.trim()
         );
@@ -6134,7 +6117,6 @@ void main(){
 
           const name = enqName.value.trim();
           const email = enqEmail.value.trim();
-          const whatsapp = enqWhatsapp.value.trim();
           const service = enqService.value.trim();
           const message = enqMessage.value.trim();
           const subject = `New project enquiry: ${service} — from ${name}`;
@@ -6144,7 +6126,6 @@ void main(){
             const body =
               `Name: ${name}\n` +
               `Email: ${email}\n` +
-              (whatsapp ? `WhatsApp: ${whatsapp}\n` : '') +
               `Service: ${service}\n\n` +
               `Project details:\n${message}`;
             window.location.href =
@@ -6174,7 +6155,6 @@ void main(){
                 replyto: email,
                 name,
                 email,
-                whatsapp: whatsapp || 'Not provided',
                 service,
                 message,
                 botcheck: enqForm.botcheck ? enqForm.botcheck.checked : false
