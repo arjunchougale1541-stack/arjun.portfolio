@@ -5271,6 +5271,429 @@ void main(){
         transition: none !important;
       }
     }
+
+    /* Project Enquiry Modal */
+    .enq-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      display: grid;
+      place-items: center;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+      background: rgba(10, 6, 30, 0.6);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .enq-overlay[hidden] {
+      display: none;
+    }
+
+    .enq-overlay.is-open {
+      opacity: 1;
+    }
+
+    .enq-panel {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90svh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 32px;
+      border-radius: 24px;
+      border: 1px solid rgba(139, 108, 255, 0.25);
+      background: rgba(24, 14, 64, 0.72);
+      -webkit-backdrop-filter: blur(22px) saturate(1.25);
+      backdrop-filter: blur(22px) saturate(1.25);
+      box-shadow: 0 30px 80px rgba(6, 3, 24, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      color: #fff;
+      transform: scale(0.96);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(.16, 1, .3, 1), opacity 0.3s ease;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(139, 108, 255, 0.4) transparent;
+    }
+
+    .enq-overlay.is-open .enq-panel {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .enq-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 3;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      font: 400 24px/1 system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .enq-close:hover {
+      background: rgba(139, 108, 255, 0.35);
+      border-color: rgba(185, 173, 255, 0.55);
+      transform: scale(1.06);
+    }
+
+    .enq-close:focus-visible {
+      outline: 2px solid #b9adff;
+      outline-offset: 3px;
+    }
+
+    .enq-eyebrow {
+      margin: 0 0 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font: 600 11px/1.2 Poppins, system-ui, sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8b6cff;
+    }
+
+    .enq-eyebrow svg {
+      width: 13px;
+      height: 13px;
+      flex: 0 0 13px;
+    }
+
+    .enq-heading {
+      margin: 0 40px 8px 0;
+      font: 400 clamp(30px, 3vw, 40px)/1.02 Anton, Impact, sans-serif;
+      color: #ffffff;
+    }
+
+    .enq-sub {
+      margin: 0 0 22px;
+      font: 400 14px/1.55 Poppins, system-ui, sans-serif;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .enq-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .enq-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .enq-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .enq-label {
+      font: 600 11px/1.2 Poppins, system-ui, sans-serif;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    .enq-label .opt {
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .enq-input,
+    .enq-select,
+    .enq-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(139, 108, 255, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      font: 400 14px/1.4 Poppins, system-ui, sans-serif;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .enq-input::placeholder,
+    .enq-textarea::placeholder {
+      color: rgba(255, 255, 255, 0.36);
+    }
+
+    .enq-input:focus,
+    .enq-select:focus,
+    .enq-textarea:focus {
+      border-color: #8b6cff;
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 0 3px rgba(139, 108, 255, 0.22);
+    }
+
+    .enq-field.is-invalid .enq-input,
+    .enq-field.is-invalid .enq-select,
+    .enq-field.is-invalid .enq-textarea {
+      border-color: #ff6b81;
+      box-shadow: 0 0 0 3px rgba(255, 107, 129, 0.16);
+    }
+
+    .enq-select-wrap {
+      position: relative;
+    }
+
+    .enq-select {
+      -webkit-appearance: none;
+      appearance: none;
+      padding-right: 40px;
+      cursor: pointer;
+      color-scheme: dark;
+    }
+
+    .enq-select option {
+      background: #1b1146;
+      color: #fff;
+    }
+
+    .enq-select-arrow {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      margin-top: -8px;
+      color: rgba(185, 173, 255, 0.85);
+      pointer-events: none;
+    }
+
+    .enq-textarea {
+      min-height: 108px;
+      resize: vertical;
+    }
+
+    .enq-err {
+      min-height: 0;
+      font: 400 12px/1.3 Poppins, system-ui, sans-serif;
+      color: #ff8598;
+    }
+
+    .enq-err:empty {
+      display: none;
+    }
+
+    .enq-submit {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      min-height: 50px;
+      margin-top: 4px;
+      padding: 13px 22px;
+      border: 1px solid rgba(185, 173, 255, 0.35);
+      border-radius: 999px;
+      background: rgba(91, 60, 240, 0.55);
+      color: #ffffff;
+      font: 600 13px/1 Poppins, system-ui, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(91, 60, 240, 0.38);
+      outline: none;
+      transition: opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .enq-submit:hover:not(:disabled) {
+      box-shadow: 0 14px 34px rgba(110, 82, 255, 0.52);
+    }
+
+    .enq-submit:focus-visible {
+      outline: 2px solid #b9adff;
+      outline-offset: 4px;
+    }
+
+    .enq-submit:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
+
+    .enq-submit svg {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+    }
+
+    .enq-spinner {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.32);
+      border-top-color: #fff;
+      animation: enqSpin 0.7s linear infinite;
+    }
+
+    @keyframes enqSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .enq-error-box {
+      margin: 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 107, 129, 0.35);
+      background: rgba(255, 71, 98, 0.14);
+      font: 400 12.5px/1.45 Poppins, system-ui, sans-serif;
+      color: #ffb0bc;
+      text-align: center;
+    }
+
+    .enq-error-box a {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .enq-wa-note {
+      margin: 2px 0 0;
+      text-align: center;
+      font: 400 12.5px/1.4 Poppins, system-ui, sans-serif;
+      color: rgba(255, 255, 255, 0.58);
+    }
+
+    .enq-wa-note a {
+      color: #b9adff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .enq-wa-note a:hover {
+      color: #fff;
+    }
+
+    .enq-success {
+      text-align: center;
+      padding: 20px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .enq-success[hidden] {
+      display: none;
+    }
+
+    .enq-check {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(139, 108, 255, 0.2);
+      border: 1px solid rgba(185, 173, 255, 0.45);
+      color: #b9adff;
+      display: grid;
+      place-items: center;
+      margin-bottom: 4px;
+    }
+
+    .enq-check svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .enq-success h3 {
+      margin: 0;
+      font: 400 clamp(28px, 3vw, 36px)/1.05 Anton, Impact, sans-serif;
+      color: #fff;
+    }
+
+    .enq-success p {
+      margin: 0 0 8px;
+      max-width: 34ch;
+      font: 400 14px/1.55 Poppins, system-ui, sans-serif;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .enq-done-btn {
+      min-height: 44px;
+      padding: 10px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #472d97;
+      color: #fff;
+      font: 600 14px/1 Poppins, system-ui, sans-serif;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .enq-done-btn:hover {
+      background: #5a3cc0;
+      transform: translateY(-1px);
+    }
+
+    .enq-done-btn:focus-visible {
+      outline: 2px solid #b9adff;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 767px) {
+      .enq-overlay {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .enq-panel {
+        max-width: 100%;
+        max-height: 92svh;
+        border-radius: 24px 24px 0 0;
+        border-bottom: 0;
+        padding: 26px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+        transform: translateY(28px);
+      }
+
+      .enq-overlay.is-open .enq-panel {
+        transform: translateY(0);
+      }
+
+      .enq-close {
+        width: 44px;
+        height: 44px;
+        top: 14px;
+        right: 14px;
+      }
+
+      .enq-row-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .enq-input,
+      .enq-select,
+      .enq-textarea {
+        font-size: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .enq-overlay,
+      .enq-panel {
+        transition: opacity 0.2s ease !important;
+        transform: none !important;
+      }
+      .enq-spinner {
+        animation: none !important;
+      }
+    }
   </style>
 
   <section id="contact" class="contact" aria-labelledby="contactHeadline">
@@ -5338,6 +5761,90 @@ void main(){
     </footer>
   </section>
 
+  <div class="enq-overlay" id="enquiryModal" role="dialog" aria-modal="true" aria-labelledby="enqHeading" hidden>
+    <div class="enq-panel" id="enquiryPanel">
+      <button type="button" class="enq-close" id="enqClose" aria-label="Close project enquiry form">&times;</button>
+
+      <div id="enqFormView">
+        <p class="enq-eyebrow">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1z"/></svg>
+          <span>New Project Enquiry</span>
+        </p>
+        <h2 class="enq-heading" id="enqHeading">Tell me about your project</h2>
+        <p class="enq-sub">Reels, brand films, logos or a full visual identity. Share a few details and I'll get back to you within 24 hours.</p>
+
+        <form class="enq-form" id="enquiryForm" novalidate>
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;pointer-events:none" aria-hidden="true">
+
+          <div class="enq-row-2">
+            <div class="enq-field" data-field="name">
+              <label class="enq-label" for="enqName">Your Name</label>
+              <input class="enq-input" id="enqName" name="name" type="text" autocomplete="name" placeholder="e.g. Rohan Mehta" required>
+              <span class="enq-err" id="err-name" aria-live="polite"></span>
+            </div>
+
+            <div class="enq-field" data-field="email">
+              <label class="enq-label" for="enqEmail">Your Email</label>
+              <input class="enq-input" id="enqEmail" name="email" type="email" autocomplete="email" placeholder="you@yourbrand.com" required>
+              <span class="enq-err" id="err-email" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="enq-row-2">
+            <div class="enq-field" data-field="whatsapp">
+              <label class="enq-label" for="enqWhatsapp">WhatsApp Number <span class="opt">(optional)</span></label>
+              <input class="enq-input" id="enqWhatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+91 98XXX XXXXX">
+              <span class="enq-err" id="err-whatsapp" aria-live="polite"></span>
+            </div>
+
+            <div class="enq-field" data-field="service">
+              <label class="enq-label" for="enqService">Service You Need</label>
+              <div class="enq-select-wrap">
+                <select class="enq-select" id="enqService" name="service" required>
+                  <option value="" disabled selected>Select a service…</option>
+                  <option value="Brand Identity & Logo Design">Brand Identity &amp; Logo Design</option>
+                  <option value="Packaging & Visual Merch">Packaging &amp; Visual Merch</option>
+                  <option value="Video Editing & Motion Graphics">Video Editing &amp; Motion Graphics</option>
+                  <option value="Full Creative Suite & Retainer">Full Creative Suite &amp; Retainer</option>
+                </select>
+                <svg class="enq-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </div>
+              <span class="enq-err" id="err-service" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="enq-field" data-field="message">
+            <label class="enq-label" for="enqMessage">Project Details</label>
+            <textarea class="enq-textarea" id="enqMessage" name="message" rows="4" minlength="20" placeholder="What are you creating, who is it for, and when do you need it?" required></textarea>
+            <span class="enq-err" id="err-message" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="enq-submit" id="enqSubmit">
+            <span class="enq-submit-label">Send Project Details</span>
+            <svg class="enq-submit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+          </button>
+
+          <p class="enq-error-box" id="enqError" hidden>
+            Something went wrong. Please try again or email me at <a href="mailto:arjunchougale1541@gmail.com">arjunchougale1541@gmail.com</a>
+          </p>
+
+          <p class="enq-wa-note">
+            Prefer chatting? <a id="enqWaLink" href="https://wa.me/919022664618?text=Hi%20Arjun!%20I%20came%20across%20your%20portfolio%20website%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.%0AProject%20type%20(reel%20%2F%20ad%20%2F%20brand%20film%20%2F%20design)%3A%0ADeadline%3A" target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a>
+          </p>
+        </form>
+      </div>
+
+      <div class="enq-success" id="enqSuccess" hidden>
+        <div class="enq-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3 id="enqSuccessTitle">Thanks!</h3>
+        <p>Your project details are on the way. I'll reply within 24 hours.</p>
+        <button type="button" class="enq-done-btn" id="enqDoneBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
   <a class="wa-fab" id="waFab" href="https://wa.me/919022664618?text=Hi%20Arjun!%20I%20came%20across%20your%20portfolio%20website%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.%0AProject%20type%20(reel%20%2F%20ad%20%2F%20brand%20film%20%2F%20design)%3A%0ADeadline%3A" target="_blank" rel="noopener noreferrer" aria-label="Chat with Arjun on WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
   </a>
@@ -5375,11 +5882,274 @@ void main(){
       }
       const whatsappBtn = document.getElementById('whatsappBtn');
       const waFab = document.getElementById('waFab');
+      const enqWaLink = document.getElementById('enqWaLink');
       if (whatsappBtn) {
         const waText = "Hi Arjun! I came across your portfolio website and I'd like to discuss a project with you.\nProject type (reel / ad / brand film / design):\nDeadline:";
         const waUrl = "https://wa.me/919022664618?text=" + encodeURIComponent(waText);
         whatsappBtn.href = waUrl;
         if (waFab) waFab.href = waUrl;
+        if (enqWaLink) enqWaLink.href = waUrl;
+      }
+
+      /* ---------- Project Enquiry Modal ---------- */
+      const WEB3FORMS_ACCESS_KEY = "PASTE_MY_WEB3FORMS_KEY_HERE";
+      const enqModal = document.getElementById('enquiryModal');
+      const enqPanel = document.getElementById('enquiryPanel');
+      const enqClose = document.getElementById('enqClose');
+      const enqFormView = document.getElementById('enqFormView');
+      const enqForm = document.getElementById('enquiryForm');
+      const enqName = document.getElementById('enqName');
+      const enqEmail = document.getElementById('enqEmail');
+      const enqWhatsapp = document.getElementById('enqWhatsapp');
+      const enqService = document.getElementById('enqService');
+      const enqMessage = document.getElementById('enqMessage');
+      const enqSubmit = document.getElementById('enqSubmit');
+      const enqError = document.getElementById('enqError');
+      const enqSuccess = document.getElementById('enqSuccess');
+      const enqSuccessTitle = document.getElementById('enqSuccessTitle');
+      const enqDoneBtn = document.getElementById('enqDoneBtn');
+      const enqReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let enqGlassInit = false;
+      let enqCloseTimer = 0;
+
+      const enqFields = { name: enqName, email: enqEmail, whatsapp: enqWhatsapp, service: enqService, message: enqMessage };
+      const enqTouched = new Set();
+
+      function validateField(key) {
+        const el = enqFields[key];
+        const errEl = document.getElementById(`err-${key}`);
+        const wrap = el ? el.closest('.enq-field') : null;
+        if (!el || !errEl || !wrap) return true;
+        const val = el.value.trim();
+        let msg = '';
+        if (key === 'name') {
+          if (!val) msg = 'Please enter your name.';
+        } else if (key === 'email') {
+          if (!val) msg = 'Please enter your email address.';
+          else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) msg = 'Please enter a valid email address.';
+        } else if (key === 'service') {
+          if (!val) msg = 'Please select a service.';
+        } else if (key === 'message') {
+          if (!val) msg = 'Please share a few details about your project.';
+          else if (val.length < 20) msg = `Please write at least 20 characters (${val.length}/20).`;
+        }
+        errEl.textContent = msg;
+        wrap.classList.toggle('is-invalid', Boolean(msg));
+        return !msg;
+      }
+
+      Object.keys(enqFields).forEach((key) => {
+        const el = enqFields[key];
+        if (!el) return;
+        el.addEventListener('blur', () => {
+          enqTouched.add(key);
+          validateField(key);
+        });
+        const ev = el.tagName === 'SELECT' ? 'change' : 'input';
+        el.addEventListener(ev, () => {
+          if (enqTouched.has(key)) validateField(key);
+        });
+        el.addEventListener('focus', () => {
+          if (window.innerWidth < 768) {
+            setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 260);
+          }
+        });
+      });
+
+      function hasTypedContent() {
+        if (!enqSuccess.hidden) return false;
+        return Boolean(
+          enqName.value.trim() ||
+          enqEmail.value.trim() ||
+          enqWhatsapp.value.trim() ||
+          enqService.value.trim() ||
+          enqMessage.value.trim()
+        );
+      }
+
+      function setSending(sending) {
+        enqSubmit.disabled = sending;
+        if (sending) {
+          enqSubmit.innerHTML = '<span class="enq-spinner" aria-hidden="true"></span><span>Sending…</span>';
+        } else {
+          enqSubmit.innerHTML = '<span class="enq-submit-label">Send Project Details</span><svg class="enq-submit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>';
+        }
+      }
+
+      function openEnquiryModal() {
+        if (!enqModal) return;
+        clearTimeout(enqCloseTimer);
+        enqError.hidden = true;
+        enqFormView.hidden = false;
+        enqSuccess.hidden = true;
+        setSending(false);
+
+        enqModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+
+        if (!enqGlassInit && window.applyLiquidGlassButton) {
+          enqGlassInit = true;
+          window.applyLiquidGlassButton(enqPanel, {
+            material: 'regular',
+            appearance: 'dark',
+            refraction: 24,
+            bezel: 28,
+            blur: 1,
+            dispersion: 0,
+            mode: 'auto',
+            interactive: false,
+            tint: '#2a1580'
+          });
+          window.applyLiquidGlassButton(enqSubmit, {
+            material: 'clear',
+            appearance: 'dark',
+            refraction: 14,
+            bezel: 20,
+            blur: 1,
+            dispersion: 0,
+            mode: 'auto',
+            interactive: true,
+            tint: '#5b3cf0'
+          });
+        }
+
+        requestAnimationFrame(() => {
+          enqModal.classList.add('is-open');
+          setTimeout(() => enqName.focus({ preventScroll: true }), enqReduced ? 0 : 80);
+        });
+      }
+
+      function closeEnquiryModal(force = false) {
+        if (!enqModal || enqModal.hidden) return;
+        if (!force && hasTypedContent()) {
+          if (!window.confirm('Discard your message?')) return;
+        }
+        enqModal.classList.remove('is-open');
+        const done = () => {
+          enqModal.hidden = true;
+          document.body.style.overflow = '';
+          if (letsTalkBtn) letsTalkBtn.focus({ preventScroll: true });
+        };
+        if (enqReduced) done();
+        else enqCloseTimer = setTimeout(done, 300);
+      }
+
+      if (letsTalkBtn && enqModal) {
+        letsTalkBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          openEnquiryModal();
+        });
+      }
+      if (enqClose) enqClose.addEventListener('click', () => closeEnquiryModal(false));
+      if (enqDoneBtn) enqDoneBtn.addEventListener('click', () => closeEnquiryModal(true));
+      if (enqModal) {
+        enqModal.addEventListener('click', (e) => {
+          if (e.target === enqModal) closeEnquiryModal(false);
+        });
+      }
+
+      // Focus trap + Escape inside enquiry modal
+      document.addEventListener('keydown', (e) => {
+        if (!enqModal || enqModal.hidden) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeEnquiryModal(false);
+          return;
+        }
+        if (e.key === 'Tab') {
+          const focusables = Array.from(
+            enqPanel.querySelectorAll('a[href], button:not([disabled]), input:not([tabindex="-1"]):not([disabled]), select:not([disabled]), textarea:not([disabled])')
+          ).filter((el) => el.offsetParent !== null);
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      if (enqForm) {
+        enqForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          enqError.hidden = true;
+          const keys = ['name', 'email', 'service', 'message'];
+          let valid = true;
+          keys.forEach((k) => {
+            enqTouched.add(k);
+            if (!validateField(k)) valid = false;
+          });
+          if (!valid) {
+            const firstBad = keys.find((k) => !validateField(k));
+            if (firstBad && enqFields[firstBad]) enqFields[firstBad].focus();
+            return;
+          }
+
+          const name = enqName.value.trim();
+          const email = enqEmail.value.trim();
+          const whatsapp = enqWhatsapp.value.trim();
+          const service = enqService.value.trim();
+          const message = enqMessage.value.trim();
+          const subject = `New project enquiry: ${service} — from ${name}`;
+
+          // Fallback to pre-filled mailto link if Web3Forms access key isn't set yet
+          if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'PASTE_MY_WEB3FORMS_KEY_HERE') {
+            const body =
+              `Name: ${name}\n` +
+              `Email: ${email}\n` +
+              (whatsapp ? `WhatsApp: ${whatsapp}\n` : '') +
+              `Service: ${service}\n\n` +
+              `Project details:\n${message}`;
+            window.location.href =
+              'mailto:arjunchougale1541@gmail.com?subject=' +
+              encodeURIComponent(subject) +
+              '&body=' +
+              encodeURIComponent(body);
+            enqSuccessTitle.textContent = `Thanks, ${name}! 🎉`;
+            enqFormView.hidden = true;
+            enqSuccess.hidden = false;
+            enqForm.reset();
+            enqTouched.clear();
+            enqDoneBtn.focus();
+            return;
+          }
+
+          setSending(true);
+          try {
+            const res = await fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({
+                access_key: WEB3FORMS_ACCESS_KEY,
+                subject,
+                from_name: 'Arjun Portfolio Website',
+                replyto: email,
+                name,
+                email,
+                whatsapp: whatsapp || 'Not provided',
+                service,
+                message,
+                botcheck: enqForm.botcheck ? enqForm.botcheck.checked : false
+              })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) throw new Error(data.message || 'Submission failed');
+            enqSuccessTitle.textContent = `Thanks, ${name}! 🎉`;
+            enqFormView.hidden = true;
+            enqSuccess.hidden = false;
+            enqForm.reset();
+            enqTouched.clear();
+            enqDoneBtn.focus();
+          } catch (_) {
+            enqError.hidden = false;
+          } finally {
+            setSending(false);
+          }
+        });
       }
 
       // Initialize liquid glass "Hire Me" button in the hero
@@ -5411,6 +6181,7 @@ void main(){
           const overlayOpen =
             (reelLb && !reelLb.hidden) ||
             (designLb && !designLb.hidden) ||
+            (enqModal && !enqModal.hidden) ||
             (designSec && designSec.classList.contains('is-open'));
           waFab.classList.toggle('is-visible', !heroVisible && !contactVisible && !overlayOpen);
         };
@@ -5429,6 +6200,7 @@ void main(){
         const mo = new MutationObserver(updateWaFab);
         if (reelLb) mo.observe(reelLb, { attributes: true, attributeFilter: ['hidden'] });
         if (designLb) mo.observe(designLb, { attributes: true, attributeFilter: ['hidden'] });
+        if (enqModal) mo.observe(enqModal, { attributes: true, attributeFilter: ['hidden'] });
         if (designSec) mo.observe(designSec, { attributes: true, attributeFilter: ['class'] });
         updateWaFab();
       }

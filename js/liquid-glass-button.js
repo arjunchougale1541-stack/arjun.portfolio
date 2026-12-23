@@ -542,8 +542,15 @@
     const dark = appearance === "dark";
     const parts = [
       `<feImage href="${field}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="field"/>`,
-      `<feDisplacementMap in="SourceGraphic" in2="field" scale="${refraction * 2}" xChannelSelector="R" yChannelSelector="G" result="refracted"/>`,
     ];
+    let base = "SourceGraphic";
+    if (material === "regular") {
+      parts.push(`<feGaussianBlur in="SourceGraphic" stdDeviation="6" result="frost"/>`);
+      base = "frost";
+    }
+    parts.push(
+      `<feDisplacementMap in="${base}" in2="field" scale="${refraction * 2}" xChannelSelector="R" yChannelSelector="G" result="refracted"/>`
+    );
     const table = toneTable(material, appearance);
     parts.push(
       `<feComponentTransfer in="refracted" result="tone"><feFuncR type="table" tableValues="${table}"/><feFuncG type="table" tableValues="${table}"/><feFuncB type="table" tableValues="${table}"/></feComponentTransfer>`
@@ -822,10 +829,13 @@
 
     const veil = document.createElement("span");
     veil.setAttribute("aria-hidden", "true");
+    const isReg = opts.material === "regular";
     veil.style.cssText =
       "position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;" +
       (tintRGB
-        ? `background:linear-gradient(180deg, rgba(${Math.round(tintRGB[0] * 255)},${Math.round(tintRGB[1] * 255)},${Math.round(tintRGB[2] * 255)},0.34) 0%, rgba(${Math.round(tintRGB[0] * 255)},${Math.round(tintRGB[1] * 255)},${Math.round(tintRGB[2] * 255)},0.18) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.48), inset 0 -1px 0 rgba(255,255,255,0.18);`
+        ? isReg
+          ? `background:linear-gradient(180deg, rgba(${Math.round(tintRGB[0] * 255)},${Math.round(tintRGB[1] * 255)},${Math.round(tintRGB[2] * 255)},0.76) 0%, rgba(18,10,46,0.88) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(139,108,255,0.12);`
+          : `background:linear-gradient(180deg, rgba(${Math.round(tintRGB[0] * 255)},${Math.round(tintRGB[1] * 255)},${Math.round(tintRGB[2] * 255)},0.34) 0%, rgba(${Math.round(tintRGB[0] * 255)},${Math.round(tintRGB[1] * 255)},${Math.round(tintRGB[2] * 255)},0.18) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.48), inset 0 -1px 0 rgba(255,255,255,0.18);`
         : "background:rgba(8,8,10,0.18);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 0 rgba(255,255,255,0.10);");
 
     const glow = document.createElement("span");
