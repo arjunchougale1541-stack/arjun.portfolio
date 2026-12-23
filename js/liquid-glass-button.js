@@ -803,6 +803,7 @@
         interactive: true,
         motion: "full",
         tint: "#8b6cff",
+        veilBg: null,
       },
       options || {}
     );
@@ -832,11 +833,13 @@
     const isReg = opts.material === "regular";
     veil.style.cssText =
       "position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;" +
-      (tintRGB
-        ? isReg
-          ? `background:linear-gradient(180deg, rgba(${Math.round(tintRGB[0] * 255)},${Math.round(tintRGB[1] * 255)},${Math.round(tintRGB[2] * 255)},0.76) 0%, rgba(18,10,46,0.88) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(139,108,255,0.12);`
-          : `background:linear-gradient(180deg, rgba(${Math.round(tintRGB[0] * 255)},${Math.round(tintRGB[1] * 255)},${Math.round(tintRGB[2] * 255)},0.34) 0%, rgba(${Math.round(tintRGB[0] * 255)},${Math.round(tintRGB[1] * 255)},${Math.round(tintRGB[2] * 255)},0.18) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.48), inset 0 -1px 0 rgba(255,255,255,0.18);`
-        : "background:rgba(8,8,10,0.18);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 0 rgba(255,255,255,0.10);");
+      (opts.veilBg
+        ? `background:${opts.veilBg};box-shadow:inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(255,255,255,0.08);`
+        : tintRGB
+          ? isReg
+            ? `background:linear-gradient(180deg, rgba(${Math.round(tintRGB[0] * 255)},${Math.round(tintRGB[1] * 255)},${Math.round(tintRGB[2] * 255)},0.76) 0%, rgba(18,10,46,0.88) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(139,108,255,0.12);`
+            : `background:linear-gradient(180deg, rgba(${Math.round(tintRGB[0] * 255)},${Math.round(tintRGB[1] * 255)},${Math.round(tintRGB[2] * 255)},0.34) 0%, rgba(${Math.round(tintRGB[0] * 255)},${Math.round(tintRGB[1] * 255)},${Math.round(tintRGB[2] * 255)},0.18) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.48), inset 0 -1px 0 rgba(255,255,255,0.18);`
+          : "background:rgba(8,8,10,0.18);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 0 rgba(255,255,255,0.10);");
 
     const glow = document.createElement("span");
     glow.setAttribute("aria-hidden", "true");

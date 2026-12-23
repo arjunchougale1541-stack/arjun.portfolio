@@ -5280,9 +5280,9 @@ void main(){
       display: grid;
       place-items: center;
       padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
-      background: rgba(10, 6, 30, 0.6);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
+      background: rgba(10, 6, 30, 0.35);
+      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px);
       opacity: 0;
       transition: opacity 0.3s ease;
     }
@@ -5301,21 +5301,32 @@ void main(){
       width: 100%;
       max-width: 520px;
       max-height: 90svh;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      padding: 32px;
+      overflow: hidden;
+      padding: 0;
       border-radius: 24px;
-      border: 1px solid rgba(139, 108, 255, 0.25);
-      background: rgba(24, 14, 64, 0.72);
-      -webkit-backdrop-filter: blur(22px) saturate(1.25);
-      backdrop-filter: blur(22px) saturate(1.25);
-      box-shadow: 0 30px 80px rgba(6, 3, 24, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: transparent;
+      box-shadow: 0 28px 72px rgba(6, 3, 24, 0.5), 0 4px 16px rgba(0, 0, 0, 0.25);
       color: #fff;
       transform: scale(0.96);
       opacity: 0;
       transition: transform 0.3s cubic-bezier(.16, 1, .3, 1), opacity 0.3s ease;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(139, 108, 255, 0.4) transparent;
+    }
+
+    .enq-scroll {
+      position: relative;
+      z-index: 1;
+      max-height: 90svh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      padding: 32px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .enq-scroll::-webkit-scrollbar {
+      display: none;
     }
 
     .enq-overlay.is-open .enq-panel {
@@ -5327,26 +5338,23 @@ void main(){
       position: absolute;
       top: 18px;
       right: 18px;
-      z-index: 3;
+      z-index: 4;
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.08);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: transparent;
       color: #fff;
-      font: 400 24px/1 system-ui, sans-serif;
+      font: 400 22px/1 system-ui, sans-serif;
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      transition: border-color 0.2s ease;
     }
 
     .enq-close:hover {
-      background: rgba(139, 108, 255, 0.35);
-      border-color: rgba(185, 173, 255, 0.55);
-      transform: scale(1.06);
+      border-color: rgba(255, 255, 255, 0.34);
     }
 
     .enq-close:focus-visible {
@@ -5421,8 +5429,10 @@ void main(){
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(139, 108, 255, 0.25);
-      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
       color: #ffffff;
       font: 400 14px/1.4 Poppins, system-ui, sans-serif;
       outline: none;
@@ -5431,22 +5441,22 @@ void main(){
 
     .enq-input::placeholder,
     .enq-textarea::placeholder {
-      color: rgba(255, 255, 255, 0.36);
+      color: rgba(255, 255, 255, 0.4);
     }
 
     .enq-input:focus,
     .enq-select:focus,
     .enq-textarea:focus {
       border-color: #8b6cff;
-      background: rgba(255, 255, 255, 0.06);
-      box-shadow: 0 0 0 3px rgba(139, 108, 255, 0.22);
+      background: rgba(255, 255, 255, 0.09);
+      box-shadow: 0 0 0 3px rgba(139, 108, 255, 0.24);
     }
 
     .enq-field.is-invalid .enq-input,
     .enq-field.is-invalid .enq-select,
     .enq-field.is-invalid .enq-textarea {
-      border-color: #ff6b81;
-      box-shadow: 0 0 0 3px rgba(255, 107, 129, 0.16);
+      border-color: #ff9bb5;
+      box-shadow: 0 0 0 3px rgba(255, 155, 181, 0.16);
     }
 
     .enq-select-wrap {
@@ -5485,7 +5495,7 @@ void main(){
     .enq-err {
       min-height: 0;
       font: 400 12px/1.3 Poppins, system-ui, sans-serif;
-      color: #ff8598;
+      color: #ff9bb5;
     }
 
     .enq-err:empty {
@@ -5499,9 +5509,9 @@ void main(){
       min-height: 50px;
       margin-top: 4px;
       padding: 13px 22px;
-      border: 1px solid rgba(185, 173, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 999px;
-      background: rgba(91, 60, 240, 0.55);
+      background: transparent;
       color: #ffffff;
       font: 600 13px/1 Poppins, system-ui, sans-serif;
       letter-spacing: 0.08em;
@@ -5511,13 +5521,13 @@ void main(){
       justify-content: center;
       gap: 9px;
       cursor: pointer;
-      box-shadow: 0 12px 30px rgba(91, 60, 240, 0.38);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24), 0 10px 28px -6px rgba(0, 0, 0, 0.34);
       outline: none;
-      transition: opacity 0.2s ease, box-shadow 0.2s ease;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
     }
 
     .enq-submit:hover:not(:disabled) {
-      box-shadow: 0 14px 34px rgba(110, 82, 255, 0.52);
+      border-color: rgba(255, 255, 255, 0.34);
     }
 
     .enq-submit:focus-visible {
@@ -5658,8 +5668,13 @@ void main(){
         max-height: 92svh;
         border-radius: 24px 24px 0 0;
         border-bottom: 0;
-        padding: 26px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+        padding: 0;
         transform: translateY(28px);
+      }
+
+      .enq-scroll {
+        max-height: 92svh;
+        padding: 26px 20px calc(24px + env(safe-area-inset-bottom, 0px));
       }
 
       .enq-overlay.is-open .enq-panel {
@@ -5765,7 +5780,8 @@ void main(){
     <div class="enq-panel" id="enquiryPanel">
       <button type="button" class="enq-close" id="enqClose" aria-label="Close project enquiry form">&times;</button>
 
-      <div id="enqFormView">
+      <div class="enq-scroll">
+        <div id="enqFormView">
         <p class="enq-eyebrow">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1z"/></svg>
           <span>New Project Enquiry</span>
@@ -5842,6 +5858,7 @@ void main(){
         <p>Your project details are on the way. I'll reply within 24 hours.</p>
         <button type="button" class="enq-done-btn" id="enqDoneBtn">Close</button>
       </div>
+      </div>
     </div>
   </div>
 
@@ -5913,7 +5930,17 @@ void main(){
       let enqCloseTimer = 0;
 
       const enqFields = { name: enqName, email: enqEmail, whatsapp: enqWhatsapp, service: enqService, message: enqMessage };
-      const enqTouched = new Set();
+      let enqSubmitted = false;
+
+      function clearFieldErrors() {
+        Object.keys(enqFields).forEach((key) => {
+          const el = enqFields[key];
+          const errEl = document.getElementById(`err-${key}`);
+          const wrap = el ? el.closest('.enq-field') : null;
+          if (errEl) errEl.textContent = '';
+          if (wrap) wrap.classList.remove('is-invalid');
+        });
+      }
 
       function validateField(key) {
         const el = enqFields[key];
@@ -5941,13 +5968,9 @@ void main(){
       Object.keys(enqFields).forEach((key) => {
         const el = enqFields[key];
         if (!el) return;
-        el.addEventListener('blur', () => {
-          enqTouched.add(key);
-          validateField(key);
-        });
         const ev = el.tagName === 'SELECT' ? 'change' : 'input';
         el.addEventListener(ev, () => {
-          if (enqTouched.has(key)) validateField(key);
+          if (enqSubmitted) validateField(key);
         });
         el.addEventListener('focus', () => {
           if (window.innerWidth < 768) {
@@ -5979,6 +6002,8 @@ void main(){
       function openEnquiryModal() {
         if (!enqModal) return;
         clearTimeout(enqCloseTimer);
+        enqSubmitted = false;
+        clearFieldErrors();
         enqError.hidden = true;
         enqFormView.hidden = false;
         enqSuccess.hidden = true;
@@ -5990,26 +6015,44 @@ void main(){
         if (!enqGlassInit && window.applyLiquidGlassButton) {
           enqGlassInit = true;
           window.applyLiquidGlassButton(enqPanel, {
-            material: 'regular',
+            material: 'clear',
             appearance: 'dark',
-            refraction: 24,
+            refraction: 28,
             bezel: 28,
-            blur: 1,
+            blur: 2,
+            saturation: 1.4,
+            brightness: 1.05,
             dispersion: 0,
             mode: 'auto',
             interactive: false,
-            tint: '#2a1580'
+            tint: null,
+            veilBg: 'rgba(12, 8, 35, 0.35)'
+          });
+          window.applyLiquidGlassButton(enqClose, {
+            material: 'clear',
+            appearance: 'dark',
+            refraction: 10,
+            bezel: 16,
+            blur: 1,
+            saturation: 1.35,
+            brightness: 1.05,
+            dispersion: 0,
+            mode: 'auto',
+            interactive: true,
+            tint: null
           });
           window.applyLiquidGlassButton(enqSubmit, {
             material: 'clear',
             appearance: 'dark',
-            refraction: 14,
-            bezel: 20,
+            refraction: 16,
+            bezel: 22,
             blur: 1,
+            saturation: 1.4,
+            brightness: 1.08,
             dispersion: 0,
             mode: 'auto',
             interactive: true,
-            tint: '#5b3cf0'
+            tint: null
           });
         }
 
@@ -6077,10 +6120,10 @@ void main(){
         enqForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           enqError.hidden = true;
+          enqSubmitted = true;
           const keys = ['name', 'email', 'service', 'message'];
           let valid = true;
           keys.forEach((k) => {
-            enqTouched.add(k);
             if (!validateField(k)) valid = false;
           });
           if (!valid) {
@@ -6113,7 +6156,8 @@ void main(){
             enqFormView.hidden = true;
             enqSuccess.hidden = false;
             enqForm.reset();
-            enqTouched.clear();
+            enqSubmitted = false;
+            clearFieldErrors();
             enqDoneBtn.focus();
             return;
           }
@@ -6142,7 +6186,8 @@ void main(){
             enqFormView.hidden = true;
             enqSuccess.hidden = false;
             enqForm.reset();
-            enqTouched.clear();
+            enqSubmitted = false;
+            clearFieldErrors();
             enqDoneBtn.focus();
           } catch (_) {
             enqError.hidden = false;
