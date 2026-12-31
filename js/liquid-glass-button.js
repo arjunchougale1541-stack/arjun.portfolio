@@ -809,7 +809,7 @@
     );
 
     const engine = detectEngine();
-    const activeMode = opts.mode === "auto" ? detectMode() : opts.mode;
+    let currentMode = opts.mode === "auto" ? detectMode() : opts.mode;
     const dark = opts.appearance === "dark";
     const tintRGB = tintChannels(opts.tint);
 
@@ -869,14 +869,14 @@
       const outline = squircleOutline(w, h, radius);
       const canvases = renderCanvases(w, h, radius, bezel, dark, tintRGB);
       const ovUrl = canvases.overlay ? canvases.overlay.toDataURL("image/png") : "";
-      const fieldUrl = activeMode === "refract" && canvases.field ? canvases.field.toDataURL("image/png") : "";
+      const fieldUrl = currentMode === "refract" && canvases.field ? canvases.field.toDataURL("image/png") : "";
 
       lens.style.clipPath = outline.polygon;
       lens.style.webkitClipPath = outline.polygon;
       if (ovUrl) overlay.style.backgroundImage = `url(${ovUrl})`;
 
       let bd = frostFilter;
-      if (activeMode === "refract" && fieldUrl) {
+      if (currentMode === "refract" && fieldUrl) {
         const filterId = `lgb-${w}x${h}r${radius}b${bezel}f${Math.round(opts.refraction * 10)}${opts.tint ? opts.tint.replace("#", "") : "none"}`;
         const markup = filterMarkup({
           w,
@@ -911,6 +911,13 @@
       : null;
 
     return {
+      rebuild(nextMode) {
+        if (nextMode) {
+          currentMode = nextMode === "auto" ? detectMode() : nextMode;
+        }
+        cancelAnimationFrame(raf);
+        build();
+      },
       dispose() {
         ro.disconnect();
         cancelAnimationFrame(raf);

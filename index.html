@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Arjun Chougale — Video Editor Portfolio</title>
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
@@ -716,15 +717,139 @@
       display: none
     }
 
+    .hero.portrait .ed-clip {
+      overflow: hidden;
+      height: 880px;
+    }
+
+    .hero.portrait .ed-scale {
+      transform-origin: 960px 0;
+    }
+
+    .hero.portrait .ed-tilt {
+      transform: scaleY(1.36);
+      transform-origin: top center;
+    }
+
+    .hero.portrait .editor {
+      padding-left: 0;
+      text-indent: var(--edTrack);
+      opacity: 0;
+      background: linear-gradient(180deg, rgba(116, 103, 196, .95) 0%, rgba(132, 120, 206, .78) 46%, rgba(160, 150, 222, .34) 78%, rgba(244, 243, 251, 0) 98%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      transition: transform 1.15s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .hero.portrait.s-editor .editor {
+      opacity: 1;
+      transition: transform 1.15s cubic-bezier(.16, 1, .3, 1), opacity .35s ease;
+    }
+
+    @media (max-aspect-ratio: 9/10) {
+      html.js .editor {
+        opacity: 0;
+      }
+      html.js .s-editor .editor {
+        opacity: 1;
+      }
+    }
+
+    .hero.portrait .rise {
+      transform: translateY(100%);
+    }
+
+    .hero.portrait.s-rise .rise {
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero.portrait .editor {
+        opacity: 1 !important;
+      }
+      .hero.portrait .rise {
+        transform: none !important;
+      }
+    }
+
+    .hero.portrait .hire-arrow {
+      display: none;
+    }
+
+    .hero.portrait .hire-btn {
+      width: max-content;
+      min-width: 0;
+      min-height: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, .35);
+      background: rgba(139, 108, 255, .35);
+      box-shadow: 0 6px 20px rgba(20, 8, 60, .35);
+    }
+
+    .hero.portrait .hire-btn svg {
+      position: static;
+      flex: 0 0 auto;
+    }
+
     .portrait .chips {
       display: flex;
+      flex-direction: column;
+      align-items: center;
       position: absolute;
-      left: calc(14px + env(safe-area-inset-left, 0px));
-      right: calc(14px + env(safe-area-inset-right, 0px));
-      top: calc(env(safe-area-inset-top, 0px) + 16px);
-      flex-wrap: wrap;
+      left: calc(10px + env(safe-area-inset-left, 0px));
+      right: calc(10px + env(safe-area-inset-right, 0px));
+      top: calc(env(safe-area-inset-top, 0px) + 12px);
+      gap: 8px;
+      z-index: 8;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
       justify-content: center;
-      gap: 8px
+      gap: 8px;
+      max-width: 100%;
+    }
+
+    .portrait .chip {
+      font-size: 12px;
+      padding: 7px 11px;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .portrait .chip .badge {
+      width: 20px;
+      height: 19px;
+      border-radius: 5px;
+      font-size: 10px;
+    }
+
+    .portrait .chip .badges {
+      gap: 4px;
+    }
+
+    @media (max-width: 374px) {
+      .portrait .chips {
+        gap: 6px;
+      }
+      .chips-row {
+        gap: 6px;
+      }
+      .portrait .chip {
+        font-size: 11px;
+        padding: 6px 9px;
+        gap: 5px;
+      }
+      .portrait .chip .badge {
+        width: 18px;
+        height: 17px;
+        font-size: 9px;
+      }
     }
 
     .hero.portrait {
@@ -732,7 +857,7 @@
     }
 
     .hero.portrait .foot {
-      bottom: 14px;
+      bottom: 12px;
     }
 
     .chip {
@@ -859,11 +984,15 @@
     </div>
 
     <div class="chips" aria-hidden="true">
-      <span class="chip">Creative Thinking</span>
-      <span class="chip">Story-First Editing</span>
-      <span class="chip">My Toolkit <span class="badges"><span class="badge ps">Ps</span><span
-            class="badge ai">Ai</span><span class="badge pr">Pr</span><span class="badge ae">Ae</span></span></span>
-      <span class="chip">Motion Graphics</span>
+      <div class="chips-row">
+        <span class="chip">Creative Thinking</span>
+        <span class="chip">Story-First Editing</span>
+      </div>
+      <div class="chips-row">
+        <span class="chip">My Toolkit <span class="badges"><span class="badge ps">Ps</span><span
+              class="badge ai">Ai</span><span class="badge pr">Pr</span><span class="badge ae">Ae</span></span></span>
+        <span class="chip">Motion Graphics</span>
+      </div>
     </div>
 
     <div class="foot"><span>PORTFOLIO 2026</span></div>
@@ -990,8 +1119,56 @@
       position: relative;
       margin-top: -1px;
       background: var(--curve, #472d97);
-      padding: 24px 20px 36px;
+      padding: 16px 20px calc(24px + env(safe-area-inset-bottom, 0px));
       color: #fff;
+      overflow: hidden;
+    }
+
+    /* With JS enabled: keep grid background visible on first paint so nothing flashes,
+       and let the purple fill rise right in sync with the curve (never cutting across Arjun). */
+    html.js .hero-about-band {
+      background: var(--bg, #f4f3fb);
+      background-image: linear-gradient(var(--grid, rgba(58, 31, 184, .06)) 1px, transparent 1px), linear-gradient(90deg, var(--grid, rgba(58, 31, 184, .06)) 1px, transparent 1px);
+      background-size: clamp(28px, 2.6vw, 50px) clamp(28px, 2.6vw, 50px);
+      background-position: center calc(0px - var(--heroH, 0px));
+    }
+
+    html.js .hero-about-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: var(--curve, #472d97);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    html.js .hero-about-band.is-curve-in::before {
+      opacity: 1;
+    }
+
+    .hero-about-band > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    html.js .hero-about-band .about-heading,
+    html.js .hero-about-band .about-text {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s cubic-bezier(.16, 1, .3, 1), transform 0.5s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    html.js .hero-about-band.is-about-in .about-heading {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    html.js .hero-about-band.is-about-in .about-text {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.12s;
     }
 
     .portrait .hero-about {
@@ -1008,22 +1185,28 @@
       }
 
       .hero-about-band .about-heading {
-        font-size: clamp(32px, 9vw, 48px);
-        margin-bottom: 10px;
+        font-size: clamp(30px, 8.2vw, 44px);
+        margin-bottom: 8px;
       }
 
       .hero-about-band .about-text {
-        font-size: 15px;
-        line-height: 1.6;
+        font-size: 14px;
+        line-height: 1.5;
         max-width: 100%;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .hero-about .about-heading,
-      .hero-about .about-text {
+      .hero-about .about-text,
+      html.js .hero-about-band .about-heading,
+      html.js .hero-about-band .about-text {
         opacity: 1 !important;
         transform: none !important;
+        transition: none !important;
+      }
+      html.js .hero-about-band::before {
+        opacity: 1 !important;
         transition: none !important;
       }
     }
@@ -1120,8 +1303,8 @@
         let topStage = (footTopScreen - gapScreen - stageTop) / s - size;
 
         if (portrait) {
-          // Keep below the plant (y=816) and inside the right edge
-          topStage = Math.max(820, topStage);
+          // Keep below the lifted plant (y=816 - portraitLift) and inside the right edge
+          topStage = Math.max(820 - portraitLift, topStage);
           const maxRightStage = (w - 8 - stageLeft) / s;
           cxStage = Math.min(cxStage, maxRightStage - size / 2);
         } else {
@@ -1189,36 +1372,53 @@
         });
       }
 
-      function positionHireBtn(portrait) {
-        if (!hireWrap) return;
-        // Left jeans cuff measured at stage x~901, y~795..840 (centre y=820).
-        // On portrait (s~0.443) keep it left of the cuff with a comfortable gap & safe size.
+      function positionHireBtn(portrait, s) {
+        if (!hireWrap || !hireBtn) return;
+        const svgEl = hireBtn.querySelector('svg');
         if (portrait) {
-          const w = hero.clientWidth || window.innerWidth;
-          const vh = window.innerHeight;
-          const s = Math.min(Math.min(w / 880, 0.78 * vh / 1080), 1);
-          const minStageW = 44 / s;
-          const btnW = Math.max(150, Math.round(minStageW * 1.45));
-          const btnH = Math.max(50, Math.round(minStageW));
-          if (hireBtn) {
-            hireBtn.style.width = `${btnW}px`;
-            hireBtn.style.height = `${btnH}px`;
-            hireBtn.style.fontSize = `${Math.max(16, Math.round(btnH * 0.34))}px`;
+          const scale = s || 0.443;
+          // Exact visual sizes on phone regardless of stage scale: 44px tall, 15px font, 18px pad, 6px gap
+          const btnH = Math.round(44 / scale);
+          const padX = Math.round(18 / scale);
+          const gapPx = Math.round(6 / scale);
+          const fsPx = Math.round(15 / scale);
+          const icoPx = Math.round(14 / scale);
+          hireBtn.style.width = 'max-content';
+          hireBtn.style.height = `${btnH}px`;
+          hireBtn.style.padding = `0 ${padX}px`;
+          hireBtn.style.gap = `${gapPx}px`;
+          hireBtn.style.fontSize = `${fsPx}px`;
+          if (svgEl) {
+            svgEl.style.width = `${icoPx}px`;
+            svgEl.style.height = `${icoPx}px`;
+            svgEl.style.flexBasis = `${icoPx}px`;
           }
-          hireWrap.style.left = `${Math.round(876 - btnW)}px`;
-          hireWrap.style.top = `${Math.round(820 - btnH / 2)}px`;
+          // Measure real button width so right edge sits ~12 visual px left of shoe (stageX~898)
+          const realW = hireBtn.offsetWidth || Math.round(116 / scale);
+          const rightGap = 12 / scale;
+          hireWrap.style.left = `${Math.round(898 - rightGap - realW)}px`;
+          hireWrap.style.top = `${Math.round(820 - btnH / 2 - portraitLift)}px`;
         } else {
-          if (hireBtn) {
-            hireBtn.style.width = '';
-            hireBtn.style.height = '';
-            hireBtn.style.fontSize = '';
+          hireBtn.style.width = '';
+          hireBtn.style.height = '';
+          hireBtn.style.padding = '';
+          hireBtn.style.gap = '';
+          hireBtn.style.fontSize = '';
+          if (svgEl) {
+            svgEl.style.width = '';
+            svgEl.style.height = '';
+            svgEl.style.flexBasis = '';
           }
           hireWrap.style.left = '726px';
           hireWrap.style.top = '795px';
         }
+        if (window.__hireGlass && typeof window.__hireGlass.rebuild === 'function') {
+          window.__hireGlass.rebuild(portrait ? 'frost' : 'auto');
+        }
       }
 
       /* ---------- fit the 1920x1080 stage to the screen ---------- */
+      let portraitLift = 0; // stage px to pull curve + Arjun + Hire Me + badge UP relative to EDITOR
       function fit() {
         positionPlant();
         const w = hero.clientWidth || window.innerWidth;
@@ -1230,28 +1430,38 @@
           // Use viewport height (not hero.clientHeight) so setting hero height never feeds back
           s = Math.min(Math.min(w / 880, 0.78 * vh / 1080), 1);
           visW = w / s;
-          const k = Math.min(1, (visW - 60) / 1700);
-          const edShiftY = 0;
-          edScale.style.transform = `translateY(${edShiftY}px) scale(${k})`;
+          // Shift the whole lower group UP by ~55 screen px relative to EDITOR so face overlaps middle of letters
+          portraitLift = Math.round(55 / s);
+          const riseEl = hero.querySelector('.rise');
+          if (riseEl) riseEl.style.top = `-${portraitLift}px`;
+
+          // Equal ~16px visual margin on left of E and right of R (accounting for Anton width + tracking)
+          const edSidePad = (16 / s) * 2;
+          const k = Math.min(1, (visW - edSidePad) / 1720);
+          edScale.style.transform = `translateY(0px) scale(${k})`;
           root.style.setProperty('--edK', k);
 
           const chipsEl = document.querySelector('.chips');
-          const chipsBottom = chipsEl ? (chipsEl.offsetTop + chipsEl.offsetHeight) : 92;
-          const edArtY = 96 + edShiftY + 39 * k; // artboard Y of EDITOR's visible top
-          const edDesiredTop = chipsBottom + 20; // crisp 20px gap below chips
+          const chipsBottom = chipsEl ? (chipsEl.offsetTop + chipsEl.offsetHeight) : 84;
+          const edArtY = 96 + 39 * k; // artboard Y of EDITOR's visible top
+          const edDesiredTop = chipsBottom + 14;
           const stageTop = edDesiredTop - edArtY * s;
           const left = (w - 1920 * s) / 2;
           stage.style.transform = `translate(${left}px,${stageTop.toFixed(1)}px) scale(${s})`;
 
-          // Size hero tightly to chips + gap + visible artboard (down to Arjun's shoes / PORTFOLIO 2026)
-          const heroH = Math.ceil(stageTop + 1080 * s);
+          // Tight hero height ending just under shoes/PORTFOLIO 2026 (~20px above Hi, I'm Arjun)
+          const heroH = Math.ceil(stageTop + (1080 - portraitLift) * s);
           hero.style.height = `${heroH}px`;
           hero.style.minHeight = '0';
+          root.style.setProperty('--heroH', `${heroH}px`);
           positionSpinBadge(w, s, left, stageTop, heroH, true);
-          positionHireBtn(true);
+          positionHireBtn(true, s);
           return;
         }
         // Desktop / landscape: restore full-viewport hero
+        portraitLift = 0;
+        const riseEl = hero.querySelector('.rise');
+        if (riseEl) riseEl.style.top = '';
         hero.style.height = '';
         hero.style.minHeight = '';
         s = Math.min(Math.max(w / 1920, vh / 1080), 1);    // cover, capped at design size
@@ -1260,7 +1470,7 @@
         const top = vh - 1080 * s;              // keep the curve anchored to the bottom
         stage.style.transform = `translate(${left}px,${top}px) scale(${s})`;
         positionSpinBadge(w, s, left, top, vh, false);
-        positionHireBtn(false);
+        positionHireBtn(false, s);
         // shrink EDITOR so it always fits the visible width
         const k = Math.min(1, (visW - 60) / 1700);
         edScale.style.transform = `scale(${k})`;
@@ -1268,7 +1478,14 @@
       }
       addEventListener('resize', fit);
       fit();
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          fit();
+          if (window.__hireGlass && typeof window.__hireGlass.rebuild === 'function') {
+            window.__hireGlass.rebuild(hero.classList.contains('portrait') ? 'frost' : 'auto');
+          }
+        });
+      }
 
       /* ---------- WebGL: draw the packed-alpha video (colour on the left, alpha on the right) ---------- */
       let gl = null, tex = null;
@@ -1382,9 +1599,12 @@ void main(){
       }
 
       /* ---------- the sequence ---------- */
+      const aboutBand = document.querySelector('.hero-about-band');
+
       function finalState() {
         document.body.classList.add('on');
         hero.classList.add('s-rise', 's-editor');
+        if (aboutBand) aboutBand.classList.add('is-curve-in', 'is-about-in');
         lines.forEach(p => { p.style.strokeDashoffset = 0; });
         heads.forEach(h => h.classList.add('show'));
         cos.forEach(c => c.classList.add('show')); chips.forEach(c => c.classList.add('show'));
@@ -1395,9 +1615,15 @@ void main(){
         fit();
         if (reduce) { finalState(); return; }
         requestAnimationFrame(() => document.body.classList.add('on'));
-        setTimeout(() => hero.classList.add('s-rise'), T.rise * 1000);
+        setTimeout(() => {
+          hero.classList.add('s-rise');
+          if (aboutBand) setTimeout(() => aboutBand.classList.add('is-curve-in'), 360);
+        }, T.rise * 1000);
         const landed = (T.rise + T.riseDur * 0.82) * 1000;   // the ease is almost settled here
-        setTimeout(() => hero.classList.add('s-editor'), landed + T.editorAfter * 1000);
+        setTimeout(() => {
+          hero.classList.add('s-editor');
+          if (aboutBand) setTimeout(() => aboutBand.classList.add('is-about-in'), 520);
+        }, landed + T.editorAfter * 1000);
         setTimeout(showCallouts, landed + (T.editorAfter + T.calloutsAfterEditor) * 1000);
         setTimeout(enableTilt, landed + (T.editorAfter + 1.15) * 1000);
         setTimeout(playWave, landed);
@@ -6211,18 +6437,27 @@ void main(){
 
       // Initialize liquid glass "Hire Me" button in the hero
       const hireBtnEl = document.getElementById('hireBtn');
+      const heroForGlass = document.querySelector('.hero');
       if (window.applyLiquidGlassButton && hireBtnEl) {
-        window.applyLiquidGlassButton(hireBtnEl, {
+        window.__hireGlass = window.applyLiquidGlassButton(hireBtnEl, {
           material: 'clear',
           appearance: 'dark',
           refraction: 14,
           bezel: 20,
           blur: 1,
           dispersion: 0,
-          mode: 'auto',
+          mode: heroForGlass && heroForGlass.classList.contains('portrait') ? 'frost' : 'auto',
           interactive: true,
           tint: null
         });
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            if (window.__hireGlass && typeof window.__hireGlass.rebuild === 'function') {
+              const p = document.querySelector('.hero');
+              window.__hireGlass.rebuild(p && p.classList.contains('portrait') ? 'frost' : 'auto');
+            }
+          });
+        }
       }
 
       // Floating WhatsApp button visibility (phones < 768px only)
