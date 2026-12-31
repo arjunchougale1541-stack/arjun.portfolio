@@ -6373,7 +6373,7 @@ void main(){
         <span class="c-arrow-ext" aria-hidden="true">&#8599;</span>
       </a>
       <a class="c-social" id="whatsappBtn"
-        href="https://wa.me/919022664618?text=Hi%20Arjun!%20I%20came%20across%20your%20portfolio%20website%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.%0AProject%20type%20(reel%20%2F%20ad%20%2F%20brand%20film%20%2F%20design)%3A%0ADeadline%3A"
+        href="https://wa.me/919022664618?text=Hi%20Arjun!%20I%20came%20across%20your%20portfolio%20website%20and%20I'd%20like%20to%20discuss%20a%20project%20with%20you."
         target="_blank" rel="noopener noreferrer" aria-label="Message Arjun Chougale on WhatsApp (opens in a new tab)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
           stroke-linejoin="round" aria-hidden="true">
@@ -6468,7 +6468,7 @@ void main(){
 
             <p class="enq-wa-note">
               Prefer chatting? <a id="enqWaLink"
-                href="https://wa.me/919022664618?text=Hi%20Arjun!%20I%20came%20across%20your%20portfolio%20website%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.%0AProject%20type%20(reel%20%2F%20ad%20%2F%20brand%20film%20%2F%20design)%3A%0ADeadline%3A"
+                href="https://wa.me/919022664618?text=Hi%20Arjun!%20I%20came%20across%20your%20portfolio%20website%20and%20I'd%20like%20to%20discuss%20a%20project%20with%20you."
                 target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a>
             </p>
           </form>
@@ -6490,7 +6490,7 @@ void main(){
   </div>
 
   <a class="wa-fab" id="waFab"
-    href="https://wa.me/919022664618?text=Hi%20Arjun!%20I%20came%20across%20your%20portfolio%20website%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.%0AProject%20type%20(reel%20%2F%20ad%20%2F%20brand%20film%20%2F%20design)%3A%0ADeadline%3A"
+    href="https://wa.me/919022664618?text=Hi%20Arjun!%20I%20came%20across%20your%20portfolio%20website%20and%20I'd%20like%20to%20discuss%20a%20project%20with%20you."
     target="_blank" rel="noopener noreferrer" aria-label="Chat with Arjun on WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path
@@ -6529,16 +6529,14 @@ void main(){
         const body = "Hi Arjun,\n\nI came across your portfolio website and I'd like to discuss a project with you.\n\nProject type (reel / ad / brand film / design):\nDeadline:\n\nThanks,";
         letsTalkBtn.href = "mailto:arjunchougale1541@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       }
+      const WA_MESSAGE = "Hi Arjun! I came across your portfolio website and I'd like to discuss a project with you.";
+      const WA_URL = "https://wa.me/919022664618?text=" + encodeURIComponent(WA_MESSAGE);
       const whatsappBtn = document.getElementById('whatsappBtn');
       const waFab = document.getElementById('waFab');
       const enqWaLink = document.getElementById('enqWaLink');
-      if (whatsappBtn) {
-        const waText = "Hi Arjun! I came across your portfolio website and I'd like to discuss a project with you.\nProject type (reel / ad / brand film / design):\nDeadline:";
-        const waUrl = "https://wa.me/919022664618?text=" + encodeURIComponent(waText);
-        whatsappBtn.href = waUrl;
-        if (waFab) waFab.href = waUrl;
-        if (enqWaLink) enqWaLink.href = waUrl;
-      }
+      if (whatsappBtn) whatsappBtn.href = WA_URL;
+      if (waFab) waFab.href = WA_URL;
+      if (enqWaLink) enqWaLink.href = WA_URL;
 
       /* ---------- Project Enquiry Modal ---------- */
       const WEB3FORMS_ACCESS_KEY = "PASTE_MY_WEB3FORMS_KEY_HERE";
