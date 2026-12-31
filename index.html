@@ -508,8 +508,13 @@
     }
 
     @keyframes spinRing {
-      from { transform: rotate(0deg) }
-      to { transform: rotate(360deg) }
+      from {
+        transform: rotate(0deg)
+      }
+
+      to {
+        transform: rotate(360deg)
+      }
     }
 
     .hero.portrait .spin-badge {
@@ -617,6 +622,7 @@
         transition: opacity .2s ease !important;
         transform: none !important
       }
+
       .hire-btn svg {
         transition: none !important
       }
@@ -666,14 +672,31 @@
     }
 
     @keyframes waPulse {
-      0%, 72% { transform: scale(1); opacity: 0 }
-      78% { opacity: .65 }
-      100% { transform: scale(1.55); opacity: 0 }
+
+      0%,
+      72% {
+        transform: scale(1);
+        opacity: 0
+      }
+
+      78% {
+        opacity: .65
+      }
+
+      100% {
+        transform: scale(1.55);
+        opacity: 0
+      }
     }
 
     .wa-fab:focus-visible {
       outline: 3px solid #fff;
       outline-offset: 3px
+    }
+
+    .is-lb-open .wa-fab {
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
 
     @media (min-width: 768px) {
@@ -686,6 +709,7 @@
       .wa-fab::before {
         animation: none !important
       }
+
       .wa-fab {
         transition: opacity .2s ease !important;
         transform: none !important
@@ -702,6 +726,7 @@
       .spin-ring {
         animation: none !important
       }
+
       .spin-badge {
         transition: none !important
       }
@@ -767,6 +792,7 @@
       .hero.portrait .editor {
         opacity: 1 !important;
       }
+
       .hero.portrait .rise {
         transform: none !important;
       }
@@ -837,14 +863,17 @@
       .portrait .chips {
         gap: 6px;
       }
+
       .chips-row {
         gap: 6px;
       }
+
       .portrait .chip {
         font-size: 11px;
         padding: 6px 9px;
         gap: 5px;
       }
+
       .portrait .chip .badge {
         width: 18px;
         height: 17px;
@@ -966,11 +995,15 @@
       <div class="hire-wrap" id="hireWrap">
         <button type="button" class="hire-btn" id="hireBtn" aria-label="Hire Me — Scroll to Contact">
           <span>Hire Me</span>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/></svg>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6" />
+          </svg>
         </button>
         <svg class="hire-arrow" viewBox="0 0 24 14" fill="none" aria-hidden="true">
-          <path d="M1 7 H18" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3" stroke-linecap="round"/>
-          <path d="M15 3.5 L21 7 L15 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M1 7 H18" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3" stroke-linecap="round" />
+          <path d="M15 3.5 L21 7 L15 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" />
         </svg>
       </div>
 
@@ -978,7 +1011,9 @@
         <span class="sr-only">Creativity in Motion</span>
         <span class="spin-ring" id="spinRing" aria-hidden="true"></span>
         <span class="spin-center" aria-hidden="true">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.2 2.4L13.4 8l-9.2 5.6z"/></svg>
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4.2 2.4L13.4 8l-9.2 5.6z" />
+          </svg>
         </span>
       </button>
     </div>
@@ -1000,7 +1035,9 @@
     <aside class="hero-about" aria-label="About me">
       <div class="about-copy">
         <h2 class="about-heading">Hi, I'm <span class="about-name">Arjun</span></h2>
-        <p class="about-text">A video editor and graphic designer based in Mumbai. For 2.5+ years I've been turning raw footage into reels, ads and brand films that make people stop scrolling, for finance, real estate, fashion and product brands.</p>
+        <p class="about-text">A video editor and graphic designer based in Mumbai. For 2.5+ years I've been turning raw
+          footage into reels, ads and brand films that make people stop scrolling, for finance, real estate, fashion and
+          product brands.</p>
       </div>
     </aside>
 
@@ -1010,7 +1047,9 @@
 
   <section class="hero-about-band" aria-label="About me">
     <h2 class="about-heading">Hi, I'm <span class="about-name">Arjun</span></h2>
-    <p class="about-text">A video editor and graphic designer based in Mumbai. For 2.5+ years I've been turning raw footage into reels, ads and brand films that make people stop scrolling, for finance, real estate, fashion and product brands.</p>
+    <p class="about-text">A video editor and graphic designer based in Mumbai. For 2.5+ years I've been turning raw
+      footage into reels, ads and brand films that make people stop scrolling, for finance, real estate, fashion and
+      product brands.</p>
   </section>
 
   <style>
@@ -1148,7 +1187,7 @@
       opacity: 1;
     }
 
-    .hero-about-band > * {
+    .hero-about-band>* {
       position: relative;
       z-index: 1;
     }
@@ -1175,7 +1214,8 @@
       display: none;
     }
 
-    @media (max-aspect-ratio: 9/10), (max-width: 760px) {
+    @media (max-aspect-ratio: 9/10),
+    (max-width: 760px) {
       .hero-about {
         display: none;
       }
@@ -1197,6 +1237,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .hero-about .about-heading,
       .hero-about .about-text,
       html.js .hero-about-band .about-heading,
@@ -1205,6 +1246,7 @@
         transform: none !important;
         transition: none !important;
       }
+
       html.js .hero-about-band::before {
         opacity: 1 !important;
         transition: none !important;
@@ -1413,7 +1455,7 @@
           hireWrap.style.top = '795px';
         }
         if (window.__hireGlass && typeof window.__hireGlass.rebuild === 'function') {
-          window.__hireGlass.rebuild(portrait ? 'frost' : 'auto');
+          window.__hireGlass.rebuild();
         }
       }
 
@@ -1482,7 +1524,7 @@
         document.fonts.ready.then(() => {
           fit();
           if (window.__hireGlass && typeof window.__hireGlass.rebuild === 'function') {
-            window.__hireGlass.rebuild(hero.classList.contains('portrait') ? 'frost' : 'auto');
+            window.__hireGlass.rebuild();
           }
         });
       }
@@ -1806,6 +1848,7 @@ void main(){
       place-items: center;
       perspective: 2000px;
       perspective-origin: 50% 50%;
+      touch-action: pan-y;
     }
 
     .ring-fit {
@@ -1854,6 +1897,10 @@ void main(){
       appearance: none;
       transform: rotateY(var(--angle, 0deg)) translateZ(var(--radius));
       transition: box-shadow 0.3s ease;
+      touch-action: pan-y;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .reel-card::before {
@@ -1995,13 +2042,14 @@ void main(){
     .reel-lightbox {
       position: fixed;
       inset: 0;
-      z-index: 100;
+      z-index: 9999;
       display: grid;
       place-items: center;
       padding: clamp(16px, 3vw, 40px);
-      background: rgba(14, 8, 36, 0.88);
+      background: rgba(14, 8, 36, 0.92);
       -webkit-backdrop-filter: blur(14px);
       backdrop-filter: blur(14px);
+      touch-action: manipulation;
     }
 
     .reel-lightbox[hidden] {
@@ -2018,6 +2066,54 @@ void main(){
       width: 100%;
     }
 
+    .lb-spinner {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 3;
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #fff;
+      animation: lbSpin 0.8s linear infinite;
+      pointer-events: none;
+    }
+
+    .lb-spinner[hidden] {
+      display: none;
+    }
+
+    @keyframes lbSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .lb-unmute {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 10001;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(46, 30, 140, 0.9);
+      color: #fff;
+      font: 600 14px/1 Poppins, system-ui, sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .lb-unmute[hidden] {
+      display: none;
+    }
+
     .lb-video {
       display: block;
       max-width: 100%;
@@ -2026,6 +2122,7 @@ void main(){
       aspect-ratio: 9 / 16;
       border-radius: 18px;
       background: #000;
+      object-fit: contain;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
     }
 
@@ -2080,18 +2177,19 @@ void main(){
       position: fixed;
       top: calc(clamp(14px, 2.2vw, 28px) + env(safe-area-inset-top, 0px));
       right: calc(clamp(14px, 2.2vw, 28px) + env(safe-area-inset-right, 0px));
-      z-index: 101;
-      width: 46px;
-      height: 46px;
+      z-index: 10002;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(20, 12, 52, 0.72);
       color: #fff;
-      font: 400 28px/1 system-ui, sans-serif;
+      font: 400 30px/1 system-ui, sans-serif;
       display: grid;
       place-items: center;
       cursor: pointer;
       transition: background 0.2s ease, transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .lb-close:hover {
@@ -2210,14 +2308,16 @@ void main(){
 
   <div class="reel-lightbox" id="reelLightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
     <button type="button" class="lb-close" id="lbClose" aria-label="Close video">&times;</button>
-    <div class="lb-frame">
-      <video class="lb-video" id="lbVideo" controls playsinline preload="none" hidden></video>
+    <div class="lb-frame" id="lbFrame">
+      <div class="lb-spinner" id="lbSpinner" aria-hidden="true" hidden></div>
+      <video class="lb-video" id="lbVideo" controls playsinline webkit-playsinline preload="none" hidden></video>
       <div class="lb-placeholder" id="lbPlaceholder" hidden>
         <h3 id="lbTitle"></h3>
         <p id="lbCat"></p>
         <code id="lbPath"></code>
       </div>
     </div>
+    <button type="button" class="lb-unmute" id="lbUnmute" hidden>🔊 Tap for sound</button>
   </div>
 
   <script>
@@ -2240,22 +2340,32 @@ void main(){
 
       const workSection = document.getElementById('work');
       const workHint = workSection ? workSection.querySelector('.work-hint') : null;
-      if (workHint && matchMedia('(hover: none)').matches) {
+      if (workHint && (matchMedia('(hover: none), (pointer: coarse)').matches || window.innerWidth < 768)) {
         workHint.textContent = 'Scroll to rotate · Tap to watch';
       }
+      const ringScene = workSection ? workSection.querySelector('.ring-scene') : null;
       const ring = document.getElementById('reelRing');
       const lightbox = document.getElementById('reelLightbox');
+      const lbFrame = document.getElementById('lbFrame');
       const lbClose = document.getElementById('lbClose');
       const lbVideo = document.getElementById('lbVideo');
+      const lbSpinner = document.getElementById('lbSpinner');
+      const lbUnmute = document.getElementById('lbUnmute');
       const lbPlaceholder = document.getElementById('lbPlaceholder');
       const lbTitle = document.getElementById('lbTitle');
       const lbCat = document.getElementById('lbCat');
       const lbPath = document.getElementById('lbPath');
 
+      // Keep the player at the end of <body> so position:fixed never breaks inside a transformed ancestor
+      if (lightbox && lightbox.parentElement !== document.body) {
+        document.body.appendChild(lightbox);
+      }
+
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const count = reels.length;
       const step = 360 / count;
       const cards = [];
+      let lastPointerOpenTime = 0;
 
       /* ---------- Build cards ---------- */
       reels.forEach((reel, i) => {
@@ -2320,17 +2430,47 @@ void main(){
         playIcon.setAttribute('aria-hidden', 'true');
         btn.appendChild(playIcon);
 
-        btn.addEventListener('click', () => openLightbox(reel, btn));
+        btn.addEventListener('click', () => {
+          if (performance.now() - lastPointerOpenTime < 650) return;
+          openLightbox(reel, btn);
+        });
         ring.appendChild(btn);
 
-        cards.push({ btn, previewEl, baseAngle: i * step, loaded: false, playing: false });
+        cards.push({ btn, reel, previewEl, baseAngle: i * step, angleFromFront: i * step <= 180 ? i * step : 360 - i * step, loaded: false, playing: false });
       });
 
       /* ---------- Lightbox ---------- */
       let lastTrigger = null;
+      let savedScrollY = 0;
+      let lastOpenTime = 0;
+
+      function hideLbExtras() {
+        if (lbSpinner) lbSpinner.hidden = true;
+        if (lbUnmute) lbUnmute.hidden = true;
+      }
+
+      lbVideo.addEventListener('waiting', () => {
+        if (!lightbox.hidden && !lbVideo.hidden && lbSpinner) lbSpinner.hidden = false;
+      });
+      lbVideo.addEventListener('canplay', () => {
+        if (lbSpinner) lbSpinner.hidden = true;
+      });
+      lbVideo.addEventListener('playing', () => {
+        if (lbSpinner) lbSpinner.hidden = true;
+      });
+      if (lbUnmute) {
+        lbUnmute.addEventListener('click', (e) => {
+          e.stopPropagation();
+          lbVideo.muted = false;
+          const p = lbVideo.play();
+          if (p && p.catch) p.catch(() => { });
+          lbUnmute.hidden = true;
+        });
+      }
 
       function openLightbox(reel, trigger) {
         lastTrigger = trigger;
+        savedScrollY = window.scrollY;
         const hasMedia = reel.ready !== false && Boolean(reel.full);
         lightbox.classList.toggle('is-landscape', Boolean(reel.landscape));
         lbTitle.textContent = reel.title;
@@ -2338,39 +2478,76 @@ void main(){
         lbPath.textContent = reel.full || '';
 
         pauseAllPreviews();
+        hideLbExtras();
 
         if (hasMedia) {
           lbPlaceholder.hidden = true;
           lbVideo.hidden = false;
+          lbVideo.muted = false;
+          if (reel.poster) {
+            lbVideo.poster = reel.poster;
+          } else {
+            lbVideo.removeAttribute('poster');
+          }
+          if (lbSpinner) lbSpinner.hidden = false;
+          lbVideo.onerror = () => {
+            hideLbExtras();
+            lbVideo.hidden = true;
+            lbTitle.textContent = reel.title;
+            lbCat.textContent = "Couldn't load this video. Please try again.";
+            lbPath.textContent = reel.full || '';
+            lbPlaceholder.hidden = false;
+          };
           lbVideo.src = reel.full;
           lbVideo.currentTime = 0;
           const p = lbVideo.play();
-          if (p && p.catch) p.catch(() => { });
-          lbVideo.onerror = () => {
-            lbVideo.hidden = true;
-            lbPlaceholder.hidden = false;
-          };
+          if (p && p.catch) {
+            p.catch(() => {
+              if (lightbox.hidden || lbVideo.hidden) return;
+              // Browser blocked unmuted autoplay — start muted and offer "Tap for sound"
+              lbVideo.muted = true;
+              const p2 = lbVideo.play();
+              if (p2 && p2.then) {
+                p2.then(() => {
+                  if (!lightbox.hidden && lbUnmute) lbUnmute.hidden = false;
+                }).catch(() => {
+                  if (lbSpinner) lbSpinner.hidden = true;
+                });
+              } else if (lbUnmute) {
+                lbUnmute.hidden = false;
+              }
+            });
+          }
         } else {
           lbVideo.hidden = true;
           lbPlaceholder.hidden = false;
         }
 
         lightbox.hidden = false;
+        lastOpenTime = performance.now();
+        document.body.classList.add('is-lb-open');
         document.body.style.overflow = 'hidden';
-        lbClose.focus();
+        lbClose.focus({ preventScroll: true });
       }
 
       function closeLightbox() {
         if (lightbox.hidden) return;
         lightbox.hidden = true;
         lightbox.classList.remove('is-landscape');
+        document.body.classList.remove('is-lb-open');
+        hideLbExtras();
+        lbVideo.onerror = null;
         lbVideo.pause();
         lbVideo.currentTime = 0;
         lbVideo.removeAttribute('src');
+        lbVideo.removeAttribute('poster');
         lbVideo.load();
         document.body.style.overflow = '';
+        if (Math.abs(window.scrollY - savedScrollY) > 2) {
+          window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+        }
         if (lastTrigger) {
-          lastTrigger.focus();
+          lastTrigger.focus({ preventScroll: true });
           lastTrigger = null;
         }
       }
@@ -2378,7 +2555,8 @@ void main(){
       lbClose.addEventListener('click', closeLightbox);
       window.openPortfolioLightbox = openLightbox;
       lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) closeLightbox();
+        if (performance.now() - lastOpenTime < 450) return;
+        if (e.target === lightbox || e.target === lbFrame) closeLightbox();
       });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
@@ -2395,12 +2573,14 @@ void main(){
         });
       }
 
-      /* ---------- 3D ring scroll + auto-rotation ---------- */
+      /* ---------- 3D ring scroll + auto-rotation + reliable touch tap ---------- */
       if (!reducedMotion) {
         let rafId = 0;
         let isVisible = false;
+        let isPointerDown = false;
         let autoAngle = 0;
         let lastScrollTime = 0;
+        let tapState = null;
 
         function getScrollAngle() {
           const rect = workSection.getBoundingClientRect();
@@ -2415,8 +2595,12 @@ void main(){
           cards.forEach((item) => {
             const mod = (((item.baseAngle + totalAngle) % 360) + 360) % 360;
             const angleFromFront = mod > 180 ? 360 - mod : mod;
+            item.angleFromFront = angleFromFront;
             const opacity = Math.max(0.3, 1 - angleFromFront / 180);
             item.btn.style.opacity = opacity.toFixed(3);
+            // Back-facing cards stay visually visible but never intercept taps or open
+            item.btn.style.pointerEvents = angleFromFront <= 90 ? 'auto' : 'none';
+            item.btn.style.zIndex = String(Math.round(180 - angleFromFront));
 
             const v = item.previewEl;
             if (!v || v.dataset.failed === '1') return;
@@ -2446,13 +2630,81 @@ void main(){
           });
         }
 
+        function frontCardAtPoint(x, y) {
+          const stack = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
+          let best = null;
+          for (let k = 0; k < stack.length; k++) {
+            const el = stack[k];
+            if (!el.classList || !el.classList.contains('reel-card')) continue;
+            const item = cards.find((c) => c.btn === el);
+            if (!item || item.angleFromFront > 90) continue;
+            if (!best || item.angleFromFront < best.angleFromFront) {
+              best = item;
+            }
+          }
+          if (best) return best;
+          // Fallback: check bounding rects of front-facing cards only
+          for (let k = 0; k < cards.length; k++) {
+            const item = cards[k];
+            if (item.angleFromFront > 90) continue;
+            const r = item.btn.getBoundingClientRect();
+            if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
+              if (!best || item.angleFromFront < best.angleFromFront) {
+                best = item;
+              }
+            }
+          }
+          return best;
+        }
+
+        const tapTarget = ringScene || ring;
+        tapTarget.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          isPointerDown = true;
+          const hit = frontCardAtPoint(e.clientX, e.clientY);
+          tapState = hit ? {
+            item: hit,
+            pointerId: e.pointerId,
+            x: e.clientX,
+            y: e.clientY,
+            scrollY: window.scrollY,
+            t: performance.now(),
+            moved: false
+          } : null;
+        }, { passive: true });
+
+        tapTarget.addEventListener('pointermove', (e) => {
+          if (!tapState || e.pointerId !== tapState.pointerId || tapState.moved) return;
+          if (Math.hypot(e.clientX - tapState.x, e.clientY - tapState.y) >= 12 || Math.abs(window.scrollY - tapState.scrollY) >= 8) {
+            tapState.moved = true;
+          }
+        }, { passive: true });
+
+        function endTap(e, isCancel) {
+          isPointerDown = false;
+          if (!tapState || (e.pointerId !== undefined && e.pointerId !== tapState.pointerId)) return;
+          const state = tapState;
+          tapState = null;
+          if (isCancel || state.moved) return;
+          const dist = Math.hypot(e.clientX - state.x, e.clientY - state.y);
+          const scrolled = Math.abs(window.scrollY - state.scrollY);
+          const elapsed = performance.now() - state.t;
+          if (dist < 12 && scrolled < 8 && elapsed < 500) {
+            lastPointerOpenTime = performance.now();
+            openLightbox(state.item.reel, state.item.btn);
+          }
+        }
+
+        tapTarget.addEventListener('pointerup', (e) => endTap(e, false));
+        tapTarget.addEventListener('pointercancel', (e) => endTap(e, true));
+
         function tick(now) {
           if (!isVisible) {
             rafId = 0;
             return;
           }
           const isScrolling = now - lastScrollTime < 220;
-          if (!isScrolling && lightbox.hidden) {
+          if (!isScrolling && !isPointerDown && lightbox.hidden) {
             autoAngle -= 0.02;
           }
           updateRing(getScrollAngle() + autoAngle);
@@ -2610,6 +2862,8 @@ void main(){
       transition: transform 0.6s cubic-bezier(.22, 1.2, .36, 1), filter 0.4s ease, opacity 0.4s ease, box-shadow 0.3s ease;
       user-select: none;
       -webkit-user-select: none;
+      touch-action: pan-y;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .film-card.is-dragging {
@@ -2905,6 +3159,7 @@ void main(){
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .film-card,
       .film-preview,
       .film-play,
@@ -2923,13 +3178,20 @@ void main(){
 
     <div class="films-wrap" id="filmsWrap">
       <button type="button" class="films-nav films-prev" id="filmsPrev" aria-label="Previous film">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
       </button>
 
-      <div class="films-stage" id="filmsStage" role="region" aria-roledescription="carousel" aria-label="Horizontal video edits"></div>
+      <div class="films-stage" id="filmsStage" role="region" aria-roledescription="carousel"
+        aria-label="Horizontal video edits"></div>
 
       <button type="button" class="films-nav films-next" id="filmsNext" aria-label="Next film">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
       </button>
     </div>
 
@@ -3275,61 +3537,109 @@ void main(){
         }
       });
 
-      /* ---------- Swipe / drag on active card ---------- */
+      /* ---------- Swipe / drag + reliable tap on active card ---------- */
       let dragStartX = 0;
+      let dragStartY = 0;
       let dragStartTime = 0;
       let dragDeltaX = 0;
+      let dragMoved = false;
       let activePointerId = null;
+      let capturedCard = null;
+      let downCardIndex = -1;
 
       stage.addEventListener('pointerdown', (e) => {
         if (e.button !== 0 && e.pointerType === 'mouse') return;
+        const hitCard = items.findIndex((it) => it.card.contains(e.target));
+        if (hitCard === -1) return;
         const activeCard = items[active].card;
-        if (!activeCard.contains(e.target)) return;
-        isDragging = true;
-        suppressClick = false;
-        activePointerId = e.pointerId;
+        downCardIndex = hitCard;
         dragStartX = e.clientX;
+        dragStartY = e.clientY;
         dragStartTime = performance.now();
         dragDeltaX = 0;
-        activeCard.classList.add('is-dragging');
-        if (activeCard.setPointerCapture) {
-          try { activeCard.setPointerCapture(e.pointerId); } catch (_) { }
+        dragMoved = false;
+        activePointerId = e.pointerId;
+        suppressClick = false;
+        isDragging = hitCard === active;
+        if (isDragging) {
+          activeCard.classList.add('is-dragging');
+          // Only capture immediately for mouse; touch stays free so vertical pan-y scrolling works
+          if (e.pointerType === 'mouse' && activeCard.setPointerCapture) {
+            try { activeCard.setPointerCapture(e.pointerId); capturedCard = activeCard; } catch (_) { }
+          }
         }
         stopAutoAdvance();
-      });
+      }, { passive: true });
 
       stage.addEventListener('pointermove', (e) => {
-        if (!isDragging || e.pointerId !== activePointerId) return;
-        dragDeltaX = e.clientX - dragStartX;
+        if (activePointerId === null || e.pointerId !== activePointerId) return;
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        if (Math.hypot(dx, dy) >= 12) dragMoved = true;
+        if (!isDragging) return;
+        dragDeltaX = dx;
+        if (Math.abs(dragDeltaX) > 10 && !capturedCard) {
+          const activeCard = items[active].card;
+          if (activeCard.setPointerCapture) {
+            try { activeCard.setPointerCapture(e.pointerId); capturedCard = activeCard; } catch (_) { }
+          }
+        }
         if (Math.abs(dragDeltaX) > 6) {
           render(dragDeltaX);
         }
-      });
+      }, { passive: true });
 
-      function endDrag(e) {
-        if (!isDragging || (e.pointerId !== undefined && e.pointerId !== activePointerId)) return;
+      function endDrag(e, isCancel) {
+        if (activePointerId === null || (e.pointerId !== undefined && e.pointerId !== activePointerId)) return;
         const activeCard = items[active].card;
         activeCard.classList.remove('is-dragging');
-        if (activeCard.releasePointerCapture && activePointerId !== null) {
-          try { activeCard.releasePointerCapture(activePointerId); } catch (_) { }
+        if (capturedCard && capturedCard.releasePointerCapture) {
+          try { capturedCard.releasePointerCapture(activePointerId); } catch (_) { }
         }
+        capturedCard = null;
         const elapsed = Math.max(1, performance.now() - dragStartTime);
+        const dist = Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY);
         const velocity = dragDeltaX / elapsed; // px/ms
         const { cardW } = getMetrics();
         const threshold = cardW * 0.22;
+        const wasDragging = isDragging;
+        const tappedIndex = downCardIndex;
+        const wasMoved = dragMoved || dist >= 12;
 
         isDragging = false;
         activePointerId = null;
+        downCardIndex = -1;
 
-        if (Math.abs(dragDeltaX) > 10) {
+        if (!isCancel && !wasMoved && elapsed < 500 && tappedIndex !== -1) {
           suppressClick = true;
-          setTimeout(() => { suppressClick = false; }, 60);
+          setTimeout(() => { suppressClick = false; }, 650);
+          render(0);
+          if (tappedIndex === active) {
+            pauseAllPreviews();
+            if (window.openPortfolioLightbox) {
+              window.openPortfolioLightbox({ ...films[tappedIndex], landscape: true }, items[tappedIndex].card);
+            }
+          } else {
+            goTo(tappedIndex);
+          }
+          dragDeltaX = 0;
+          return;
         }
 
-        if (dragDeltaX <= -threshold || (velocity < -0.35 && dragDeltaX < -24)) {
-          step(1);
-        } else if (dragDeltaX >= threshold || (velocity > 0.35 && dragDeltaX > 24)) {
-          step(-1);
+        if (wasMoved) {
+          suppressClick = true;
+          setTimeout(() => { suppressClick = false; }, 120);
+        }
+
+        if (wasDragging && !isCancel) {
+          if (dragDeltaX <= -threshold || (velocity < -0.35 && dragDeltaX < -24)) {
+            step(1);
+          } else if (dragDeltaX >= threshold || (velocity > 0.35 && dragDeltaX > 24)) {
+            step(-1);
+          } else {
+            render(0);
+            resetAutoAdvance();
+          }
         } else {
           render(0);
           resetAutoAdvance();
@@ -3337,8 +3647,8 @@ void main(){
         dragDeltaX = 0;
       }
 
-      stage.addEventListener('pointerup', endDrag);
-      stage.addEventListener('pointercancel', endDrag);
+      stage.addEventListener('pointerup', (e) => endDrag(e, false));
+      stage.addEventListener('pointercancel', (e) => endDrag(e, true));
 
       /* ---------- Pause auto-advance + previews while lightbox is open ---------- */
       const lbObserver = new MutationObserver(() => {
@@ -3650,6 +3960,7 @@ void main(){
 
     /* Desktop hover fan-out + flap tilt */
     @media (hover: hover) and (pointer: fine) {
+
       .design:not(.is-open) .design-folder:hover .folder-flap,
       .design:not(.is-open) .design-folder:focus-visible .folder-flap {
         transform: rotateX(-9deg);
@@ -3841,7 +4152,8 @@ void main(){
       display: none;
     }
 
-    @media (hover: none), (max-width: 767px) {
+    @media (hover: none),
+    (max-width: 767px) {
       .design-hint .hint-desktop {
         display: none;
       }
@@ -4245,6 +4557,7 @@ void main(){
       .dlb-card-wrap {
         transition: none !important;
       }
+
       .design-head,
       .design-folder,
       .folder-shadow,
@@ -4282,7 +4595,8 @@ void main(){
           <span class="hint-desktop">Click a design to view · Esc or click outside to go back</span>
           <span class="hint-phone">Tap a design to view</span>
         </p>
-        <button type="button" class="design-back" id="designBack" aria-label="Back to folders">&larr; Back to folders</button>
+        <button type="button" class="design-back" id="designBack" aria-label="Back to folders">&larr; Back to
+          folders</button>
       </div>
     </div>
   </section>
@@ -4303,11 +4617,17 @@ void main(){
         </div>
         <div class="dlb-controls">
           <button type="button" class="dlb-nav dlb-prev" id="dlbPrev" aria-label="Previous image">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
           </button>
           <div class="dlb-dots" id="dlbDots" role="tablist" aria-label="Choose image"></div>
           <button type="button" class="dlb-nav dlb-next" id="dlbNext" aria-label="Next image">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
           </button>
         </div>
       </div>
@@ -5802,7 +6122,9 @@ void main(){
     }
 
     @keyframes enqSpin {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     .enq-error-box {
@@ -5946,11 +6268,13 @@ void main(){
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .enq-overlay,
       .enq-panel {
         transition: opacity 0.2s ease !important;
         transform: none !important;
       }
+
       .enq-spinner {
         animation: none !important;
       }
@@ -5981,16 +6305,30 @@ void main(){
 
         <h3 class="c-subhead">Have a project in mind?</h3>
 
-        <p class="c-desc">Reels, brand films, ads or a complete visual identity. Send me your idea and I'll take care of the edit, the motion and the design, so your brand gets noticed.</p>
+        <p class="c-desc">Reels, brand films, ads or a complete visual identity. Send me your idea and I'll take care of
+          the edit, the motion and the design, so your brand gets noticed.</p>
 
         <div class="c-actions-wrap">
           <div class="c-actions">
-            <a class="c-btn c-btn-primary" id="letsTalkBtn" href="mailto:arjunchougale1541@gmail.com?subject=Project%20enquiry%20from%20your%20portfolio&body=Hi%20Arjun%2C%0A%0AI%20came%20across%20your%20portfolio%20website%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.%0A%0AProject%20type%20(reel%20%2F%20ad%20%2F%20brand%20film%20%2F%20design)%3A%0ADeadline%3A%0A%0AThanks%2C" aria-label="Send an email to Arjun Chougale">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 7 10-7"/></svg>
+            <a class="c-btn c-btn-primary" id="letsTalkBtn"
+              href="mailto:arjunchougale1541@gmail.com?subject=Project%20enquiry%20from%20your%20portfolio&body=Hi%20Arjun%2C%0A%0AI%20came%20across%20your%20portfolio%20website%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.%0A%0AProject%20type%20(reel%20%2F%20ad%20%2F%20brand%20film%20%2F%20design)%3A%0ADeadline%3A%0A%0AThanks%2C"
+              aria-label="Send an email to Arjun Chougale">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="M2 7l10 7 10-7" />
+              </svg>
               <span>Let's Talk &rarr;</span>
             </a>
-            <a class="c-btn c-btn-glass" id="resumeBtn" href="/assets/resume/Arjun-Chougale-Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Arjun Chougale's resume (PDF)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg>
+            <a class="c-btn c-btn-glass" id="resumeBtn" href="/assets/resume/Arjun-Chougale-Resume.pdf" target="_blank"
+              rel="noopener noreferrer" aria-label="Open Arjun Chougale's resume (PDF)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6" />
+                <path d="M8 13h8" />
+                <path d="M8 17h6" />
+              </svg>
               <span>My Resume</span>
             </a>
           </div>
@@ -5999,23 +6337,49 @@ void main(){
     </div>
 
     <nav class="c-socials" aria-label="Social media profiles">
-      <a class="c-social" href="https://instagram.com/axial_graphic" target="_blank" rel="noopener noreferrer" aria-label="Arjun Chougale on Instagram (opens in a new tab)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      <a class="c-social" href="https://instagram.com/axial_graphic" target="_blank" rel="noopener noreferrer"
+        aria-label="Arjun Chougale on Instagram (opens in a new tab)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
         <span>Instagram</span>
         <span class="c-arrow-ext" aria-hidden="true">&#8599;</span>
       </a>
-      <a class="c-social" href="https://www.behance.net/arjunchougale" target="_blank" rel="noopener noreferrer" aria-label="Arjun Chougale on Behance (opens in a new tab)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5.5a3 3 0 0 1 0 6H3V7z"/><path d="M3 13h6a3 3 0 0 1 0 6H3v-6z"/><path d="M15 13h6a3 3 0 0 0-6 0zm0 0a3 3 0 0 0 5.5 1.8"/><path d="M15.5 7h4.5"/></svg>
+      <a class="c-social" href="https://www.behance.net/arjunchougale" target="_blank" rel="noopener noreferrer"
+        aria-label="Arjun Chougale on Behance (opens in a new tab)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 7h5.5a3 3 0 0 1 0 6H3V7z" />
+          <path d="M3 13h6a3 3 0 0 1 0 6H3v-6z" />
+          <path d="M15 13h6a3 3 0 0 0-6 0zm0 0a3 3 0 0 0 5.5 1.8" />
+          <path d="M15.5 7h4.5" />
+        </svg>
         <span>Behance</span>
         <span class="c-arrow-ext" aria-hidden="true">&#8599;</span>
       </a>
-      <a class="c-social" href="https://www.linkedin.com/in/arjun-chougale-969a26326/" target="_blank" rel="noopener noreferrer" aria-label="Arjun Chougale on LinkedIn (opens in a new tab)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7"/><circle cx="8" cy="7.5" r="0.8" fill="currentColor" stroke="none"/><path d="M12 17v-7m0 2.5a2.5 2.5 0 0 1 5 0V17"/></svg>
+      <a class="c-social" href="https://www.linkedin.com/in/arjun-chougale-969a26326/" target="_blank"
+        rel="noopener noreferrer" aria-label="Arjun Chougale on LinkedIn (opens in a new tab)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M8 10v7" />
+          <circle cx="8" cy="7.5" r="0.8" fill="currentColor" stroke="none" />
+          <path d="M12 17v-7m0 2.5a2.5 2.5 0 0 1 5 0V17" />
+        </svg>
         <span>LinkedIn</span>
         <span class="c-arrow-ext" aria-hidden="true">&#8599;</span>
       </a>
-      <a class="c-social" id="whatsappBtn" href="https://wa.me/919022664618?text=Hi%20Arjun!%20I%20came%20across%20your%20portfolio%20website%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.%0AProject%20type%20(reel%20%2F%20ad%20%2F%20brand%20film%20%2F%20design)%3A%0ADeadline%3A" target="_blank" rel="noopener noreferrer" aria-label="Message Arjun Chougale on WhatsApp (opens in a new tab)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <a class="c-social" id="whatsappBtn"
+        href="https://wa.me/919022664618?text=Hi%20Arjun!%20I%20came%20across%20your%20portfolio%20website%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.%0AProject%20type%20(reel%20%2F%20ad%20%2F%20brand%20film%20%2F%20design)%3A%0ADeadline%3A"
+        target="_blank" rel="noopener noreferrer" aria-label="Message Arjun Chougale on WhatsApp (opens in a new tab)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path
+            d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+        </svg>
         <span>WhatsApp</span>
         <span class="c-arrow-ext" aria-hidden="true">&#8599;</span>
       </a>
@@ -6033,80 +6397,105 @@ void main(){
 
       <div class="enq-scroll">
         <div id="enqFormView">
-        <p class="enq-eyebrow">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1z"/></svg>
-          <span>New Project Enquiry</span>
-        </p>
-        <h2 class="enq-heading" id="enqHeading">Tell me about your project</h2>
-        <p class="enq-sub">Reels, brand films, logos or a full visual identity. Share a few details and I'll get back to you within 24 hours.</p>
-
-        <form class="enq-form" id="enquiryForm" novalidate>
-          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;pointer-events:none" aria-hidden="true">
-
-          <div class="enq-row-2">
-            <div class="enq-field" data-field="name">
-              <label class="enq-label" for="enqName">Your Name</label>
-              <input class="enq-input" id="enqName" name="name" type="text" autocomplete="name" placeholder="e.g. Rohan Mehta" required>
-              <span class="enq-err" id="err-name" aria-live="polite"></span>
-            </div>
-
-            <div class="enq-field" data-field="email">
-              <label class="enq-label" for="enqEmail">Your Email</label>
-              <input class="enq-input" id="enqEmail" name="email" type="email" autocomplete="email" placeholder="you@yourbrand.com" required>
-              <span class="enq-err" id="err-email" aria-live="polite"></span>
-            </div>
-          </div>
-
-          <div class="enq-field" data-field="service">
-            <label class="enq-label" for="enqService">Service You Need</label>
-            <div class="enq-select-wrap">
-              <select class="enq-select" id="enqService" name="service" required>
-                <option value="" disabled selected>Select a service…</option>
-                <option value="Brand Identity & Logo Design">Brand Identity &amp; Logo Design</option>
-                <option value="Packaging & Visual Merch">Packaging &amp; Visual Merch</option>
-                <option value="Video Editing & Motion Graphics">Video Editing &amp; Motion Graphics</option>
-                <option value="Full Creative Suite & Retainer">Full Creative Suite &amp; Retainer</option>
-              </select>
-              <svg class="enq-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </div>
-            <span class="enq-err" id="err-service" aria-live="polite"></span>
-          </div>
-
-          <div class="enq-field" data-field="message">
-            <label class="enq-label" for="enqMessage">Project Details</label>
-            <textarea class="enq-textarea" id="enqMessage" name="message" rows="4" minlength="20" placeholder="What are you creating, who is it for, and when do you need it?" required></textarea>
-            <span class="enq-err" id="err-message" aria-live="polite"></span>
-          </div>
-
-          <button type="submit" class="enq-submit" id="enqSubmit">
-            <span class="enq-submit-label">Send Project Details</span>
-            <svg class="enq-submit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
-          </button>
-
-          <p class="enq-error-box" id="enqError" hidden>
-            Something went wrong. Please try again or email me at <a href="mailto:arjunchougale1541@gmail.com">arjunchougale1541@gmail.com</a>
+          <p class="enq-eyebrow">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1z" />
+            </svg>
+            <span>New Project Enquiry</span>
           </p>
+          <h2 class="enq-heading" id="enqHeading">Tell me about your project</h2>
+          <p class="enq-sub">Reels, brand films, logos or a full visual identity. Share a few details and I'll get back
+            to you within 24 hours.</p>
 
-          <p class="enq-wa-note">
-            Prefer chatting? <a id="enqWaLink" href="https://wa.me/919022664618?text=Hi%20Arjun!%20I%20came%20across%20your%20portfolio%20website%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.%0AProject%20type%20(reel%20%2F%20ad%20%2F%20brand%20film%20%2F%20design)%3A%0ADeadline%3A" target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a>
-          </p>
-        </form>
-      </div>
+          <form class="enq-form" id="enquiryForm" novalidate>
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"
+              style="position:absolute;left:-9999px;opacity:0;pointer-events:none" aria-hidden="true">
 
-      <div class="enq-success" id="enqSuccess" hidden>
-        <div class="enq-check" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            <div class="enq-row-2">
+              <div class="enq-field" data-field="name">
+                <label class="enq-label" for="enqName">Your Name</label>
+                <input class="enq-input" id="enqName" name="name" type="text" autocomplete="name"
+                  placeholder="e.g. Rohan Mehta" required>
+                <span class="enq-err" id="err-name" aria-live="polite"></span>
+              </div>
+
+              <div class="enq-field" data-field="email">
+                <label class="enq-label" for="enqEmail">Your Email</label>
+                <input class="enq-input" id="enqEmail" name="email" type="email" autocomplete="email"
+                  placeholder="you@yourbrand.com" required>
+                <span class="enq-err" id="err-email" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="enq-field" data-field="service">
+              <label class="enq-label" for="enqService">Service You Need</label>
+              <div class="enq-select-wrap">
+                <select class="enq-select" id="enqService" name="service" required>
+                  <option value="" disabled selected>Select a service…</option>
+                  <option value="Brand Identity & Logo Design">Brand Identity &amp; Logo Design</option>
+                  <option value="Packaging & Visual Merch">Packaging &amp; Visual Merch</option>
+                  <option value="Video Editing & Motion Graphics">Video Editing &amp; Motion Graphics</option>
+                  <option value="Full Creative Suite & Retainer">Full Creative Suite &amp; Retainer</option>
+                </select>
+                <svg class="enq-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </div>
+              <span class="enq-err" id="err-service" aria-live="polite"></span>
+            </div>
+
+            <div class="enq-field" data-field="message">
+              <label class="enq-label" for="enqMessage">Project Details</label>
+              <textarea class="enq-textarea" id="enqMessage" name="message" rows="4" minlength="20"
+                placeholder="What are you creating, who is it for, and when do you need it?" required></textarea>
+              <span class="enq-err" id="err-message" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="enq-submit" id="enqSubmit">
+              <span class="enq-submit-label">Send Project Details</span>
+              <svg class="enq-submit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 2L11 13" />
+                <path d="M22 2L15 22l-4-9-9-4 20-7z" />
+              </svg>
+            </button>
+
+            <p class="enq-error-box" id="enqError" hidden>
+              Something went wrong. Please try again or email me at <a
+                href="mailto:arjunchougale1541@gmail.com">arjunchougale1541@gmail.com</a>
+            </p>
+
+            <p class="enq-wa-note">
+              Prefer chatting? <a id="enqWaLink"
+                href="https://wa.me/919022664618?text=Hi%20Arjun!%20I%20came%20across%20your%20portfolio%20website%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.%0AProject%20type%20(reel%20%2F%20ad%20%2F%20brand%20film%20%2F%20design)%3A%0ADeadline%3A"
+                target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a>
+            </p>
+          </form>
         </div>
-        <h3 id="enqSuccessTitle">Thanks!</h3>
-        <p>Your project details are on the way. I'll reply within 24 hours.</p>
-        <button type="button" class="enq-done-btn" id="enqDoneBtn">Close</button>
-      </div>
+
+        <div class="enq-success" id="enqSuccess" hidden>
+          <div class="enq-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+          </div>
+          <h3 id="enqSuccessTitle">Thanks!</h3>
+          <p>Your project details are on the way. I'll reply within 24 hours.</p>
+          <button type="button" class="enq-done-btn" id="enqDoneBtn">Close</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <a class="wa-fab" id="waFab" href="https://wa.me/919022664618?text=Hi%20Arjun!%20I%20came%20across%20your%20portfolio%20website%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.%0AProject%20type%20(reel%20%2F%20ad%20%2F%20brand%20film%20%2F%20design)%3A%0ADeadline%3A" target="_blank" rel="noopener noreferrer" aria-label="Chat with Arjun on WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+  <a class="wa-fab" id="waFab"
+    href="https://wa.me/919022664618?text=Hi%20Arjun!%20I%20came%20across%20your%20portfolio%20website%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.%0AProject%20type%20(reel%20%2F%20ad%20%2F%20brand%20film%20%2F%20design)%3A%0ADeadline%3A"
+    target="_blank" rel="noopener noreferrer" aria-label="Chat with Arjun on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path
+        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z" />
+    </svg>
   </a>
 
   <script src="js/liquid-glass-button.js"></script>
@@ -6437,7 +6826,6 @@ void main(){
 
       // Initialize liquid glass "Hire Me" button in the hero
       const hireBtnEl = document.getElementById('hireBtn');
-      const heroForGlass = document.querySelector('.hero');
       if (window.applyLiquidGlassButton && hireBtnEl) {
         window.__hireGlass = window.applyLiquidGlassButton(hireBtnEl, {
           material: 'clear',
@@ -6446,15 +6834,14 @@ void main(){
           bezel: 20,
           blur: 1,
           dispersion: 0,
-          mode: heroForGlass && heroForGlass.classList.contains('portrait') ? 'frost' : 'auto',
+          mode: 'auto',
           interactive: true,
           tint: null
         });
         if (document.fonts && document.fonts.ready) {
           document.fonts.ready.then(() => {
             if (window.__hireGlass && typeof window.__hireGlass.rebuild === 'function') {
-              const p = document.querySelector('.hero');
-              window.__hireGlass.rebuild(p && p.classList.contains('portrait') ? 'frost' : 'auto');
+              window.__hireGlass.rebuild();
             }
           });
         }
