@@ -359,6 +359,10 @@
       margin-top: 12px
     }
 
+    .badges-row2 {
+      margin-top: 14px
+    }
+
     .badge {
       width: 60px;
       height: 58px;
@@ -368,6 +372,38 @@
       font: 600 28px/1 Poppins, sans-serif;
       letter-spacing: -.02em;
       box-shadow: 0 6px 16px rgba(30, 20, 90, .22)
+    }
+
+    .badge-img {
+      padding: 0;
+      overflow: hidden;
+      background: transparent;
+      display: block
+    }
+
+    .badge-img img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .co3 .badge-img {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .45s ease, transform .45s cubic-bezier(.16, 1, .3, 1)
+    }
+
+    .co3.show .badge-claude {
+      opacity: 1;
+      transform: none;
+      transition-delay: 0s
+    }
+
+    .co3.show .badge-chatgpt {
+      opacity: 1;
+      transform: none;
+      transition-delay: .08s
     }
 
     .ps {
@@ -842,9 +878,9 @@
     }
 
     .portrait .chip {
-      font-size: 12px;
-      padding: 7px 11px;
-      gap: 6px;
+      font-size: 11px;
+      padding: 6px 9px;
+      gap: 5px;
       white-space: nowrap;
     }
 
@@ -859,25 +895,35 @@
       gap: 4px;
     }
 
+    .portrait .chips-row {
+      gap: 6px;
+    }
+
     @media (max-width: 374px) {
       .portrait .chips {
         gap: 6px;
+        left: 6px;
+        right: 6px;
       }
 
-      .chips-row {
-        gap: 6px;
+      .portrait .chips-row {
+        gap: 5px;
       }
 
       .portrait .chip {
-        font-size: 11px;
-        padding: 6px 9px;
-        gap: 5px;
+        font-size: 10px;
+        padding: 5px 7px;
+        gap: 4px;
       }
 
       .portrait .chip .badge {
         width: 18px;
         height: 17px;
         font-size: 9px;
+      }
+
+      .portrait .chip .badges {
+        gap: 4px;
       }
     }
 
@@ -989,6 +1035,9 @@
       <div class="abs co co3">My Toolkit
         <div class="badges"><span class="badge ps">Ps</span><span class="badge ai">Ai</span><span
             class="badge pr">Pr</span><span class="badge ae">Ae</span></div>
+        <div class="badges badges-row2"><span class="badge badge-img badge-claude"><img src="assets/toolkit/claude.png"
+              alt="Claude" width="240" height="240"></span><span class="badge badge-img badge-chatgpt"><img
+              src="assets/toolkit/chatgpt.png" alt="ChatGPT" width="240" height="240"></span></div>
       </div>
       <div class="abs co co4">Motion Graphics</div>
 
@@ -1022,11 +1071,14 @@
       <div class="chips-row">
         <span class="chip">Creative Thinking</span>
         <span class="chip">Story-First Editing</span>
+        <span class="chip">Motion Graphics</span>
       </div>
       <div class="chips-row">
         <span class="chip">My Toolkit <span class="badges"><span class="badge ps">Ps</span><span
-              class="badge ai">Ai</span><span class="badge pr">Pr</span><span class="badge ae">Ae</span></span></span>
-        <span class="chip">Motion Graphics</span>
+              class="badge ai">Ai</span><span class="badge pr">Pr</span><span class="badge ae">Ae</span><span
+              class="badge badge-img"><img src="assets/toolkit/claude.png" alt="Claude" width="240"
+                height="240"></span><span class="badge badge-img"><img src="assets/toolkit/chatgpt.png" alt="ChatGPT"
+                width="240" height="240"></span></span></span>
       </div>
     </div>
 
